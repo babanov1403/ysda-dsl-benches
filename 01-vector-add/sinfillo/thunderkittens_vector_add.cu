@@ -7,35 +7,30 @@
 #include <limits>
 #include <torch/extension.h>
 
-namespace {
+using namespace kittens;
 
 constexpr int kTileSize = 128;
-constexpr int kThreadsPerBlock = 256;
-constexpr int kWarpSize = kittens::WARP_THREADS;
-constexpr int kWarpsPerBlock = kThreadsPerBlock / kWarpSize;
-constexpr int kElementsPerBlock = kWarpsPerBlock * kTileSize;
+constexpr int kWarpsPerBlock = 8;
 
-using GlobalVector = kittens::gl1<float, -1>;
-using RegisterVector = kittens::rv_fl<kTileSize>;
+using GlobalVector = gl1<float, -1>;
 
 __global__ void vector_add(GlobalVector a, GlobalVector b, GlobalVector out) {
-    const int tile = blockIdx.x * kWarpsPerBlock + kittens::warpid();
+    const int tile = blockIdx.x * kWarpsPerBlock + warpid();
     const int start = tile * kTileSize;
     const int remaining = a.cols() - start;
 
     if (remaining >= kTileSize) {
-        RegisterVector left;
-        RegisterVector right;
+        rv_fl<kTileSize> left, right;
         // The column coordinate is a tile index for register-vector loads and stores.
-        kittens::warp::load(left, a, {tile});
-        kittens::warp::load(right, b, {tile});
-        kittens::warp::add(left, left, right);
-        kittens::warp::store(out, left, {tile});
+        warp::load(left, a, {tile});
+        warp::load(right, b, {tile});
+        warp::add(left, left, right);
+        warp::store(out, left, {tile});
         return;
     }
 
     // The last partial tile uses scalar accesses with a per-element bound.
-    for (int offset = kittens::laneid(); offset < remaining; offset += kWarpSize) {
+    for (int offset = laneid(); offset < remaining; offset += WARP_THREADS) {
         const int i = start + offset;
         out.raw_ptr[i] = a.raw_ptr[i] + b.raw_ptr[i];
     }
@@ -56,17 +51,16 @@ torch::Tensor add(torch::Tensor a, torch::Tensor b) {
         return out;
     }
 
-    const int blocks = static_cast<int>((n + kElementsPerBlock - 1) / kElementsPerBlock);
+    const int elements_per_block = kWarpsPerBlock * kTileSize;
+    const int blocks = static_cast<int>((n + elements_per_block - 1) / elements_per_block);
     const auto stream = c10::cuda::getCurrentCUDAStream();
-    vector_add<<<blocks, kThreadsPerBlock, 0, stream>>>(
+    vector_add<<<blocks, kWarpsPerBlock * WARP_THREADS, 0, stream>>>(
         GlobalVector{a.data_ptr<float>(), nullptr, nullptr, nullptr, n},
         GlobalVector{b.data_ptr<float>(), nullptr, nullptr, nullptr, n},
         GlobalVector{out.data_ptr<float>(), nullptr, nullptr, nullptr, n});
     C10_CUDA_KERNEL_LAUNCH_CHECK();
     return out;
 }
-
-}  // namespace
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
     m.def("add", &add);

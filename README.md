@@ -5,12 +5,16 @@ Compares GPU kernels written with `torch`, `torch.compile`, Triton, CuTe DSL, Ti
 ## Setup
 
 ```bash
-uv sync
+make setup
 cp .env.example .env   # set CUDA_HOME for your machine
 CUDA_VISIBLE_DEVICES=<free gpu> uv run --frozen jupyter lab
 ```
 
 Start Jupyter with `uv run`: the CUDA build needs `ninja` from `.venv/bin` on PATH.
+
+`make setup` initializes the pinned Git submodules and installs the Python
+dependencies from `uv.lock`. It requires Git, Make and uv. The environment uses
+Python 3.12, which uv can download automatically.
 
 If CUDA initialization reports `cudaErrorMpsConnectionFailed` (error 805), check
 whether the host's NVIDIA MPS daemon is accessible to your user. On a GPU that
@@ -24,6 +28,37 @@ CUDA_MPS_PIPE_DIRECTORY="$(mktemp -d)" CUDA_VISIBLE_DEVICES=<free gpu> uv run --
 Start a fresh notebook kernel from that server; changing the environment after
 CUDA initialization fails does not repair the running kernel. If your host
 requires MPS, ask the host administrator for the correct pipe directory instead.
+
+### ThunderKittens
+
+ThunderKittens is pinned as a Git submodule at `third_party/ThunderKittens`.
+`make setup` downloads the headers, including `include/kittens.cuh`, at the
+revision recorded in this repository. Run it again after pulling updates.
+To initialize only the headers in an existing Python environment, run
+
+```bash
+git submodule update --init --recursive
+```
+
+The default path works for every clone. `THUNDERKITTENS_ROOT` in `.env` provides
+an optional override for development against another checkout.
+
+For the versions in `uv.lock`, use a CUDA 13.0 Toolkit and a compatible NVIDIA
+driver. Set `CUDA_HOME` in `.env` to the toolkit directory. The C++ compiler must
+support C++20 and be supported by that toolkit. The CUDA toolkit provides
+`nvcc`, `cuobjdump` and `nvdisasm`. You can inspect the selected versions with
+
+```bash
+uv run --frozen python -c 'import common, torch; from torch.utils.cpp_extension import CUDA_HOME; print("PyTorch CUDA", torch.version.cuda, "CUDA_HOME", CUDA_HOME)'
+# Use the CUDA_HOME path printed above.
+/usr/local/cuda-13.0/bin/nvcc --version
+```
+
+Open `01-vector-add/sinfillo/bench.ipynb` to run the example. The extension is
+compiled on its first call for the selected GPU and cached by PyTorch. Building
+requires the toolkit and headers on each machine. Use `MAX_JOBS=1` when launching
+Jupyter on a machine with limited RAM. The notebook supports Ampere, Hopper and
+the Blackwell/Rubin targets exposed by the pinned ThunderKittens version.
 
 ## Layout
 
