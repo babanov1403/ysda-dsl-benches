@@ -5,16 +5,15 @@ Compares GPU kernels written with `torch`, `torch.compile`, Triton, CuTe DSL, Ti
 ## Setup
 
 ```bash
-make setup
+uv sync --frozen
 cp .env.example .env   # set CUDA_HOME for your machine
 CUDA_VISIBLE_DEVICES=<free gpu> uv run --frozen jupyter lab
 ```
 
 Start Jupyter with `uv run`: the CUDA build needs `ninja` from `.venv/bin` on PATH.
 
-`make setup` initializes the pinned Git submodules and installs the Python
-dependencies from `uv.lock`. It requires Git, Make and uv. The environment uses
-Python 3.12, which uv can download automatically.
+`uv sync --frozen` installs the Python dependencies recorded in `uv.lock`.
+The environment uses Python 3.12, which uv can download automatically.
 
 If CUDA initialization reports `cudaErrorMpsConnectionFailed` (error 805), check
 whether the host's NVIDIA MPS daemon is accessible to your user. On a GPU that
@@ -32,13 +31,16 @@ requires MPS, ask the host administrator for the correct pipe directory instead.
 ### ThunderKittens
 
 ThunderKittens is pinned as a Git submodule at `third_party/ThunderKittens`.
-`make setup` downloads the headers, including `include/kittens.cuh`, at the
-revision recorded in this repository. Run it again after pulling updates.
-To initialize only the headers in an existing Python environment, run
+It is a header-only C++ library, so its revision is pinned by Git rather than
+`uv.lock`. Before running a ThunderKittens notebook, download its headers,
+including `include/kittens.cuh`, from the repository root:
 
 ```bash
-git submodule update --init --recursive
+git submodule update --init --recursive third_party/ThunderKittens
 ```
+
+Run this command again after pulling a change to the pinned revision.
+Other frameworks only need the regular `uv sync --frozen` setup.
 
 The default path works for every clone. `THUNDERKITTENS_ROOT` in `.env` provides
 an optional override for development against another checkout.
