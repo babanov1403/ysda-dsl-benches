@@ -1,0 +1,532 @@
+	.target	sm_86
+
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0 --------------------------
+	.section	.text.kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=37"
+	.align	128
+        .global         kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0
+        .type           kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0,@function
+        .size           kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0,(.L_x_23 - kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0)
+        .other          kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0,@"STO_CUDA_ENTRY STV_DEFAULT"
+kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0:
+.text.kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0:
+	// cute_softmax.py:105  @cute.kernel
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	// cute_softmax.py:108  bid, _, _ = cute.arch.block_idx()
+        /*0010*/                   S2R R33, SR_CTAID.X ;
+	// cute_softmax.py:111  if bid < x.shape[0]:
+        /*0020*/                   ISETP.GT.U32.AND P0, PT, R33, 0xfff, PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*0030*/               @P0 EXIT ;
+	// cute_softmax.py:107  tid, _, _ = cute.arch.thread_idx()
+        /*0040*/                   S2R R34, SR_TID.X ;
+	// cute_softmax.py:112  xRow = cutlass.make_array_view(x[bid, None])
+        /*0050*/                   IMAD.SHL.U32 R33, R33, 0x1000, RZ ;
+	// cute_softmax.py:121  thread_sum = (thread_sum * cute.math.exp(thread_max - new_max) + cute.math.exp(v - new_max).reduce("add"))
+        /*0060*/                   BSSY B0, `(.L_x_0) ;
+	// cute_softmax.py:133  @cute.jit
+        /*0070*/                   IMAD.MOV.U32 R13, RZ, RZ, RZ ;
+        /*0080*/                   MOV R16, 0xff800000 ;
+        /*0090*/                   IMAD.WIDE.U32 R2, R33, 0x4, RZ ;
+	// cute_softmax.py:121  thread_sum = (thread_sum * cute.math.exp(thread_max - new_max) + cute.math.exp(v - new_max).reduce("add"))
+        /*00a0*/                   MOV R14, 0x3bbb989d ;
+        /*00b0*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*00c0*/                   IMAD.MOV.U32 R7, RZ, RZ, 0x437c0000 ;
+	// cute_softmax.py:133  @cute.jit
+        /*00d0*/                   IMAD.WIDE.U32 R4, R34.reuse, 0x10, RZ ;
+	// cute_softmax.py:114  tidx = tid * V
+        /*00e0*/                   SHF.L.U32 R32, R34, 0x2, RZ ;
+	// cute_softmax.py:133  @cute.jit
+        /*00f0*/                   LOP3.LUT R22, R4, R2, RZ, 0xfc, !PT ;
+        /*0100*/                   IMAD.MOV.U32 R28, RZ, RZ, R32 ;
+        /*0110*/                   LOP3.LUT R23, R5, R3, RZ, 0xfc, !PT ;
+        /*0120*/                   IADD3 R22, P0, R22, c[0x0][0x160], RZ ;
+        /*0130*/                   IADD3.X R23, R23, c[0x0][0x164], RZ, P0, !PT ;
+        /*0140*/                   MOV R30, R22 ;
+        /*0150*/                   IMAD.MOV.U32 R31, RZ, RZ, R23 ;
+.L_x_1:
+	// cute_softmax.py:119  v = xRow[idx:V]
+        /*0160*/                   LDG.E.128 R24, [R30.64] ;
+	// cute_softmax.py:133  @cute.jit
+        /*0170*/                   ISETP.GE.U32.AND P1, PT, R28.reuse, 0xc00, PT ;
+        /*0180*/                   IADD3 R28, R28, 0x400, RZ ;
+        /*0190*/                   IADD3 R30, P0, R30, 0x1000, RZ ;
+        /*01a0*/                   IADD3.X R31, RZ, R31, RZ, P0, !PT ;
+	// cute_softmax.py:120  new_max = cute.arch.fmax(thread_max, v.reduce("max"))
+        /*01b0*/                   FMNMX R18, R26, R27, !PT ;
+        /*01c0*/                   FMNMX R15, R24, R25, !PT ;
+        /*01d0*/                   FMNMX R15, R18, R15, !PT ;
+        /*01e0*/                   FMNMX R29, R15, R16, !PT ;
+	// cute_softmax.py:121  thread_sum = (thread_sum * cute.math.exp(thread_max - new_max) + cute.math.exp(v - new_max).reduce("add"))
+        /*01f0*/                   FADD R15, -R29, R16 ;
+        /*0200*/                   FADD R17, R24, -R29.reuse ;
+        /*0210*/                   FADD R16, R25, -R29.reuse ;
+        /*0220*/                   FFMA.SAT R6, R15.reuse, R14.reuse, 0.5 ;
+        /*0230*/                   FFMA.RM R8, R6, R7.reuse, 12582913 ;
+        /*0240*/                   FADD R0, R8, -12583039 ;
+        /*0250*/                   FFMA R0, R15.reuse, 1.4426950216293334961, -R0 ;
+        /*0260*/                   FFMA R0, R15, 1.925963033500011079e-08, R0 ;
+        /*0270*/                   FFMA.SAT R6, R17.reuse, R14.reuse, 0.5 ;
+        /*0280*/                   FADD R15, R26, -R29 ;
+        /*0290*/                   MUFU.EX2 R20, R0 ;
+        /*02a0*/                   FFMA.RM R6, R6, R7.reuse, 12582913 ;
+        /*02b0*/                   FADD R2, R6, -12583039 ;
+        /*02c0*/                   FFMA R2, R17.reuse, 1.4426950216293334961, -R2 ;
+        /*02d0*/                   FFMA R2, R17, 1.925963033500011079e-08, R2 ;
+        /*02e0*/                   FFMA.SAT R10, R16, R14.reuse, 0.5 ;
+        /*02f0*/                   MUFU.EX2 R17, R2 ;
+        /*0300*/                   FFMA.RM R9, R10, R7.reuse, 12582913 ;
+        /*0310*/                   FADD R3, R9.reuse, -12583039 ;
+        /*0320*/                   SHF.L.U32 R18, R9, 0x17, RZ ;
+        /*0330*/                   FFMA R3, R16.reuse, 1.4426950216293334961, -R3 ;
+        /*0340*/                   FFMA R3, R16, 1.925963033500011079e-08, R3 ;
+        /*0350*/                   FFMA.SAT R10, R15, R14.reuse, 0.5 ;
+        /*0360*/                   FADD R16, R27, -R29 ;
+        /*0370*/                   FFMA.RM R10, R10, R7.reuse, 12582913 ;
+        /*0380*/                   FADD R4, R10, -12583039 ;
+        /*0390*/                   FFMA R4, R15.reuse, 1.4426950216293334961, -R4 ;
+        /*03a0*/                   FFMA R4, R15, 1.925963033500011079e-08, R4 ;
+        /*03b0*/                   FFMA.SAT R12, R16, R14, 0.5 ;
+        /*03c0*/                   MUFU.EX2 R15, R3 ;
+        /*03d0*/                   FFMA.RM R11, R12, R7, 12582913 ;
+        /*03e0*/                   FADD R5, R11, -12583039 ;
+        /*03f0*/                   MUFU.EX2 R19, R4 ;
+        /*0400*/                   FFMA R5, R16.reuse, 1.4426950216293334961, -R5 ;
+        /*0410*/                   FFMA R5, R16, 1.925963033500011079e-08, R5 ;
+        /*0420*/                   SHF.L.U32 R16, R6, 0x17, RZ ;
+        /*0430*/                   MUFU.EX2 R21, R5 ;
+        /*0440*/                   FFMA R6, R17, R16, RZ ;
+        /*0450*/                   SHF.L.U32 R16, R10, 0x17, RZ ;
+        /*0460*/                   SHF.L.U32 R17, R8, 0x17, RZ ;
+        /*0470*/                   FFMA R6, R15, R18, R6 ;
+        /*0480*/                   SHF.L.U32 R15, R11, 0x17, RZ ;
+        /*0490*/                   FMUL R17, R17, R20 ;
+        /*04a0*/                   FFMA R6, R19, R16, R6 ;
+	// cute_softmax.py:133  @cute.jit
+        /*04b0*/                   MOV R16, R29 ;
+	// cute_softmax.py:121  thread_sum = (thread_sum * cute.math.exp(thread_max - new_max) + cute.math.exp(v - new_max).reduce("add"))
+        /*04c0*/                   FFMA R6, R21, R15, R6 ;
+        /*04d0*/                   FFMA R13, R13, R17, R6 ;
+	// cute_softmax.py:133  @cute.jit
+        /*04e0*/              @!P1 BRA `(.L_x_1) ;
+        /*04f0*/                   BSYNC B0 ;
+.L_x_0:
+        /*0500*/                   STS [R34.X4], R29 ;
+	// cute_softmax.py:19  cute.arch.sync_threads()
+        /*0510*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:23  if tid < stride and tid + stride < GROUP_SIZE:
+        /*0520*/                   ISETP.GT.U32.AND P0, PT, R34, 0x7f, PT ;
+        /*0530*/                   ISETP.GT.U32.AND P6, PT, R34.reuse, 0x3f, PT ;
+        /*0540*/                   ISETP.GT.U32.AND P5, PT, R34.reuse, 0x1f, PT ;
+        /*0550*/                   ISETP.GT.U32.AND P4, PT, R34.reuse, 0xf, PT ;
+        /*0560*/                   ISETP.GT.U32.AND P3, PT, R34.reuse, 0x7, PT ;
+        /*0570*/                   ISETP.GT.U32.AND P2, PT, R34.reuse, 0x3, PT ;
+        /*0580*/                   ISETP.GT.U32.AND P1, PT, R34, 0x1, PT ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0590*/              @!P0 LDS R3, [R34.X4] ;
+        /*05a0*/              @!P0 LDS R0, [R34.X4+0x200] ;
+        /*05b0*/              @!P0 FMNMX R9, R3, R0, !PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*05c0*/              @!P0 STS [R34.X4], R9 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*05d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:23  if tid < stride and tid + stride < GROUP_SIZE:
+        /*05e0*/                   ISETP.NE.U32.AND P0, PT, R34, RZ, PT ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*05f0*/              @!P6 LDS R3, [R34.X4] ;
+        /*0600*/              @!P6 LDS R0, [R34.X4+0x100] ;
+        /*0610*/              @!P6 FMNMX R5, R3, R0, !PT ;
+        /*0620*/                   P2R R0, PR, RZ, 0x40 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0630*/              @!P6 STS [R34.X4], R5 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0640*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:23  if tid < stride and tid + stride < GROUP_SIZE:
+        /*0650*/                   ISETP.GT.U32.AND P6, PT, R34, 0x7f, PT ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0660*/              @!P5 LDS R3, [R34.X4] ;
+        /*0670*/              @!P5 LDS R2, [R34.X4+0x80] ;
+        /*0680*/              @!P5 FMNMX R9, R3, R2, !PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*0690*/              @!P5 STS [R34.X4], R9 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*06a0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*06b0*/              @!P4 LDS R3, [R34.X4] ;
+        /*06c0*/              @!P4 LDS R2, [R34.X4+0x40] ;
+        /*06d0*/              @!P4 FMNMX R5, R3, R2, !PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*06e0*/              @!P4 STS [R34.X4], R5 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*06f0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0700*/              @!P3 LDS R3, [R34.X4] ;
+        /*0710*/              @!P3 LDS R2, [R34.X4+0x20] ;
+        /*0720*/              @!P3 FMNMX R11, R3, R2, !PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*0730*/              @!P3 STS [R34.X4], R11 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0740*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0750*/              @!P2 LDS R3, [R34.X4] ;
+        /*0760*/              @!P2 LDS R2, [R34.X4+0x10] ;
+        /*0770*/              @!P2 FMNMX R9, R3, R2, !PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*0780*/              @!P2 STS [R34.X4], R9 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0790*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*07a0*/              @!P1 LDS R3, [R34.X4] ;
+        /*07b0*/              @!P1 LDS R2, [R34.X4+0x8] ;
+        /*07c0*/              @!P1 FMNMX R5, R3, R2, !PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*07d0*/              @!P1 STS [R34.X4], R5 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*07e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*07f0*/              @!P0 LDS R3, [R34.X4] ;
+        /*0800*/              @!P0 LDS R2, [R34.X4+0x4] ;
+        /*0810*/              @!P0 FMNMX R3, R3, R2, !PT ;
+	// cute_softmax.py:133  @cute.jit
+        /*0820*/              @!P0 STS [R34.X4], R3 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0830*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:27  return shmem[0]
+        /*0840*/                   LDS R28, [RZ] ;
+	// cute_softmax.py:125  row_sum = block_sum(thread_sum * cute.math.exp(thread_max - row_max))
+        /*0850*/                   FADD R29, R29, -R28 ;
+        /*0860*/                   FFMA.SAT R14, R29, R14, 0.5 ;
+        /*0870*/                   FFMA.RM R7, R14, R7, 12582913 ;
+        /*0880*/                   FADD R2, R7.reuse, -12583039 ;
+        /*0890*/                   IMAD.SHL.U32 R7, R7, 0x800000, RZ ;
+        /*08a0*/                   FFMA R2, R29, 1.4426950216293334961, -R2 ;
+        /*08b0*/                   FFMA R2, R29, 1.925963033500011079e-08, R2 ;
+	// cute_softmax.py:133  @cute.jit
+        /*08c0*/                   IMAD.IADD R29, R33, 0x1, R32 ;
+	// cute_softmax.py:125  row_sum = block_sum(thread_sum * cute.math.exp(thread_max - row_max))
+        /*08d0*/                   MUFU.EX2 R2, R2 ;
+        /*08e0*/                   FMUL R4, R7, R2 ;
+        /*08f0*/                   FMUL R13, R13, R4 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0900*/                   STS [R34.X4+0x400], R13 ;
+	// cute_softmax.py:19  cute.arch.sync_threads()
+        /*0910*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0920*/              @!P6 LDS R4, [R34.X4+0x400] ;
+        /*0930*/              @!P6 LDS R3, [R34.X4+0x600] ;
+        /*0940*/              @!P6 FADD R5, R4, R3 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0950*/              @!P6 STS [R34.X4+0x400], R5 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0960*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+        /*0970*/                   ISETP.NE.AND P6, PT, R0, RZ, PT ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0980*/              @!P6 LDS R3, [R34.X4+0x400] ;
+        /*0990*/              @!P6 LDS R0, [R34.X4+0x500] ;
+        /*09a0*/              @!P6 FADD R9, R3, R0 ;
+	// cute_softmax.py:133  @cute.jit
+        /*09b0*/              @!P6 STS [R34.X4+0x400], R9 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*09c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*09d0*/              @!P5 LDS R3, [R34.X4+0x400] ;
+        /*09e0*/              @!P5 LDS R0, [R34.X4+0x480] ;
+        /*09f0*/              @!P5 FADD R7, R3, R0 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0a00*/              @!P5 STS [R34.X4+0x400], R7 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0a10*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0a20*/              @!P4 LDS R3, [R34.X4+0x400] ;
+        /*0a30*/              @!P4 LDS R0, [R34.X4+0x440] ;
+        /*0a40*/              @!P4 FADD R5, R3, R0 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0a50*/              @!P4 STS [R34.X4+0x400], R5 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0a60*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0a70*/              @!P3 LDS R3, [R34.X4+0x400] ;
+        /*0a80*/              @!P3 LDS R0, [R34.X4+0x420] ;
+        /*0a90*/              @!P3 FADD R9, R3, R0 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0aa0*/              @!P3 STS [R34.X4+0x400], R9 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0ab0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0ac0*/              @!P2 LDS R3, [R34.X4+0x400] ;
+        /*0ad0*/              @!P2 LDS R0, [R34.X4+0x410] ;
+        /*0ae0*/              @!P2 FADD R7, R3, R0 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0af0*/              @!P2 STS [R34.X4+0x400], R7 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0b00*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0b10*/              @!P1 LDS R3, [R34.X4+0x400] ;
+        /*0b20*/              @!P1 LDS R0, [R34.X4+0x408] ;
+        /*0b30*/              @!P1 FADD R5, R3, R0 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0b40*/              @!P1 STS [R34.X4+0x400], R5 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0b50*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:24  shmem[tid] = binary_operand(shmem[tid], shmem[tid + stride])
+        /*0b60*/              @!P0 LDS R3, [R34.X4+0x400] ;
+        /*0b70*/              @!P0 LDS R0, [R34.X4+0x404] ;
+        /*0b80*/              @!P0 FADD R3, R3, R0 ;
+	// cute_softmax.py:133  @cute.jit
+        /*0b90*/              @!P0 STS [R34.X4+0x400], R3 ;
+	// cute_softmax.py:25  cute.arch.sync_threads()
+        /*0ba0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_softmax.py:27  return shmem[0]
+        /*0bb0*/                   LDS R11, [0x400] ;
+.L_x_10:
+	// cute_softmax.py:130  outRow[idx:V] = cute.math.exp(v - row_max) / row_sum
+        /*0bc0*/                   MUFU.RCP R5, R11 ;
+	// cute_softmax.py:129  v = xRow[idx:V]
+        /*0bd0*/                   LDG.E.128 R24, [R22.64] ;
+	// cute_softmax.py:130  outRow[idx:V] = cute.math.exp(v - row_max) / row_sum
+        /*0be0*/                   MOV R18, 0x3bbb989d ;
+        /*0bf0*/                   BSSY B2, `(.L_x_2) ;
+        /*0c00*/                   MOV R4, 0x437c0000 ;
+        /*0c10*/                   FADD R19, -R28.reuse, R24 ;
+        /*0c20*/                   FADD R21, -R28.reuse, R25 ;
+        /*0c30*/                   FADD R20, -R28, R26 ;
+        /*0c40*/                   FFMA.SAT R3, R19, R18, 0.5 ;
+        /*0c50*/                   FFMA.RM R6, R3, R4, 12582913 ;
+        /*0c60*/                   FADD R0, R6.reuse, -12583039 ;
+        /*0c70*/                   SHF.L.U32 R6, R6, 0x17, RZ ;
+        /*0c80*/                   FFMA R0, R19.reuse, 1.4426950216293334961, -R0 ;
+        /*0c90*/                   FFMA R0, R19, 1.925963033500011079e-08, R0 ;
+        /*0ca0*/                   FFMA.SAT R3, R21, R18, 0.5 ;
+        /*0cb0*/                   FADD R19, -R28, R27 ;
+        /*0cc0*/                   MUFU.EX2 R9, R0 ;
+        /*0cd0*/                   FFMA.RM R8, R3, R4, 12582913 ;
+        /*0ce0*/                   FADD R2, R8, -12583039 ;
+        /*0cf0*/                   FFMA R2, R21.reuse, 1.4426950216293334961, -R2 ;
+        /*0d00*/                   FFMA R2, R21, 1.925963033500011079e-08, R2 ;
+        /*0d10*/                   FFMA.SAT R7, R20.reuse, R18, 0.5 ;
+        /*0d20*/                   FFMA.RM R7, R7, R4, 12582913 ;
+        /*0d30*/                   MUFU.EX2 R2, R2 ;
+        /*0d40*/                   FADD R3, R7.reuse, -12583039 ;
+        /*0d50*/                   SHF.L.U32 R7, R7, 0x17, RZ ;
+        /*0d60*/                   FFMA R3, R20.reuse, 1.4426950216293334961, -R3 ;
+        /*0d70*/                   FFMA R3, R20, 1.925963033500011079e-08, R3 ;
+        /*0d80*/                   FFMA.SAT R13, R19, R18, 0.5 ;
+        /*0d90*/                   MUFU.EX2 R10, R3 ;
+        /*0da0*/                   FFMA.RM R12, R13, R4, 12582913 ;
+        /*0db0*/                   SHF.L.U32 R13, R8, 0x17, RZ ;
+        /*0dc0*/                   FADD R4, R12.reuse, -12583039 ;
+        /*0dd0*/                   FFMA R4, R19, 1.4426950216293334961, -R4 ;
+        /*0de0*/                   FMUL R0, R13, R2 ;
+        /*0df0*/                   SHF.L.U32 R13, R12, 0x17, RZ ;
+        /*0e00*/                   FFMA R4, R19, 1.925963033500011079e-08, R4 ;
+        /*0e10*/                   FCHK P0, R0, R11 ;
+        /*0e20*/                   FFMA R14, -R11, R5, 1 ;
+        /*0e30*/                   FFMA R5, R5, R14, R5 ;
+        /*0e40*/                   FFMA R2, R0, R5, RZ ;
+        /*0e50*/                   MUFU.EX2 R4, R4 ;
+        /*0e60*/                   FMUL R3, R6, R9 ;
+        /*0e70*/                   FMUL R7, R7, R10 ;
+        /*0e80*/                   FFMA R15, -R11, R2, R0 ;
+        /*0e90*/                   FFMA R17, R15, R5, R2 ;
+        /*0ea0*/                   FMUL R9, R13, R4 ;
+        /*0eb0*/              @!P0 BRA `(.L_x_3) ;
+        /*0ec0*/                   MOV R4, 0xee0 ;
+        /*0ed0*/                   CALL.REL.NOINC `($__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*0ee0*/                   MOV R17, R19 ;
+.L_x_3:
+        /*0ef0*/                   BSYNC B2 ;
+.L_x_2:
+        /*0f00*/                   MUFU.RCP R0, R11 ;
+        /*0f10*/                   BSSY B2, `(.L_x_4) ;
+        /*0f20*/                   FCHK P0, R3, R11 ;
+        /*0f30*/                   FFMA R5, -R11, R0, 1 ;
+        /*0f40*/                   FFMA R0, R0, R5, R0 ;
+        /*0f50*/                   FFMA R2, R3, R0, RZ ;
+        /*0f60*/                   FFMA R5, -R11, R2, R3 ;
+        /*0f70*/                   FFMA R16, R5, R0, R2 ;
+        /*0f80*/              @!P0 BRA `(.L_x_5) ;
+        /*0f90*/                   MOV R0, R3 ;
+        /*0fa0*/                   MOV R4, 0xfc0 ;
+        /*0fb0*/                   CALL.REL.NOINC `($__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*0fc0*/                   MOV R16, R19 ;
+.L_x_5:
+        /*0fd0*/                   BSYNC B2 ;
+.L_x_4:
+        /*0fe0*/                   MUFU.RCP R0, R11 ;
+        /*0ff0*/                   BSSY B2, `(.L_x_6) ;
+        /*1000*/                   FCHK P0, R7, R11 ;
+        /*1010*/                   FFMA R3, -R11, R0, 1 ;
+        /*1020*/                   FFMA R0, R0, R3, R0 ;
+        /*1030*/                   FFMA R2, R7, R0, RZ ;
+        /*1040*/                   FFMA R3, -R11, R2, R7 ;
+        /*1050*/                   FFMA R18, R3, R0, R2 ;
+        /*1060*/              @!P0 BRA `(.L_x_7) ;
+        /*1070*/                   MOV R0, R7 ;
+        /*1080*/                   MOV R4, 0x10a0 ;
+        /*1090*/                   CALL.REL.NOINC `($__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*10a0*/                   MOV R18, R19 ;
+.L_x_7:
+        /*10b0*/                   BSYNC B2 ;
+.L_x_6:
+        /*10c0*/                   MUFU.RCP R0, R11 ;
+        /*10d0*/                   BSSY B2, `(.L_x_8) ;
+        /*10e0*/                   FCHK P0, R9, R11 ;
+        /*10f0*/                   FFMA R3, -R11, R0, 1 ;
+        /*1100*/                   FFMA R0, R0, R3, R0 ;
+        /*1110*/                   FFMA R2, R9, R0, RZ ;
+        /*1120*/                   FFMA R19, -R11, R2, R9 ;
+        /*1130*/                   FFMA R19, R19, R0, R2 ;
+        /*1140*/              @!P0 BRA `(.L_x_9) ;
+        /*1150*/                   MOV R0, R9 ;
+        /*1160*/                   MOV R4, 0x1180 ;
+        /*1170*/                   CALL.REL.NOINC `($__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+.L_x_9:
+        /*1180*/                   BSYNC B2 ;
+.L_x_8:
+	// cute_softmax.py:133  @cute.jit
+        /*1190*/                   ISETP.GE.U32.AND P1, PT, R32, 0xc00, PT ;
+        /*11a0*/                   IMAD.MOV.U32 R0, RZ, RZ, 0x4 ;
+        /*11b0*/                   IADD3 R22, P0, R22, 0x1000, RZ ;
+        /*11c0*/                   IADD3 R32, R32, 0x400, RZ ;
+        /*11d0*/                   IMAD.WIDE.U32 R2, R29.reuse, R0, c[0x0][0x168] ;
+        /*11e0*/                   IADD3 R29, R29, 0x400, RZ ;
+        /*11f0*/                   IMAD.X R23, RZ, RZ, R23, P0 ;
+        /*1200*/                   STG.E.128 [R2.64], R16 ;
+        /*1210*/              @!P1 BRA `(.L_x_10) ;
+        /*1220*/                   EXIT ;
+        .type           $__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath,@function
+        .size           $__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath,(.L_x_23 - $__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath)
+$__internal_0_$__cuda_sm3x_div_rn_noftz_f32_slowpath:
+        /*1230*/                   SHF.R.U32.HI R2, RZ, 0x17, R11.reuse ;
+        /*1240*/                   BSSY B1, `(.L_x_11) ;
+        /*1250*/                   SHF.R.U32.HI R19, RZ, 0x17, R0.reuse ;
+        /*1260*/                   IMAD.MOV.U32 R10, RZ, RZ, R0 ;
+        /*1270*/                   LOP3.LUT R2, R2, 0xff, RZ, 0xc0, !PT ;
+        /*1280*/                   IMAD.MOV.U32 R13, RZ, RZ, R11 ;
+        /*1290*/                   LOP3.LUT R19, R19, 0xff, RZ, 0xc0, !PT ;
+        /*12a0*/                   IADD3 R5, R2, -0x1, RZ ;
+        /*12b0*/                   IADD3 R6, R19, -0x1, RZ ;
+        /*12c0*/                   ISETP.GT.U32.AND P0, PT, R5, 0xfd, PT ;
+        /*12d0*/                   ISETP.GT.U32.OR P0, PT, R6, 0xfd, P0 ;
+        /*12e0*/              @!P0 IMAD.MOV.U32 R8, RZ, RZ, RZ ;
+        /*12f0*/              @!P0 BRA `(.L_x_12) ;
+        /*1300*/                   FSETP.GTU.FTZ.AND P1, PT, |R0|, +INF , PT ;
+        /*1310*/                   FSETP.GTU.FTZ.AND P0, PT, |R11|, +INF , PT ;
+        /*1320*/                   PLOP3.LUT P0, PT, P1, P0, PT, 0xa8, 0x0 ;
+        /*1330*/               @P0 BRA `(.L_x_13) ;
+        /*1340*/                   LOP3.LUT P0, RZ, R13, 0x7fffffff, R10, 0xc8, !PT ;
+        /*1350*/              @!P0 BRA `(.L_x_14) ;
+        /*1360*/                   FSETP.NEU.FTZ.AND P0, PT, |R0|.reuse, +INF , PT ;
+        /*1370*/                   FSETP.NEU.FTZ.AND P1, PT, |R11|, +INF , PT ;
+        /*1380*/                   FSETP.NEU.FTZ.AND P2, PT, |R0|, +INF , PT ;
+        /*1390*/              @!P1 BRA !P0, `(.L_x_14) ;
+        /*13a0*/                   LOP3.LUT P0, RZ, R10, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*13b0*/                   PLOP3.LUT P0, PT, P1, P0, PT, 0x2a, 0x0 ;
+        /*13c0*/               @P0 BRA `(.L_x_15) ;
+        /*13d0*/                   LOP3.LUT P0, RZ, R13, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*13e0*/                   PLOP3.LUT P0, PT, P2, P0, PT, 0x2a, 0x0 ;
+        /*13f0*/               @P0 BRA `(.L_x_16) ;
+        /*1400*/                   ISETP.GE.AND P1, PT, R6, RZ, PT ;
+        /*1410*/                   ISETP.GE.AND P0, PT, R5, RZ, PT ;
+        /*1420*/               @P1 IMAD.MOV.U32 R8, RZ, RZ, RZ ;
+        /*1430*/              @!P1 MOV R8, 0xffffffc0 ;
+        /*1440*/              @!P1 FFMA R10, R0, 1.84467440737095516160e+19, RZ ;
+        /*1450*/              @!P0 FFMA R13, R11, 1.84467440737095516160e+19, RZ ;
+        /*1460*/              @!P0 IADD3 R8, R8, 0x40, RZ ;
+.L_x_12:
+        /*1470*/                   LEA R12, R2, 0xc0800000, 0x17 ;
+        /*1480*/                   BSSY B0, `(.L_x_17) ;
+        /*1490*/                   IADD3 R19, R19, -0x7f, RZ ;
+        /*14a0*/                   IADD3 R12, -R12, R13, RZ ;
+        /*14b0*/                   IMAD R15, R19, -0x800000, R10 ;
+        /*14c0*/                   MUFU.RCP R5, R12 ;
+        /*14d0*/                   FADD.FTZ R6, -R12, -RZ ;
+        /*14e0*/                   FFMA R0, R5, R6, 1 ;
+        /*14f0*/                   FFMA R0, R5, R0, R5 ;
+        /*1500*/                   FFMA R13, R15, R0, RZ ;
+        /*1510*/                   FFMA R5, R6, R13, R15 ;
+        /*1520*/                   FFMA R5, R0, R5, R13 ;
+        /*1530*/                   IADD3 R13, R19, 0x7f, -R2 ;
+        /*1540*/                   FFMA R6, R6, R5, R15 ;
+        /*1550*/                   IADD3 R13, R13, R8, RZ ;
+        /*1560*/                   FFMA R10, R0, R6, R5 ;
+        /*1570*/                   SHF.R.U32.HI R2, RZ, 0x17, R10 ;
+        /*1580*/                   LOP3.LUT R2, R2, 0xff, RZ, 0xc0, !PT ;
+        /*1590*/                   IADD3 R2, R2, R13, RZ ;
+        /*15a0*/                   IADD3 R8, R2, -0x1, RZ ;
+        /*15b0*/                   ISETP.GE.U32.AND P0, PT, R8, 0xfe, PT ;
+        /*15c0*/              @!P0 BRA `(.L_x_18) ;
+        /*15d0*/                   ISETP.GT.AND P0, PT, R2, 0xfe, PT ;
+        /*15e0*/               @P0 BRA `(.L_x_19) ;
+        /*15f0*/                   ISETP.GE.AND P0, PT, R2, 0x1, PT ;
+        /*1600*/               @P0 BRA `(.L_x_20) ;
+        /*1610*/                   ISETP.GE.AND P0, PT, R2, -0x18, PT ;
+        /*1620*/                   LOP3.LUT R10, R10, 0x80000000, RZ, 0xc0, !PT ;
+        /*1630*/              @!P0 BRA `(.L_x_20) ;
+        /*1640*/                   FFMA.RZ R8, R0.reuse, R6.reuse, R5.reuse ;
+        /*1650*/                   FFMA.RP R12, R0.reuse, R6.reuse, R5.reuse ;
+        /*1660*/                   FFMA.RM R5, R0, R6, R5 ;
+        /*1670*/                   IADD3 R0, R2, 0x20, RZ ;
+        /*1680*/                   LOP3.LUT R8, R8, 0x7fffff, RZ, 0xc0, !PT ;
+        /*1690*/                   ISETP.NE.AND P0, PT, R2, RZ, PT ;
+        /*16a0*/                   LOP3.LUT R13, R8, 0x800000, RZ, 0xfc, !PT ;
+        /*16b0*/                   ISETP.NE.AND P1, PT, R2, RZ, PT ;
+        /*16c0*/                   IMAD.MOV R2, RZ, RZ, -R2 ;
+        /*16d0*/                   SHF.L.U32 R0, R13, R0, RZ ;
+        /*16e0*/                   FSETP.NEU.FTZ.AND P2, PT, R12, R5, PT ;
+        /*16f0*/                   SEL R2, R2, RZ, P0 ;
+        /*1700*/                   ISETP.NE.AND P1, PT, R0, RZ, P1 ;
+        /*1710*/                   SHF.R.U32.HI R13, RZ, R2, R13 ;
+        /*1720*/                   PLOP3.LUT P1, PT, P2, P1, PT, 0xa8, 0x0 ;
+        /*1730*/                   SHF.R.U32.HI R2, RZ, 0x1, R13 ;
+        /*1740*/                   SEL R5, RZ, 0x1, !P1 ;
+        /*1750*/                   LOP3.LUT R0, R5, 0x1, R2, 0xf8, !PT ;
+        /*1760*/                   LOP3.LUT R13, R0, R13, RZ, 0xc0, !PT ;
+        /*1770*/                   IMAD.IADD R13, R2, 0x1, R13 ;
+        /*1780*/                   LOP3.LUT R10, R13, R10, RZ, 0xfc, !PT ;
+        /*1790*/                   BRA `(.L_x_20) ;
+.L_x_19:
+        /*17a0*/                   LOP3.LUT R10, R10, 0x80000000, RZ, 0xc0, !PT ;
+        /*17b0*/                   LOP3.LUT R10, R10, 0x7f800000, RZ, 0xfc, !PT ;
+        /*17c0*/                   BRA `(.L_x_20) ;
+.L_x_18:
+        /*17d0*/                   LEA R10, R13, R10, 0x17 ;
+.L_x_20:
+        /*17e0*/                   BSYNC B0 ;
+.L_x_17:
+        /*17f0*/                   BRA `(.L_x_21) ;
+.L_x_16:
+        /*1800*/                   LOP3.LUT R10, R13, 0x80000000, R10, 0x48, !PT ;
+        /*1810*/                   LOP3.LUT R10, R10, 0x7f800000, RZ, 0xfc, !PT ;
+        /*1820*/                   BRA `(.L_x_21) ;
+.L_x_15:
+        /*1830*/                   LOP3.LUT R10, R13, 0x80000000, R10, 0x48, !PT ;
+        /*1840*/                   BRA `(.L_x_21) ;
+.L_x_14:
+        /*1850*/                   MUFU.RSQ R10, -QNAN  ;
+        /*1860*/                   BRA `(.L_x_21) ;
+.L_x_13:
+        /*1870*/                   FADD.FTZ R10, R0, R11 ;
+.L_x_21:
+        /*1880*/                   BSYNC B1 ;
+.L_x_11:
+        /*1890*/                   MOV R5, 0x0 ;
+        /*18a0*/                   MOV R19, R10 ;
+        /*18b0*/                   RET.REL.NODEC R4 `(kernel_cutlass_softmax_online_kernel_tensorptrf32gmemalign16o4096409640961_tensorptrf32gmemalign16o4096409640961_4_0) ;
+.L_x_22:
+        /*18c0*/                   BRA `(.L_x_22);
+        /*18d0*/                   NOP;
+        /*18e0*/                   NOP;
+        /*18f0*/                   NOP;
+        /*1900*/                   NOP;
+        /*1910*/                   NOP;
+        /*1920*/                   NOP;
+        /*1930*/                   NOP;
+        /*1940*/                   NOP;
+        /*1950*/                   NOP;
+        /*1960*/                   NOP;
+        /*1970*/                   NOP;
+.L_x_23:
