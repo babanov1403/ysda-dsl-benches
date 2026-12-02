@@ -1,0 +1,121 @@
+	.headerflags	@"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_SM86 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM86)"
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.triton_red_fused_cumsum_0 --------------------------
+	.section	.text.triton_red_fused_cumsum_0,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=14"
+	.align	128
+        .global         triton_red_fused_cumsum_0
+        .type           triton_red_fused_cumsum_0,@function
+        .size           triton_red_fused_cumsum_0,(.L_x_2 - triton_red_fused_cumsum_0)
+        .other          triton_red_fused_cumsum_0,@"STO_CUDA_ENTRY STV_DEFAULT"
+triton_red_fused_cumsum_0:
+.text.triton_red_fused_cumsum_0:
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:23  def triton_red_fused_cumsum_0(in_ptr0, out_ptr0, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:33  for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+        /*0010*/                   IMAD.MOV.U32 R0, RZ, RZ, c[0x0][0x170] ;
+        /*0020*/                   ISETP.GE.AND P0, PT, R0, 0x1, PT ;
+        /*0030*/              @!P0 EXIT ;
+        /*0040*/                   S2R R2, SR_TID.X ;
+        /*0050*/                   MOV R6, 0x7fc00000 ;
+        /*0060*/                   IMAD.MOV.U32 R7, RZ, RZ, RZ ;
+        /*0070*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0080*/                   LOP3.LUT R0, R2.reuse, 0x1f, RZ, 0xc0, !PT ;
+        /*0090*/                   LOP3.LUT P0, RZ, R2, 0x20, RZ, 0xc0, !PT ;
+        /*00a0*/                   ISETP.GT.U32.AND P1, PT, R0.reuse, 0xf, PT ;
+        /*00b0*/                   ISETP.GT.U32.AND P2, PT, R0, 0x7, PT ;
+        /*00c0*/                   ISETP.GT.U32.AND P3, PT, R0, 0x3, PT ;
+.L_x_0:
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:35  r0_mask = r0_index < r0_numel
+        /*00d0*/                   IMAD.IADD R11, R0, 0x1, R7 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:39  tmp0 = tl.load(in_ptr0 + (r0_0), r0_mask, eviction_policy='evict_first', other=0.0)
+        /*00e0*/                   MOV R9, RZ ;
+        /*00f0*/                   IMAD.MOV.U32 R10, RZ, RZ, 0x4 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:35  r0_mask = r0_index < r0_numel
+        /*0100*/                   ISETP.GE.AND P4, PT, R11.reuse, c[0x0][0x170], PT ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:39  tmp0 = tl.load(in_ptr0 + (r0_0), r0_mask, eviction_policy='evict_first', other=0.0)
+        /*0110*/                   IMAD.WIDE R4, R11, R10, c[0x0][0x160] ;
+        /*0120*/              @!P4 MOV R2, 0x0 ;
+        /*0130*/              @!P4 IMAD.MOV.U32 R3, RZ, RZ, 0x12f00000 ;
+        /*0140*/              @!P4 R2UR UR6, R2 ;
+        /*0150*/              @!P4 R2UR UR7, R3 ;
+        /*0160*/              @!P4 LDG.E.EF R9, desc[UR6][R4.64] ;
+        /*0170*/                   ISETP.NE.U32.AND P4, PT, R0, RZ, PT ;
+        /*0180*/                   ISETP.LT.AND P5, PT, R11, c[0x0][0x170], !P0 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*0190*/                   SHFL.UP PT, R8, R9, 0x1, RZ ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:12  tmp0 = arg0_0 + arg1_0  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*01a0*/               @P4 FADD R9, R8, R9 ;
+        /*01b0*/                   ISETP.GT.U32.AND P4, PT, R0, 0x1, PT ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*01c0*/                   SHFL.UP PT, R8, R9, 0x2, RZ ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:12  tmp0 = arg0_0 + arg1_0  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*01d0*/               @P4 FADD R9, R9, R8 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:43  tmp5 = triton_helpers.select_one((tmp4), rbase == (RBLOCK - 1), dim=-1, keep_dims=True)
+        /*01e0*/                   ISETP.NE.U32.AND P4, PT, R0, 0x1f, PT ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*01f0*/                   SHFL.UP PT, R2, R9, 0x4, RZ ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:12  tmp0 = arg0_0 + arg1_0  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*0200*/               @P3 FADD R9, R9, R2 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*0210*/                   SHFL.UP PT, R2, R9, 0x8, RZ ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:12  tmp0 = arg0_0 + arg1_0  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*0220*/               @P2 FADD R9, R9, R2 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*0230*/                   SHFL.UP PT, R2, R9, 0x10, RZ ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:12  tmp0 = arg0_0 + arg1_0  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:42  tmp4, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*0240*/               @P1 FADD R9, R9, R2 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:48  tl.store(out_ptr0 + (tl.broadcast_to(r0_0, [XBLOCK, R0_BLOCK])), tmp8, r0_mask)
+        /*0250*/                   IMAD.WIDE R2, R11, R10, c[0x0][0x168] ;
+	// triton_helpers.py:954  iy = tl.sum(ix * mask, dim, keep_dims=keep_dims)  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:43  tmp5 = triton_helpers.select_one((tmp4), rbase == (RBLOCK - 1), dim=-1, keep_dims=True))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:43  tmp5 = triton_helpers.select_one((tmp4), rbase == (RBLOCK - 1), dim=-1, keep_dims=True)
+        /*0260*/                   SEL R4, R9, RZ, !P4 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:46  tmp8 = tl.where(roffset > 0, tmp7, tmp4)
+        /*0270*/                   ISETP.GT.AND P4, PT, R7.reuse, RZ, PT ;
+	// standard.py:293  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)  (inlined at triton_helpers.py:954  iy = tl.sum(ix * mask, dim, keep_dims=keep_dims))
+	// triton_helpers.py:954  iy = tl.sum(ix * mask, dim, keep_dims=keep_dims)  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:43  tmp5 = triton_helpers.select_one((tmp4), rbase == (RBLOCK - 1), dim=-1, keep_dims=True))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:43  tmp5 = triton_helpers.select_one((tmp4), rbase == (RBLOCK - 1), dim=-1, keep_dims=True)
+        /*0280*/                   REDUX.SUM.S32 UR6, R4 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:33  for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+        /*0290*/                   IADD3 R7, R7, 0x20, RZ ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:45  tmp7 = tmp3 + tmp4
+        /*02a0*/               @P4 FADD R9, R9, R6 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:48  tl.store(out_ptr0 + (tl.broadcast_to(r0_0, [XBLOCK, R0_BLOCK])), tmp8, r0_mask)
+        /*02b0*/               @P5 STG.E [R2.64], R9 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:33  for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+        /*02c0*/                   ISETP.GE.AND P5, PT, R7, c[0x0][0x170], PT ;
+	// standard.py:293  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)  (inlined at triton_helpers.py:954  iy = tl.sum(ix * mask, dim, keep_dims=keep_dims))
+	// triton_helpers.py:954  iy = tl.sum(ix * mask, dim, keep_dims=keep_dims)  (inlined at cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:43  tmp5 = triton_helpers.select_one((tmp4), rbase == (RBLOCK - 1), dim=-1, keep_dims=True))
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:43  tmp5 = triton_helpers.select_one((tmp4), rbase == (RBLOCK - 1), dim=-1, keep_dims=True)
+        /*02d0*/                   IMAD.U32 R5, RZ, RZ, UR6 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:44  tmp6 = tmp3 + tmp5
+        /*02e0*/               @P4 FADD R5, R5, R6 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:48  tl.store(out_ptr0 + (tl.broadcast_to(r0_0, [XBLOCK, R0_BLOCK])), tmp8, r0_mask)
+        /*02f0*/                   MOV R6, R5 ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:33  for r0_offset in tl.range(0, r0_numel, R0_BLOCK):
+        /*0300*/              @!P5 BRA `(.L_x_0) ;
+	// cnklqgfrc2jgrdbrhv3kr7hy23v45fp5ou3owz6akuan5xmm35yi.py:23  def triton_red_fused_cumsum_0(in_ptr0, out_ptr0, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+        /*0310*/                   EXIT ;
+.L_x_1:
+        /*0320*/                   BRA `(.L_x_1);
+        /*0330*/                   NOP;
+        /*0340*/                   NOP;
+        /*0350*/                   NOP;
+        /*0360*/                   NOP;
+        /*0370*/                   NOP;
+        /*0380*/                   NOP;
+        /*0390*/                   NOP;
+        /*03a0*/                   NOP;
+        /*03b0*/                   NOP;
+        /*03c0*/                   NOP;
+        /*03d0*/                   NOP;
+        /*03e0*/                   NOP;
+        /*03f0*/                   NOP;
+.L_x_2:

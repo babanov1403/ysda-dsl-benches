@@ -1,0 +1,65 @@
+	.headerflags	@"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_SM86 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM86)"
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.triton_per_fused_cumsum_0 --------------------------
+	.section	.text.triton_per_fused_cumsum_0,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=10"
+	.align	128
+        .global         triton_per_fused_cumsum_0
+        .type           triton_per_fused_cumsum_0,@function
+        .size           triton_per_fused_cumsum_0,(.L_x_1 - triton_per_fused_cumsum_0)
+        .other          triton_per_fused_cumsum_0,@"STO_CUDA_ENTRY STV_DEFAULT"
+triton_per_fused_cumsum_0:
+.text.triton_per_fused_cumsum_0:
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:23  def triton_per_fused_cumsum_0(in_ptr0, out_ptr0, xnumel, r0_numel, XBLOCK : tl.constexpr):
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:32  r0_index = tl.arange(0, R0_BLOCK)[None, :]
+        /*0010*/                   S2R R6, SR_TID.X ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:38  tmp0 = tl.load(in_ptr0 + (r0_0), r0_mask, eviction_policy='evict_first', other=0.0)
+        /*0020*/                   MOV R5, 0x4 ;
+        /*0030*/                   UMOV UR4, 0x0 ;
+        /*0040*/                   UMOV UR5, 0x12f00000 ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:32  r0_index = tl.arange(0, R0_BLOCK)[None, :]
+        /*0050*/                   LOP3.LUT R4, R6, 0x3, RZ, 0xc0, !PT ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:38  tmp0 = tl.load(in_ptr0 + (r0_0), r0_mask, eviction_policy='evict_first', other=0.0)
+        /*0060*/                   IMAD.WIDE.U32 R2, R4, R5, c[0x0][0x160] ;
+        /*0070*/                   LDG.E.EF R7, desc[UR4][R2.64] ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*0080*/                   ISETP.NE.U32.AND P0, PT, R4, RZ, PT ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:42  tl.store(out_ptr0 + (tl.broadcast_to(r0_0, [XBLOCK, R0_BLOCK])), tmp3, r0_mask)
+        /*0090*/                   LOP3.LUT P1, RZ, R6, 0x3c, RZ, 0xc0, !PT ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*00a0*/                   SHFL.UP PT, R0, R7, 0x1, RZ ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:12  tmp0 = arg0_0 + arg1_0  (inlined at c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0))
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*00b0*/               @P0 FADD R7, R7, R0 ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*00c0*/                   ISETP.GT.U32.AND P0, PT, R4.reuse, 0x1, PT ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:42  tl.store(out_ptr0 + (tl.broadcast_to(r0_0, [XBLOCK, R0_BLOCK])), tmp3, r0_mask)
+        /*00d0*/                   IMAD.WIDE.U32 R4, R4, R5, c[0x0][0x168] ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*00e0*/                   SHFL.UP PT, R0, R7, 0x2, RZ ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:12  tmp0 = arg0_0 + arg1_0  (inlined at c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0))
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:41  tmp3, = tl.associative_scan((tmp2,), 1, _triton_helper_fn_add0)
+        /*00f0*/               @P0 FADD R7, R7, R0 ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:42  tl.store(out_ptr0 + (tl.broadcast_to(r0_0, [XBLOCK, R0_BLOCK])), tmp3, r0_mask)
+        /*0100*/               @P1 EXIT ;
+        /*0110*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*0120*/                   STG.E [R4.64], R7 ;
+	// c4qub6s4i7mh4r65ykkijxavudtjmv5xv5uip3rrumf5fxjt4amy.py:23  def triton_per_fused_cumsum_0(in_ptr0, out_ptr0, xnumel, r0_numel, XBLOCK : tl.constexpr):
+        /*0130*/                   EXIT ;
+.L_x_0:
+        /*0140*/                   BRA `(.L_x_0);
+        /*0150*/                   NOP;
+        /*0160*/                   NOP;
+        /*0170*/                   NOP;
+        /*0180*/                   NOP;
+        /*0190*/                   NOP;
+        /*01a0*/                   NOP;
+        /*01b0*/                   NOP;
+        /*01c0*/                   NOP;
+        /*01d0*/                   NOP;
+        /*01e0*/                   NOP;
+        /*01f0*/                   NOP;
+.L_x_1:

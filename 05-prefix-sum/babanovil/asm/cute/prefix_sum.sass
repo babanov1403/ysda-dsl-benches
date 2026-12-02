@@ -1,0 +1,658 @@
+	.target	sm_86
+
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4 --------------------------
+	.section	.text.kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=10"
+	.align	128
+        .global         kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4
+        .type           kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4,@function
+        .size           kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4,(.L_x_11 - kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4)
+        .other          kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4,@"STO_CUDA_ENTRY STV_DEFAULT"
+kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4:
+.text.kernel_cutlass_union_block_results_kernel_tensorptrf32gmemalign16o167772161_4:
+	// cute_prefix_sum.py:56  @cute.kernel
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	// cute_prefix_sum.py:59  bid, _, _ = cute.arch.block_idx()
+        /*0010*/                   S2R R4, SR_CTAID.X ;
+	// cute_prefix_sum.py:58  tid, _, _ = cute.arch.thread_idx()
+        /*0020*/                   S2R R3, SR_TID.X ;
+	// cute_prefix_sum.py:60  base = (bid + 1) * GROUP_SIZE
+        /*0030*/                   SHF.L.U32 R4, R4, 0x8, RZ ;
+	// cute_prefix_sum.py:62  if (tid < GROUP_SIZE - 1) & (base + tid < out.shape[0]):
+        /*0040*/                   IADD3 R2, R3, 0x100, R4 ;
+        /*0050*/                   ISETP.GT.AND P0, PT, R2, 0xffffff, PT ;
+        /*0060*/                   ISETP.EQ.U32.OR P0, PT, R3, 0xff, P0 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0070*/               @P0 EXIT ;
+	// cute_prefix_sum.py:63  out[base + tid] += out[base - 1]
+        /*0080*/                   MOV R3, 0x4 ;
+        /*0090*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*00a0*/                   IMAD.WIDE R4, R4, R3, c[0x0][0x160] ;
+        /*00b0*/                   IMAD.WIDE R2, R2, R3, c[0x0][0x160] ;
+        /*00c0*/                   LDG.E R5, [R4.64+0x3fc] ;
+        /*00d0*/                   LDG.E R0, [R2.64] ;
+        /*00e0*/                   FADD R7, R0, R5 ;
+        /*00f0*/                   STG.E [R2.64], R7 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0100*/                   EXIT ;
+.L_x_0:
+        /*0110*/                   BRA `(.L_x_0);
+        /*0120*/                   NOP;
+        /*0130*/                   NOP;
+        /*0140*/                   NOP;
+        /*0150*/                   NOP;
+        /*0160*/                   NOP;
+        /*0170*/                   NOP;
+        /*0180*/                   NOP;
+        /*0190*/                   NOP;
+        /*01a0*/                   NOP;
+        /*01b0*/                   NOP;
+        /*01c0*/                   NOP;
+        /*01d0*/                   NOP;
+        /*01e0*/                   NOP;
+        /*01f0*/                   NOP;
+.L_x_11:
+
+
+//--------------------- .text.kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3 --------------------------
+	.section	.text.kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=10"
+	.align	128
+        .global         kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3
+        .type           kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3,@function
+        .size           kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3,(.L_x_12 - kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3)
+        .other          kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3,@"STO_CUDA_ENTRY STV_DEFAULT"
+kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3:
+.text.kernel_cutlass_union_block_results_kernel_tensorptrf32gmemo65536256_3:
+	// cute_prefix_sum.py:56  @cute.kernel
+        /*0000*/                   MOV R1, c[0x0][0x28] ;
+	// cute_prefix_sum.py:58  tid, _, _ = cute.arch.thread_idx()
+        /*0010*/                   S2R R2, SR_TID.X ;
+	// cute_prefix_sum.py:59  bid, _, _ = cute.arch.block_idx()
+        /*0020*/                   S2R R3, SR_CTAID.X ;
+	// cute_prefix_sum.py:60  base = (bid + 1) * GROUP_SIZE
+        /*0030*/                   LEA R0, R3, R2, 0x8 ;
+	// cute_prefix_sum.py:62  if (tid < GROUP_SIZE - 1) & (base + tid < out.shape[0]):
+        /*0040*/                   IADD3 R0, R0, 0x100, RZ ;
+        /*0050*/                   ISETP.GT.AND P0, PT, R0, 0xffff, PT ;
+        /*0060*/                   ISETP.EQ.U32.OR P0, PT, R2, 0xff, P0 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0070*/               @P0 EXIT ;
+	// cute_prefix_sum.py:63  out[base + tid] += out[base - 1]
+        /*0080*/                   IMAD.U32 R4, R3, 0x10000, RZ ;
+        /*0090*/                   MOV R3, 0x4 ;
+        /*00a0*/                   IMAD.SHL.U32 R2, R0, 0x100, RZ ;
+        /*00b0*/                   ULDC.64 UR4, c[0x0][0x118] ;
+        /*00c0*/                   IMAD.WIDE R4, R4, R3, c[0x0][0x160] ;
+        /*00d0*/                   IMAD.WIDE R2, R2, R3, c[0x0][0x160] ;
+        /*00e0*/                   LDG.E R5, [R4.64+0x3fc00] ;
+        /*00f0*/                   LDG.E R0, [R2.64] ;
+        /*0100*/                   FADD R7, R0, R5 ;
+        /*0110*/                   STG.E [R2.64], R7 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0120*/                   EXIT ;
+.L_x_1:
+        /*0130*/                   BRA `(.L_x_1);
+        /*0140*/                   NOP;
+        /*0150*/                   NOP;
+        /*0160*/                   NOP;
+        /*0170*/                   NOP;
+        /*0180*/                   NOP;
+        /*0190*/                   NOP;
+        /*01a0*/                   NOP;
+        /*01b0*/                   NOP;
+        /*01c0*/                   NOP;
+        /*01d0*/                   NOP;
+        /*01e0*/                   NOP;
+        /*01f0*/                   NOP;
+.L_x_12:
+
+
+//--------------------- .text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2 --------------------------
+	.section	.text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=12"
+	.align	128
+        .global         kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2
+        .type           kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2,@function
+        .size           kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2,(.L_x_13 - kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2)
+        .other          kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2,@"STO_CUDA_ENTRY STV_DEFAULT"
+kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2:
+.text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo25665536_tensorptrf32gmemo25665536_2:
+	// cute_prefix_sum.py:44  @cute.kernel
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	// cute_prefix_sum.py:46  tid, _, _ = cute.arch.thread_idx()
+        /*0010*/                   S2R R0, SR_TID.X ;
+        /*0020*/                   ULDC.64 UR4, c[0x0][0x118] ;
+	// cute_prefix_sum.py:47  bid, _, _ = cute.arch.block_idx()
+        /*0030*/                   S2R R3, SR_CTAID.X ;
+	// cute_prefix_sum.py:48  tidx = bid * GROUP_SIZE + tid
+        /*0040*/                   IMAD R2, R3, 0x100, R0 ;
+	// cute_prefix_sum.py:20  if tidx < n:
+        /*0050*/                   ISETP.GT.AND P2, PT, R2, 0xff, PT ;
+	// cute_prefix_sum.py:21  shmem[tid] = inp[tidx]
+        /*0060*/              @!P2 IMAD.U32 R4, R2, 0x10000, RZ ;
+        /*0070*/              @!P2 IMAD.MOV.U32 R5, RZ, RZ, 0x4 ;
+        /*0080*/              @!P2 IMAD.WIDE R4, R4, R5, c[0x0][0x160] ;
+        /*0090*/              @!P2 LDG.E R5, [R4.64] ;
+	// cute_prefix_sum.py:48  tidx = bid * GROUP_SIZE + tid
+        /*00a0*/                   IMAD.SHL.U32 R3, R3, 0x100, RZ ;
+        /*00b0*/                   IMAD R8, R0.reuse, 0x4, R3 ;
+        /*00c0*/                   LEA R6, R0, R3, 0x1 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*00d0*/                   IADD3 R6, R6, 0x1, RZ ;
+        /*00e0*/                   IADD3 R8, R8, 0x3, RZ ;
+        /*00f0*/                   ISETP.GT.AND P1, PT, R6, 0xff, PT ;
+        /*0100*/                   ISETP.GT.AND P0, PT, R8, 0xff, PT ;
+        /*0110*/                   IMAD R8, R0.reuse, 0x10, R3 ;
+        /*0120*/                   ISETP.GT.U32.OR P1, PT, R0.reuse, 0x7f, P1 ;
+        /*0130*/                   ISETP.GT.U32.OR P0, PT, R0, 0x3f, P0 ;
+        /*0140*/                   IADD3 R8, R8, 0xf, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0150*/              @!P2 STS [R0.X4], R5 ;
+	// cute_prefix_sum.py:22  cute.arch.sync_threads()
+        /*0160*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+        /*0170*/                   IMAD R5, R0, 0x8, R3 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0180*/                   IADD3 R5, R5, 0x7, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0190*/              @!P1 LDS.64 R6, [R0.X8] ;
+        /*01a0*/              @!P1 FADD R7, R6, R7 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*01b0*/              @!P1 STS [R0.X8+0x4], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*01c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*01d0*/                   ISETP.GT.AND P1, PT, R5, 0xff, PT ;
+        /*01e0*/                   ISETP.GT.U32.OR P1, PT, R0, 0x1f, P1 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*01f0*/              @!P0 LDS R9, [R0.X16+0x4] ;
+        /*0200*/              @!P0 LDS R4, [R0.X16+0xc] ;
+        /*0210*/              @!P0 FADD R5, R4, R9 ;
+        /*0220*/              @!P1 IMAD.SHL.U32 R4, R0.reuse, 0x20, RZ ;
+        /*0230*/                   IMAD R9, R0, 0x20, R3 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0240*/              @!P0 STS [R0.X16+0xc], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0250*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0260*/                   ISETP.GT.AND P0, PT, R8, 0xff, PT ;
+        /*0270*/                   IADD3 R9, R9, 0x1f, RZ ;
+        /*0280*/                   ISETP.GT.U32.OR P0, PT, R0, 0xf, P0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0290*/              @!P1 LDS R6, [R4+0x1c] ;
+        /*02a0*/              @!P1 LDS R7, [R4+0xc] ;
+        /*02b0*/              @!P1 FADD R7, R6, R7 ;
+        /*02c0*/              @!P0 SHF.L.U32 R6, R0.reuse, 0x6, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*02d0*/              @!P1 STS [R4+0x1c], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*02e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*02f0*/                   ISETP.GT.AND P1, PT, R9, 0xff, PT ;
+        /*0300*/                   IMAD R9, R0, 0x40, R3 ;
+        /*0310*/                   ISETP.GT.U32.OR P1, PT, R0, 0x7, P1 ;
+        /*0320*/                   IADD3 R9, R9, 0x3f, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0330*/              @!P0 LDS R5, [R6+0x3c] ;
+        /*0340*/              @!P0 LDS R8, [R6+0x1c] ;
+        /*0350*/              @!P0 FADD R5, R5, R8 ;
+        /*0360*/              @!P1 IMAD.SHL.U32 R8, R0.reuse, 0x80, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0370*/              @!P0 STS [R6+0x3c], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0380*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0390*/                   ISETP.GT.AND P0, PT, R9, 0xff, PT ;
+        /*03a0*/                   LEA R9, R0.reuse, R3, 0x7 ;
+        /*03b0*/                   IMAD R3, R0.reuse, 0x100, R3 ;
+        /*03c0*/                   ISETP.GT.U32.OR P0, PT, R0, 0x3, P0 ;
+        /*03d0*/                   IADD3 R9, R9, 0x7f, RZ ;
+        /*03e0*/                   IADD3 R3, R3, 0xff, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*03f0*/              @!P1 LDS R4, [R8+0x7c] ;
+        /*0400*/              @!P1 LDS R7, [R8+0x3c] ;
+        /*0410*/              @!P1 FADD R7, R4, R7 ;
+        /*0420*/              @!P0 IMAD.SHL.U32 R4, R0, 0x100, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0430*/              @!P1 STS [R8+0x7c], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0440*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0450*/                   ISETP.GT.AND P1, PT, R9, 0xff, PT ;
+        /*0460*/                   ISETP.GT.U32.OR P1, PT, R0, 0x1, P1 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0470*/              @!P0 LDS R5, [R4+0xfc] ;
+        /*0480*/              @!P0 LDS R6, [R4+0x7c] ;
+        /*0490*/              @!P0 FADD R5, R5, R6 ;
+        /*04a0*/              @!P1 IMAD.SHL.U32 R6, R0, 0x200, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*04b0*/              @!P0 STS [R4+0xfc], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*04c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*04d0*/                   ISETP.GT.AND P0, PT, R3, 0xff, PT ;
+        /*04e0*/                   ISETP.NE.U32.OR P0, PT, R0, RZ, P0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*04f0*/              @!P0 IMAD.SHL.U32 R3, R0, 0x400, RZ ;
+        /*0500*/              @!P1 LDS R7, [R6+0x1fc] ;
+        /*0510*/              @!P1 LDS R8, [R6+0xfc] ;
+        /*0520*/              @!P1 FADD R7, R7, R8 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0530*/              @!P1 STS [R6+0x1fc], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0540*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0550*/              @!P0 LDS R4, [R3+0x3fc] ;
+        /*0560*/              @!P0 LDS R5, [R3+0x1fc] ;
+        /*0570*/              @!P0 FADD R4, R4, R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0580*/              @!P0 STS [R3+0x3fc], R4 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0590*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*05a0*/               @P2 EXIT ;
+	// cute_prefix_sum.py:36  target_sum_position = tid + 1
+        /*05b0*/                   BSSY B0, `(.L_x_2) ;
+        /*05c0*/                   IADD3 R0, R0, 0x1, RZ ;
+        /*05d0*/                   MOV R5, RZ ;
+.L_x_3:
+	// cute_prefix_sum.py:39  total += shmem[target_sum_position - 1]
+        /*05e0*/                   LDS R4, [R0.X4+-0x4] ;
+        /*05f0*/                   IADD3 R3, R0, -0x1, RZ ;
+	// cute_prefix_sum.py:40  target_sum_position = target_sum_position & (target_sum_position - 1)
+        /*0600*/                   LOP3.LUT P0, R0, R3, RZ, R0, 0xa0, !PT ;
+	// cute_prefix_sum.py:39  total += shmem[target_sum_position - 1]
+        /*0610*/                   FADD R5, R4, R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0620*/               @P0 BRA `(.L_x_3) ;
+        /*0630*/                   BSYNC B0 ;
+.L_x_2:
+	// cute_prefix_sum.py:53  out[tidx] = down(shmem, tid)
+        /*0640*/                   IMAD.U32 R2, R2, 0x10000, RZ ;
+        /*0650*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x4 ;
+        /*0660*/                   IMAD.WIDE R2, R2, R3, c[0x0][0x168] ;
+        /*0670*/                   STG.E [R2.64], R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0680*/                   EXIT ;
+.L_x_4:
+        /*0690*/                   BRA `(.L_x_4);
+        /*06a0*/                   NOP;
+        /*06b0*/                   NOP;
+        /*06c0*/                   NOP;
+        /*06d0*/                   NOP;
+        /*06e0*/                   NOP;
+        /*06f0*/                   NOP;
+        /*0700*/                   NOP;
+        /*0710*/                   NOP;
+        /*0720*/                   NOP;
+        /*0730*/                   NOP;
+        /*0740*/                   NOP;
+        /*0750*/                   NOP;
+        /*0760*/                   NOP;
+        /*0770*/                   NOP;
+.L_x_13:
+
+
+//--------------------- .text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1 --------------------------
+	.section	.text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=12"
+	.align	128
+        .global         kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1
+        .type           kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1,@function
+        .size           kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1,(.L_x_14 - kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1)
+        .other          kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1,@"STO_CUDA_ENTRY STV_DEFAULT"
+kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1:
+.text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemo65536256_tensorptrf32gmemo65536256_1:
+	// cute_prefix_sum.py:44  @cute.kernel
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	// cute_prefix_sum.py:46  tid, _, _ = cute.arch.thread_idx()
+        /*0010*/                   S2R R0, SR_TID.X ;
+        /*0020*/                   ULDC.64 UR4, c[0x0][0x118] ;
+	// cute_prefix_sum.py:47  bid, _, _ = cute.arch.block_idx()
+        /*0030*/                   S2R R3, SR_CTAID.X ;
+	// cute_prefix_sum.py:48  tidx = bid * GROUP_SIZE + tid
+        /*0040*/                   IMAD R2, R3, 0x100, R0 ;
+	// cute_prefix_sum.py:20  if tidx < n:
+        /*0050*/                   ISETP.GT.AND P2, PT, R2, 0xffff, PT ;
+	// cute_prefix_sum.py:21  shmem[tid] = inp[tidx]
+        /*0060*/              @!P2 IMAD.SHL.U32 R4, R2, 0x100, RZ ;
+        /*0070*/              @!P2 IMAD.MOV.U32 R5, RZ, RZ, 0x4 ;
+        /*0080*/              @!P2 IMAD.WIDE R4, R4, R5, c[0x0][0x160] ;
+        /*0090*/              @!P2 LDG.E R5, [R4.64] ;
+	// cute_prefix_sum.py:48  tidx = bid * GROUP_SIZE + tid
+        /*00a0*/                   IMAD.SHL.U32 R3, R3, 0x100, RZ ;
+        /*00b0*/                   IMAD R8, R0.reuse, 0x4, R3 ;
+        /*00c0*/                   LEA R6, R0, R3, 0x1 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*00d0*/                   IADD3 R6, R6, 0x1, RZ ;
+        /*00e0*/                   IADD3 R8, R8, 0x3, RZ ;
+        /*00f0*/                   ISETP.GT.AND P1, PT, R6, 0xffff, PT ;
+        /*0100*/                   ISETP.GT.AND P0, PT, R8, 0xffff, PT ;
+        /*0110*/                   IMAD R8, R0.reuse, 0x10, R3 ;
+        /*0120*/                   ISETP.GT.U32.OR P1, PT, R0.reuse, 0x7f, P1 ;
+        /*0130*/                   ISETP.GT.U32.OR P0, PT, R0, 0x3f, P0 ;
+        /*0140*/                   IADD3 R8, R8, 0xf, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0150*/              @!P2 STS [R0.X4], R5 ;
+	// cute_prefix_sum.py:22  cute.arch.sync_threads()
+        /*0160*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+        /*0170*/                   IMAD R5, R0, 0x8, R3 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0180*/                   IADD3 R5, R5, 0x7, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0190*/              @!P1 LDS.64 R6, [R0.X8] ;
+        /*01a0*/              @!P1 FADD R7, R6, R7 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*01b0*/              @!P1 STS [R0.X8+0x4], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*01c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*01d0*/                   ISETP.GT.AND P1, PT, R5, 0xffff, PT ;
+        /*01e0*/                   ISETP.GT.U32.OR P1, PT, R0, 0x1f, P1 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*01f0*/              @!P0 LDS R9, [R0.X16+0x4] ;
+        /*0200*/              @!P0 LDS R4, [R0.X16+0xc] ;
+        /*0210*/              @!P0 FADD R5, R4, R9 ;
+        /*0220*/              @!P1 IMAD.SHL.U32 R4, R0.reuse, 0x20, RZ ;
+        /*0230*/                   IMAD R9, R0, 0x20, R3 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0240*/              @!P0 STS [R0.X16+0xc], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0250*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0260*/                   ISETP.GT.AND P0, PT, R8, 0xffff, PT ;
+        /*0270*/                   IADD3 R9, R9, 0x1f, RZ ;
+        /*0280*/                   ISETP.GT.U32.OR P0, PT, R0, 0xf, P0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0290*/              @!P1 LDS R6, [R4+0x1c] ;
+        /*02a0*/              @!P1 LDS R7, [R4+0xc] ;
+        /*02b0*/              @!P1 FADD R7, R6, R7 ;
+        /*02c0*/              @!P0 SHF.L.U32 R6, R0.reuse, 0x6, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*02d0*/              @!P1 STS [R4+0x1c], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*02e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*02f0*/                   ISETP.GT.AND P1, PT, R9, 0xffff, PT ;
+        /*0300*/                   IMAD R9, R0, 0x40, R3 ;
+        /*0310*/                   ISETP.GT.U32.OR P1, PT, R0, 0x7, P1 ;
+        /*0320*/                   IADD3 R9, R9, 0x3f, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0330*/              @!P0 LDS R5, [R6+0x3c] ;
+        /*0340*/              @!P0 LDS R8, [R6+0x1c] ;
+        /*0350*/              @!P0 FADD R5, R5, R8 ;
+        /*0360*/              @!P1 IMAD.SHL.U32 R8, R0.reuse, 0x80, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0370*/              @!P0 STS [R6+0x3c], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0380*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0390*/                   ISETP.GT.AND P0, PT, R9, 0xffff, PT ;
+        /*03a0*/                   LEA R9, R0.reuse, R3, 0x7 ;
+        /*03b0*/                   IMAD R3, R0.reuse, 0x100, R3 ;
+        /*03c0*/                   ISETP.GT.U32.OR P0, PT, R0, 0x3, P0 ;
+        /*03d0*/                   IADD3 R9, R9, 0x7f, RZ ;
+        /*03e0*/                   IADD3 R3, R3, 0xff, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*03f0*/              @!P1 LDS R4, [R8+0x7c] ;
+        /*0400*/              @!P1 LDS R7, [R8+0x3c] ;
+        /*0410*/              @!P1 FADD R7, R4, R7 ;
+        /*0420*/              @!P0 IMAD.SHL.U32 R4, R0, 0x100, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0430*/              @!P1 STS [R8+0x7c], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0440*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0450*/                   ISETP.GT.AND P1, PT, R9, 0xffff, PT ;
+        /*0460*/                   ISETP.GT.U32.OR P1, PT, R0, 0x1, P1 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0470*/              @!P0 LDS R5, [R4+0xfc] ;
+        /*0480*/              @!P0 LDS R6, [R4+0x7c] ;
+        /*0490*/              @!P0 FADD R5, R5, R6 ;
+        /*04a0*/              @!P1 IMAD.SHL.U32 R6, R0, 0x200, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*04b0*/              @!P0 STS [R4+0xfc], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*04c0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*04d0*/                   ISETP.GT.AND P0, PT, R3, 0xffff, PT ;
+        /*04e0*/                   ISETP.NE.U32.OR P0, PT, R0, RZ, P0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*04f0*/              @!P0 IMAD.SHL.U32 R3, R0, 0x400, RZ ;
+        /*0500*/              @!P1 LDS R7, [R6+0x1fc] ;
+        /*0510*/              @!P1 LDS R8, [R6+0xfc] ;
+        /*0520*/              @!P1 FADD R7, R7, R8 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0530*/              @!P1 STS [R6+0x1fc], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0540*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0550*/              @!P0 LDS R4, [R3+0x3fc] ;
+        /*0560*/              @!P0 LDS R5, [R3+0x1fc] ;
+        /*0570*/              @!P0 FADD R4, R4, R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0580*/              @!P0 STS [R3+0x3fc], R4 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0590*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*05a0*/               @P2 EXIT ;
+	// cute_prefix_sum.py:36  target_sum_position = tid + 1
+        /*05b0*/                   BSSY B0, `(.L_x_5) ;
+        /*05c0*/                   IADD3 R0, R0, 0x1, RZ ;
+        /*05d0*/                   MOV R5, RZ ;
+.L_x_6:
+	// cute_prefix_sum.py:39  total += shmem[target_sum_position - 1]
+        /*05e0*/                   LDS R4, [R0.X4+-0x4] ;
+        /*05f0*/                   IADD3 R3, R0, -0x1, RZ ;
+	// cute_prefix_sum.py:40  target_sum_position = target_sum_position & (target_sum_position - 1)
+        /*0600*/                   LOP3.LUT P0, R0, R3, RZ, R0, 0xa0, !PT ;
+	// cute_prefix_sum.py:39  total += shmem[target_sum_position - 1]
+        /*0610*/                   FADD R5, R4, R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0620*/               @P0 BRA `(.L_x_6) ;
+        /*0630*/                   BSYNC B0 ;
+.L_x_5:
+	// cute_prefix_sum.py:53  out[tidx] = down(shmem, tid)
+        /*0640*/                   IMAD.SHL.U32 R2, R2, 0x100, RZ ;
+        /*0650*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x4 ;
+        /*0660*/                   IMAD.WIDE R2, R2, R3, c[0x0][0x168] ;
+        /*0670*/                   STG.E [R2.64], R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0680*/                   EXIT ;
+.L_x_7:
+        /*0690*/                   BRA `(.L_x_7);
+        /*06a0*/                   NOP;
+        /*06b0*/                   NOP;
+        /*06c0*/                   NOP;
+        /*06d0*/                   NOP;
+        /*06e0*/                   NOP;
+        /*06f0*/                   NOP;
+        /*0700*/                   NOP;
+        /*0710*/                   NOP;
+        /*0720*/                   NOP;
+        /*0730*/                   NOP;
+        /*0740*/                   NOP;
+        /*0750*/                   NOP;
+        /*0760*/                   NOP;
+        /*0770*/                   NOP;
+.L_x_14:
+
+
+//--------------------- .text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0 --------------------------
+	.section	.text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0,"ax",@progbits
+	.sectioninfo	@"SHI_REGISTERS=12"
+	.align	128
+        .global         kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0
+        .type           kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0,@function
+        .size           kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0,(.L_x_15 - kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0)
+        .other          kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0,@"STO_CUDA_ENTRY STV_DEFAULT"
+kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0:
+.text.kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0:
+	// cute_prefix_sum.py:44  @cute.kernel
+        /*0000*/                   IMAD.MOV.U32 R1, RZ, RZ, c[0x0][0x28] ;
+	// cute_prefix_sum.py:46  tid, _, _ = cute.arch.thread_idx()
+        /*0010*/                   S2R R0, SR_TID.X ;
+        /*0020*/                   ULDC.64 UR4, c[0x0][0x118] ;
+	// cute_prefix_sum.py:47  bid, _, _ = cute.arch.block_idx()
+        /*0030*/                   S2R R3, SR_CTAID.X ;
+	// cute_prefix_sum.py:48  tidx = bid * GROUP_SIZE + tid
+        /*0040*/                   IMAD R2, R3, 0x100, R0 ;
+	// cute_prefix_sum.py:20  if tidx < n:
+        /*0050*/                   ISETP.GT.AND P2, PT, R2, 0xffffff, PT ;
+	// cute_prefix_sum.py:21  shmem[tid] = inp[tidx]
+        /*0060*/              @!P2 IMAD.MOV.U32 R5, RZ, RZ, 0x4 ;
+        /*0070*/              @!P2 IMAD.WIDE R4, R2, R5, c[0x0][0x160] ;
+        /*0080*/              @!P2 LDG.E R5, [R4.64] ;
+	// cute_prefix_sum.py:48  tidx = bid * GROUP_SIZE + tid
+        /*0090*/                   IMAD.SHL.U32 R3, R3, 0x100, RZ ;
+        /*00a0*/                   IMAD R6, R0.reuse, 0x2, R3.reuse ;
+        /*00b0*/                   IMAD R8, R0, 0x4, R3 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*00c0*/                   IADD3 R6, R6, 0x1, RZ ;
+        /*00d0*/                   IADD3 R8, R8, 0x3, RZ ;
+        /*00e0*/                   ISETP.GT.AND P1, PT, R6, 0xffffff, PT ;
+        /*00f0*/                   ISETP.GT.AND P0, PT, R8, 0xffffff, PT ;
+        /*0100*/                   IMAD R8, R0.reuse, 0x10, R3 ;
+        /*0110*/                   ISETP.GT.U32.OR P1, PT, R0.reuse, 0x7f, P1 ;
+        /*0120*/                   ISETP.GT.U32.OR P0, PT, R0, 0x3f, P0 ;
+        /*0130*/                   IADD3 R8, R8, 0xf, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0140*/              @!P2 STS [R0.X4], R5 ;
+	// cute_prefix_sum.py:22  cute.arch.sync_threads()
+        /*0150*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+        /*0160*/                   LEA R5, R0, R3, 0x3 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0170*/                   IADD3 R5, R5, 0x7, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0180*/              @!P1 LDS.64 R6, [R0.X8] ;
+        /*0190*/              @!P1 FADD R7, R6, R7 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*01a0*/              @!P1 STS [R0.X8+0x4], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*01b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*01c0*/                   ISETP.GT.AND P1, PT, R5, 0xffffff, PT ;
+        /*01d0*/                   ISETP.GT.U32.OR P1, PT, R0, 0x1f, P1 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*01e0*/              @!P0 LDS R9, [R0.X16+0x4] ;
+        /*01f0*/              @!P0 LDS R4, [R0.X16+0xc] ;
+        /*0200*/              @!P0 FADD R5, R4, R9 ;
+        /*0210*/              @!P1 IMAD.SHL.U32 R4, R0.reuse, 0x20, RZ ;
+        /*0220*/                   IMAD R9, R0, 0x20, R3 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0230*/              @!P0 STS [R0.X16+0xc], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0240*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0250*/                   ISETP.GT.AND P0, PT, R8, 0xffffff, PT ;
+        /*0260*/                   IADD3 R9, R9, 0x1f, RZ ;
+        /*0270*/                   ISETP.GT.U32.OR P0, PT, R0, 0xf, P0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0280*/              @!P1 LDS R6, [R4+0x1c] ;
+        /*0290*/              @!P1 LDS R7, [R4+0xc] ;
+        /*02a0*/              @!P1 FADD R7, R6, R7 ;
+        /*02b0*/              @!P0 IMAD.SHL.U32 R6, R0.reuse, 0x40, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*02c0*/              @!P1 STS [R4+0x1c], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*02d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*02e0*/                   ISETP.GT.AND P1, PT, R9, 0xffffff, PT ;
+        /*02f0*/                   IMAD R9, R0, 0x40, R3 ;
+        /*0300*/                   ISETP.GT.U32.OR P1, PT, R0, 0x7, P1 ;
+        /*0310*/                   IADD3 R9, R9, 0x3f, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0320*/              @!P0 LDS R5, [R6+0x3c] ;
+        /*0330*/              @!P0 LDS R8, [R6+0x1c] ;
+        /*0340*/              @!P0 FADD R5, R5, R8 ;
+        /*0350*/              @!P1 SHF.L.U32 R8, R0.reuse, 0x7, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0360*/              @!P0 STS [R6+0x3c], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0370*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0380*/                   ISETP.GT.AND P0, PT, R9, 0xffffff, PT ;
+        /*0390*/                   IMAD R9, R0.reuse, 0x80, R3 ;
+        /*03a0*/                   LEA R3, R0.reuse, R3, 0x8 ;
+        /*03b0*/                   ISETP.GT.U32.OR P0, PT, R0, 0x3, P0 ;
+        /*03c0*/                   IADD3 R9, R9, 0x7f, RZ ;
+        /*03d0*/                   IADD3 R3, R3, 0xff, RZ ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*03e0*/              @!P1 LDS R4, [R8+0x7c] ;
+        /*03f0*/              @!P1 LDS R7, [R8+0x3c] ;
+        /*0400*/              @!P1 FADD R7, R4, R7 ;
+        /*0410*/              @!P0 IMAD.SHL.U32 R4, R0, 0x100, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0420*/              @!P1 STS [R8+0x7c], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0430*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*0440*/                   ISETP.GT.AND P1, PT, R9, 0xffffff, PT ;
+        /*0450*/                   ISETP.GT.U32.OR P1, PT, R0, 0x1, P1 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0460*/              @!P0 LDS R5, [R4+0xfc] ;
+        /*0470*/              @!P0 LDS R6, [R4+0x7c] ;
+        /*0480*/              @!P0 FADD R5, R5, R6 ;
+        /*0490*/              @!P1 IMAD.SHL.U32 R6, R0, 0x200, RZ ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*04a0*/              @!P0 STS [R4+0xfc], R5 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*04b0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:29  if (bi < GROUP_SIZE) & (base + bi < n):
+        /*04c0*/                   ISETP.GT.AND P0, PT, R3, 0xffffff, PT ;
+        /*04d0*/                   ISETP.NE.U32.OR P0, PT, R0, RZ, P0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*04e0*/              @!P0 IMAD.SHL.U32 R3, R0, 0x400, RZ ;
+        /*04f0*/              @!P1 LDS R7, [R6+0x1fc] ;
+        /*0500*/              @!P1 LDS R8, [R6+0xfc] ;
+        /*0510*/              @!P1 FADD R7, R7, R8 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0520*/              @!P1 STS [R6+0x1fc], R7 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0530*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:30  shmem[bi] += shmem[ai]
+        /*0540*/              @!P0 LDS R4, [R3+0x3fc] ;
+        /*0550*/              @!P0 LDS R5, [R3+0x1fc] ;
+        /*0560*/              @!P0 FADD R4, R4, R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0570*/              @!P0 STS [R3+0x3fc], R4 ;
+	// cute_prefix_sum.py:31  cute.arch.sync_threads()
+        /*0580*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0590*/               @P2 EXIT ;
+	// cute_prefix_sum.py:36  target_sum_position = tid + 1
+        /*05a0*/                   BSSY B0, `(.L_x_8) ;
+        /*05b0*/                   IADD3 R0, R0, 0x1, RZ ;
+        /*05c0*/                   IMAD.MOV.U32 R5, RZ, RZ, RZ ;
+.L_x_9:
+	// cute_prefix_sum.py:39  total += shmem[target_sum_position - 1]
+        /*05d0*/                   LDS R4, [R0.X4+-0x4] ;
+        /*05e0*/                   IADD3 R3, R0, -0x1, RZ ;
+	// cute_prefix_sum.py:40  target_sum_position = target_sum_position & (target_sum_position - 1)
+        /*05f0*/                   LOP3.LUT P0, R0, R3, RZ, R0, 0xa0, !PT ;
+	// cute_prefix_sum.py:39  total += shmem[target_sum_position - 1]
+        /*0600*/                   FADD R5, R4, R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0610*/               @P0 BRA `(.L_x_9) ;
+        /*0620*/                   BSYNC B0 ;
+.L_x_8:
+	// cute_prefix_sum.py:53  out[tidx] = down(shmem, tid)
+        /*0630*/                   IMAD.MOV.U32 R3, RZ, RZ, 0x4 ;
+        /*0640*/                   IMAD.WIDE R2, R2, R3, c[0x0][0x168] ;
+        /*0650*/                   STG.E [R2.64], R5 ;
+	// cute_prefix_sum.py:86  @cute.jit
+        /*0660*/                   EXIT ;
+.L_x_10:
+        /*0670*/                   BRA `(.L_x_10);
+        /*0680*/                   NOP;
+        /*0690*/                   NOP;
+        /*06a0*/                   NOP;
+        /*06b0*/                   NOP;
+        /*06c0*/                   NOP;
+        /*06d0*/                   NOP;
+        /*06e0*/                   NOP;
+        /*06f0*/                   NOP;
+.L_x_15:
