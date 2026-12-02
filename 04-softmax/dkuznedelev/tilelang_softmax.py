@@ -10,11 +10,11 @@ def softmax_kernel_(rows, cols, block_size, threads, dtype, vectorized=True):
     """Compile for contiguous, 32-byte-aligned input and output buffers."""
     if threads not in (32, 64, 128, 256) or block_size < threads or block_size & (block_size - 1):
         raise ValueError("Use a power-of-two block size >= threads, with 32, 64, 128 or 256 threads")
-    # Full tiles keep both the row and tile offsets aligned for wide copies.
-    vector_io = vectorized and cols % block_size == 0
-    online = cols > block_size
+    has_tail = cols % block_size != 0
+    copy_width = None if vectorized and not has_tail else 1
     log2e = 1.44269504
 
+    # Adapted from TileLang's examples/online_softmax/online_softmax.py.
     @T.prim_func
     def softmax_kernel(X: T.Tensor((rows, cols), dtype), Y: T.Tensor((rows, cols), dtype)):
         with T.Kernel(rows, threads=threads) as row:
@@ -24,57 +24,35 @@ def softmax_kernel_(rows, cols, block_size, threads, dtype, vectorized=True):
             tile_sum = T.alloc_fragment((1,), "float32")
             row_max = T.alloc_fragment((1,), "float32")
             row_sum = T.alloc_fragment((1,), "float32")
-            if online:
-                T.fill(row_max, -T.infinity("float32"))
-                T.clear(row_sum)
+            T.fill(row_max, -T.infinity("float32"))
+            T.clear(row_sum)
 
+            # Keep the normalizer relative to the running max instead of storing
+            # an absolute log-sum-exp, which loses precision for large logits.
             for tile in T.serial(T.ceildiv(cols, block_size)):
                 start = tile * block_size
-                if vector_io:
-                    T.copy(X[row, start : start + block_size], values)
-                else:
+                T.copy(X[row, start : start + block_size], values, coalesced_width=copy_width)
+                if has_tail:
                     for i in T.Parallel(block_size):
-                        values[i] = T.if_then_else(start + i < cols, X[row, start + i], -T.infinity(dtype))
+                        if start + i >= cols:
+                            values[i] = -T.infinity(dtype)
                 T.reduce_max(values, tile_max, dim=0)
-                if online:
-                    new_max = T.max(row_max[0], T.cast(tile_max[0], "float32"))
-                    # An all -inf prefix contributes zero, not exp(-inf - -inf).
-                    shift = T.if_then_else(new_max == -T.infinity("float32"), 0.0, new_max)
-                else:
-                    shift = T.cast(tile_max[0], "float32")
+                new_max = T.max(row_max[0], T.cast(tile_max[0], "float32"))
+                # An all -inf prefix contributes zero, not exp(-inf - -inf).
+                shift = T.if_then_else(new_max == -T.infinity("float32"), 0.0, new_max)
                 for i in T.Parallel(block_size):
                     weights[i] = T.exp2((T.cast(values[i], "float32") - shift) * log2e)
                 T.reduce_sum(weights, tile_sum, dim=0)
-                if online:
-                    # Express the previous sum relative to the updated row max.
-                    row_sum[0] = row_sum[0] * T.exp2((row_max[0] - shift) * log2e) + tile_sum[0]
-                    row_max[0] = new_max
+                row_sum[0] = row_sum[0] * T.exp2((row_max[0] - shift) * log2e) + tile_sum[0]
+                row_max[0] = new_max
 
-            if online:
-                inv_sum = 1.0 / row_sum[0]
-                output = T.alloc_fragment((block_size,), dtype)
-                for tile in T.serial(T.ceildiv(cols, block_size)):
-                    start = tile * block_size
-                    if vector_io:
-                        T.copy(X[row, start : start + block_size], values)
-                        for i in T.Parallel(block_size):
-                            output[i] = T.exp2((T.cast(values[i], "float32") - row_max[0]) * log2e) * inv_sum
-                        T.copy(output, Y[row, start : start + block_size])
-                    else:
-                        for i in T.Parallel(block_size):
-                            if start + i < cols:
-                                Y[row, start + i] = T.exp2((T.cast(X[row, start + i], "float32") - row_max[0]) * log2e) * inv_sum
-            else:
-                # The whole row fits in registers; reuse the weights.
-                inv_sum = 1.0 / tile_sum[0]
-                if vector_io:
-                    for i in T.Parallel(block_size):
-                        values[i] = weights[i] * inv_sum
-                    T.copy(values, Y[row, 0:block_size])
-                else:
-                    for i in T.Parallel(block_size):
-                        if i < cols:
-                            Y[row, i] = weights[i] * inv_sum
+            inv_sum = 1.0 / row_sum[0]
+            for tile in T.serial(T.ceildiv(cols, block_size)):
+                start = tile * block_size
+                T.copy(X[row, start : start + block_size], values, coalesced_width=copy_width)
+                for i in T.Parallel(block_size):
+                    values[i] = T.exp2((T.cast(values[i], "float32") - row_max[0]) * log2e) * inv_sum
+                T.copy(values, Y[row, start : start + block_size], coalesced_width=copy_width)
 
     return softmax_kernel
 

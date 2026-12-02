@@ -44,6 +44,15 @@ class SoftmaxTest(unittest.TestCase):
                 softmax_kernel_(*x.shape, 128, 64, str(dtype).removeprefix("torch."))(x, out)
                 torch.testing.assert_close(out, x.softmax(-1), equal_nan=True)
 
+    def test_negative_tail_and_large_common_offset(self):
+        x = torch.full((3, 257), -2.0, device="cuda")
+        x[0, -1] = -1.0
+        x[1] = torch.finfo(x.dtype).max
+        x[2] = -torch.finfo(x.dtype).max
+        out = torch.empty_like(x)
+        softmax_kernel_(*x.shape, 128, 64, "float32")(x, out)
+        torch.testing.assert_close(out, x.softmax(-1))
+
     def test_tuned(self):
         x = torch.randn(8, 65, device="cuda")
         torch.testing.assert_close(softmax(x, autotune=True), x.softmax(-1))
