@@ -10,7 +10,7 @@ class SoftmaxTest(unittest.TestCase):
     def test_single_tile_and_default_online(self):
         torch.manual_seed(42)
         for dtype in (torch.float32, torch.float16, torch.bfloat16):
-            for cols in (1, 127, 4096, 8192, 8193):
+            for cols in (1, 127, 4096, 8192, 8193, 16384, 32768):
                 with self.subTest(dtype=dtype, cols=cols):
                     x = torch.randn(8, cols, device="cuda", dtype=dtype)
                     torch.testing.assert_close(softmax(x), x.softmax(-1))
@@ -28,6 +28,21 @@ class SoftmaxTest(unittest.TestCase):
         out = torch.empty_like(x)
         softmax_kernel_(*x.shape, 128, 64, "float32")(x, out)
         torch.testing.assert_close(out, x.softmax(-1), rtol=1e-5, atol=1e-6, equal_nan=True)
+
+    def test_vectorized_online_numerics(self):
+        for dtype in (torch.float32, torch.float16, torch.bfloat16):
+            with self.subTest(dtype=dtype):
+                x = torch.zeros(7, 512, device="cuda", dtype=dtype)
+                x[0, :128] = -float("inf")  # The first tile is empty after masking.
+                x[1, 128:] = -float("inf")  # Later tiles must not erase the running sum.
+                x[2] = -float("inf")
+                x[3, -1] = float("inf")
+                x[4, -1] = float("nan")
+                x[5, -1] = 90.0
+                x[6] = torch.finfo(dtype).max  # Subtract maxima before scaling to base 2.
+                out = torch.empty_like(x)
+                softmax_kernel_(*x.shape, 128, 64, str(dtype).removeprefix("torch."))(x, out)
+                torch.testing.assert_close(out, x.softmax(-1), equal_nan=True)
 
     def test_tuned(self):
         x = torch.randn(8, 65, device="cuda")
