@@ -213,7 +213,7 @@ def _tilelang(kernel, specialize, name="tilelang"):
     return call, asm
 
 
-def _cuda(source, entry):
+def _cuda(source, entry, *, extra_include_paths=(), extra_cuda_cflags=()):
     from torch.utils.cpp_extension import load
 
     source = Path(source).resolve()
@@ -222,7 +222,12 @@ def _cuda(source, entry):
     def call(*inputs):
         nonlocal module
         if module is None:
-            module = load(name=source.stem, sources=[str(source)], extra_cuda_cflags=["-O3", "-lineinfo"])
+            module = load(
+                name=source.stem,
+                sources=[str(source)],
+                extra_include_paths=list(extra_include_paths),
+                extra_cuda_cflags=["-O3", "-lineinfo", *extra_cuda_cflags],
+            )
         return getattr(module, entry)(*inputs)
 
     return call, lambda: {source.stem: so_asm(module.__file__)}

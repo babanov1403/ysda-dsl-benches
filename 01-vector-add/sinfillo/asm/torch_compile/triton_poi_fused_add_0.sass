@@ -1,0 +1,61 @@
+	.headerflags	@"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_ACCELERATORS EF_CUDA_SM90 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM90)"
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.triton_poi_fused_add_0 --------------------------
+	.section	.text.triton_poi_fused_add_0,"ax",@progbits
+	.align	128
+        .global         triton_poi_fused_add_0
+        .type           triton_poi_fused_add_0,@function
+        .size           triton_poi_fused_add_0,(.L_x_1 - triton_poi_fused_add_0)
+        .other          triton_poi_fused_add_0,@"STO_CUDA_ENTRY STV_DEFAULT"
+triton_poi_fused_add_0:
+.text.triton_poi_fused_add_0:
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:18  def triton_poi_fused_add_0(in_ptr0, in_ptr1, out_ptr0, xnumel, XBLOCK : tl.constexpr):
+        /*0000*/                   LDC R1, c[0x0][0x28] ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:21  xindex = xoffset + tl.arange(0, XBLOCK)[:]
+        /*0010*/                   S2R R0, SR_TID.X ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:24  tmp0 = tl.load(in_ptr0 + (x0), None)
+        /*0020*/                   LDC.64 R2, c[0x0][0x210] ;
+        /*0030*/                   ULDC.64 UR4, c[0x0][0x208] ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:20  xoffset = tl.program_id(0) * XBLOCK
+        /*0040*/                   S2R R9, SR_CTAID.X ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:25  tmp1 = tl.load(in_ptr1 + (x0), None)
+        /*0050*/                   LDC.64 R4, c[0x0][0x218] ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:27  tl.store(out_ptr0 + (x0), tmp2, None)
+        /*0060*/                   LDC.64 R6, c[0x0][0x220] ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:21  xindex = xoffset + tl.arange(0, XBLOCK)[:]
+        /*0070*/                   SHF.L.U32 R0, R0, 0x1, RZ ;
+        /*0080*/                   LOP3.LUT R0, R0, 0x1fe, RZ, 0xc0, !PT ;
+        /*0090*/                   LEA R9, R9, R0, 0x9 ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:24  tmp0 = tl.load(in_ptr0 + (x0), None)
+        /*00a0*/                   IMAD.WIDE R2, R9, 0x4, R2 ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:25  tmp1 = tl.load(in_ptr1 + (x0), None)
+        /*00b0*/                   IMAD.WIDE R4, R9.reuse, 0x4, R4 ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:24  tmp0 = tl.load(in_ptr0 + (x0), None)
+        /*00c0*/                   LDG.E.64 R2, desc[UR4][R2.64] ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:25  tmp1 = tl.load(in_ptr1 + (x0), None)
+        /*00d0*/                   LDG.E.64 R4, desc[UR4][R4.64] ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:27  tl.store(out_ptr0 + (x0), tmp2, None)
+        /*00e0*/                   IMAD.WIDE R6, R9, 0x4, R6 ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:26  tmp2 = tmp0 + tmp1
+        /*00f0*/                   FADD R8, R2, R4 ;
+        /*0100*/                   FADD R9, R3, R5 ;
+	// cjiiyjbla3qwspizxnfbf5j3wnmttzosreguexrcp32qmd6e7yje.py:27  tl.store(out_ptr0 + (x0), tmp2, None)
+        /*0110*/                   STG.E.64 desc[UR4][R6.64], R8 ;
+        /*0120*/                   EXIT ;
+.L_x_0:
+        /*0130*/                   BRA `(.L_x_0);
+        /*0140*/                   NOP;
+        /*0150*/                   NOP;
+        /*0160*/                   NOP;
+        /*0170*/                   NOP;
+        /*0180*/                   NOP;
+        /*0190*/                   NOP;
+        /*01a0*/                   NOP;
+        /*01b0*/                   NOP;
+        /*01c0*/                   NOP;
+        /*01d0*/                   NOP;
+        /*01e0*/                   NOP;
+        /*01f0*/                   NOP;
+.L_x_1:
