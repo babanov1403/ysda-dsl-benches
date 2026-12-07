@@ -184,13 +184,13 @@ def _cute(selected):
     return selected()
 
 
-def _tilelang(kernel, specialize, name="tilelang"):
+def _tilelang(kernel, specialize, name="tilelang", *, allocate_output=None):
     # specialize maps runtime inputs to the JITKernel that will be launched.
     last = None
 
     def call(*inputs):
         nonlocal last
-        out = torch.empty_like(inputs[0])
+        out = torch.empty_like(inputs[0]) if allocate_output is None else allocate_output(*inputs)
         compiled = specialize(kernel, *inputs)
         compiled(*inputs, out)
         last = compiled
@@ -235,7 +235,7 @@ BACKENDS = {"torch": _torch, "torch_compile": _torch_compile, "triton": _triton,
 def make_runner(backend, kernel, **options):
     """Returns fn(*inputs) -> output, with fn.asm() -> {name: {"ptx", "sass"}} after a call.
 
-    Triton accepts an allocate_output(*inputs) callback for custom output shapes or layouts.
+    Triton and TileLang accept an allocate_output(*inputs) callback for custom output shapes or layouts.
     """
     call, asm = BACKENDS[backend](kernel, **options)
 
