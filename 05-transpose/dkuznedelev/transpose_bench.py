@@ -11,13 +11,14 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from common.inputs import make_inputs
-from common.run import make_runner
+from common.run import _do_bench, make_runner
 from tilelang_transpose import specialize, tilelang_transpose_
 from triton_transpose import transpose_kernel
 
 DEVICE = torch.device("cuda")
 DTYPE = torch.bfloat16
 TILE = 32
+TILELANG_BLOCK_SIZES = (16, 32, 64, 128)
 
 
 def transpose_reference(x):
@@ -42,16 +43,48 @@ def make_transpose_runner(kernel):
     )
 
 
+def available_tilelang_block_sizes(x):
+    shared_limit = torch.cuda.get_device_properties(x.device).shared_memory_per_block_optin
+    # The kernel uses two square shared-memory tiles.
+    return tuple(size for size in TILELANG_BLOCK_SIZES if 2 * size**2 * x.element_size() <= shared_limit)
+
+
+def make_tilelang_runner():
+    """Tune once per (device, dtype, shape)."""
+    cache = {}
+
+    def select_kernel(kernel, x):
+        if x.ndim != 2 or not x.is_contiguous():
+            raise ValueError("TileLang transpose requires a contiguous 2D input")
+        key = (x.device, x.dtype, tuple(x.shape))
+        if key not in cache:
+            with torch.cuda.device(x.device):
+                candidates = [
+                    (size, specialize(kernel, x, size)) for size in available_tilelang_block_sizes(x)
+                ]
+                out = allocate_transpose(x)
+
+                def median_ms(candidate):
+                    _, compiled = candidate
+                    return _do_bench(lambda: compiled(x, out), return_mode="median")
+
+                # Match the sweep's cold-cache timing; compilation and tuning
+                # happen on the runner's first call, before steady-state timing.
+                cache[key] = min(candidates, key=median_ms)
+        return cache[key][1]
+
+    run = make_runner(
+        "tilelang", tilelang_transpose_, specialize=select_kernel,
+        allocate_output=allocate_transpose, name="transpose_kernel",
+    )
+    run.block_sizes = lambda: {key: size for key, (size, _) in cache.items()}
+    return run
+
+
 implementations = {
     "torch": make_runner("torch", transpose_reference),
     "triton": make_transpose_runner(transpose_kernel),
-    "tilelang": make_runner(
-        "tilelang",
-        tilelang_transpose_,
-        specialize=lambda kernel, x: specialize(kernel, x, TILE),
-        allocate_output=allocate_transpose,
-        name="transpose_kernel",
-    ),
+    "tilelang": make_tilelang_runner(),
 }
 
 
