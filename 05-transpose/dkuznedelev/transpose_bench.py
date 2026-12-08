@@ -85,20 +85,18 @@ implementations = {
     "torch": make_runner("torch", transpose_reference),
     "triton": make_transpose_runner(transpose_kernel),
     "tilelang": make_tilelang_runner(),
+    "torch_compile": make_runner("torch_compile", transpose_reference),
 }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("backend", choices=(*implementations, "torch_compile"))
+    parser.add_argument("backend", choices=implementations)
     parser.add_argument("rows", type=int)
     parser.add_argument("cols", type=int)
     args = parser.parse_args()
     inputs = make_inputs((args.rows, args.cols), dtype=DTYPE, device=DEVICE)
-    if args.backend == "torch_compile":
-        run = make_runner("torch_compile", transpose_reference)
-    else:
-        run = implementations[args.backend]
+    run = implementations[args.backend]
     with torch.inference_mode():
         run(*inputs)
         torch.cuda.synchronize()
