@@ -1,4 +1,4 @@
-"""Run with the repository environment: uv run python 02-rmsnorm/sinfillo/sweep.py."""
+"""Run with the repository environment: uv run --frozen python 02-rmsnorm/sinfillo/tuning/sweep.py."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -9,12 +9,14 @@ import sys
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[2]
-HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(ROOT), str(HERE.with_name("fvelikon"))]
+BENCH_DIR = Path(__file__).resolve().parents[1]
+ROOT = BENCH_DIR.parents[1]
+BASELINE_DIR = BENCH_DIR.with_name("fvelikon")
+sys.path[:0] = [str(path) for path in (ROOT, BENCH_DIR, BASELINE_DIR)
+                if str(path) not in sys.path]
 from common.inputs import make_inputs
 from common.run import make_runner, run_benchmark
-from tune_rmsnorm import TunedRMSNorm, configurations
+from tuning.tune_rmsnorm import TunedRMSNorm, configurations
 import triton_rmsnorm
 
 
@@ -35,7 +37,7 @@ def build_runner():
     else:
         raise ValueError(f"Unsupported compute capability {major}.{minor}")
     return make_runner(
-        "cuda", HERE / "thunderkittens_rmsnorm.cu", entry="rmsnorm",
+        "cuda", BENCH_DIR / "thunderkittens_rmsnorm.cu", entry="rmsnorm",
         extra_include_paths=[str(include)],
         extra_cuda_cflags=["-std=c++20", "--expt-extended-lambda", f"-DKITTENS_{macro}",
                           f"-gencode=arch=compute_{arch},code=sm_{arch}",
@@ -89,7 +91,7 @@ def check_variants(base):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=HERE / "sweep-results.json")
+    parser.add_argument("--output", type=Path, default=BENCH_DIR / "sweep-results.json")
     args = parser.parse_args()
     torch.manual_seed(42)
     base = build_runner()
@@ -97,7 +99,7 @@ def main():
     tuned = TunedRMSNorm(base)
     tk_triton = triton_rmsnorm.rmsnorm_kernel(autotune=True)
     impls = {
-        "cuda": make_runner("cuda", HERE.with_name("fvelikon") / "cuda_rmsnorm.cu", entry="rmsnorm"),
+        "cuda": make_runner("cuda", BASELINE_DIR / "cuda_rmsnorm.cu", entry="rmsnorm"),
         "triton": make_runner("triton", tk_triton,
                               extra_args=lambda x, w, out: (x.stride(0), x.shape[1], 1e-6),
                               grid=lambda meta: (meta["x_ptr"].shape[0],)),
