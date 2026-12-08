@@ -249,29 +249,31 @@ def make_runner(backend, kernel, **options):
 
 
 @torch.no_grad()
-def run_benchmark(impls, inputs, reference, flops, baseline="torch_compile", warmup=25, rep=100, *, shapes=None):
+def run_benchmark(impls, inputs, reference, flops, baseline="torch_compile", warmup=25, rep=100,
+                  *, shapes=None, rtol=1e-5, atol=1e-6):
     """Time one input tuple, or sweep shapes with inputs(shape) and flops(shape) callbacks.
 
     A sweep returns {shape: {implementation: metrics}} in the supplied order.
     """
     if shapes is None:
-        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep)
+        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol)
 
     results = {}
     for shape in shapes:
         if shape in results:
             raise ValueError(f"Duplicate benchmark shape: {shape}")
         print(f"Shape {shape}")
-        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep)
+        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep, rtol, atol)
     return results
 
 
-def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep):
+def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol):
     expected = reference(*inputs)
     useful_bytes = sum(t.numel() * t.element_size() for t in (*inputs, expected))
     results = {}
     for name, fn in impls.items():
-        torch.testing.assert_close(fn(*inputs), expected, rtol=1e-5, atol=1e-6, msg=name)
+        torch.testing.assert_close(fn(*inputs), expected, rtol=rtol, atol=atol,
+                                   msg=lambda detail: f"{name}: {detail}")
         p20, median, p80 = _do_bench(lambda: fn(*inputs), warmup=warmup, rep=rep, quantiles=[0.2, 0.5, 0.8])
         seconds = median * 1e-3
         results[name] = {
