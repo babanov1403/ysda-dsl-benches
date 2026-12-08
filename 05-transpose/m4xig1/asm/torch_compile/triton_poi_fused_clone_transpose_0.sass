@@ -1,0 +1,98 @@
+	.target	sm_100a
+
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.triton_poi_fused_clone_transpose_0 --------------------------
+	.section	.text.triton_poi_fused_clone_transpose_0,"ax",@progbits
+	.align	128
+        .global         triton_poi_fused_clone_transpose_0
+        .type           triton_poi_fused_clone_transpose_0,@function
+        .size           triton_poi_fused_clone_transpose_0,(.L_x_1 - triton_poi_fused_clone_transpose_0)
+        .other          triton_poi_fused_clone_transpose_0,@"STO_CUDA_ENTRY STV_DEFAULT"
+triton_poi_fused_clone_transpose_0:
+.text.triton_poi_fused_clone_transpose_0:
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:18  def triton_poi_fused_clone_transpose_0(in_ptr0, out_ptr0, ynumel, xnumel, YBLOCK : tl.constexpr, XBLOCK : tl.constexpr):
+        /*0000*/                   LDC R1, c[0x0][0x37c] ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:22  yindex = yoffset + tl.arange(0, YBLOCK)[:, None]
+        /*0010*/                   S2R R14, SR_TID.X ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:21  yoffset = tl.program_id(1) * YBLOCK
+        /*0020*/                   S2UR UR4, SR_CTAID.Y ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:29  tmp0 = tl.load(in_ptr0 + (y0 + 4096*x1), None).to(tl.float32)
+        /*0030*/                   LDCU.128 UR12, c[0x0][0x380] ;
+        /*0040*/                   LDCU.64 UR8, c[0x0][0x358] ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:24  xoffset = tl.program_id(0) * XBLOCK
+        /*0050*/                   S2UR UR5, SR_CTAID.X ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:21  yoffset = tl.program_id(1) * YBLOCK
+        /*0060*/                   USHF.L.U32 UR4, UR4, 0x5, URZ ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:22  yindex = yoffset + tl.arange(0, YBLOCK)[:, None]
+        /*0070*/                   SHF.R.U32.HI R2, RZ, 0x2, R14 ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:24  xoffset = tl.program_id(0) * XBLOCK
+        /*0080*/                   USHF.L.U32 UR5, UR5, 0x5, URZ ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:22  yindex = yoffset + tl.arange(0, YBLOCK)[:, None]
+        /*0090*/                   LOP3.LUT R0, R14, 0x3, RZ, 0xc0, !PT ;
+        /*00a0*/                   SGXT.U32 R2, R2, 0x5 ;
+        /*00b0*/                   LEA R3, R0, UR4, 0x3 ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:25  xindex = xoffset + tl.arange(0, XBLOCK)[None, :]
+        /*00c0*/                   LOP3.LUT R4, R2, UR5, RZ, 0xfc, !PT ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:29  tmp0 = tl.load(in_ptr0 + (y0 + 4096*x1), None).to(tl.float32)
+        /*00d0*/                   IMAD R3, R4, 0x1000, R3 ;
+        /*00e0*/                   LEA R8, P0, R3, UR12, 0x1 ;
+        /*00f0*/                   LEA.HI.X.SX32 R9, R3, UR13, 0x1, P0 ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:33
+        /*0100*/                   LDG.E.128 R8, desc[UR8][R8.64] ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:30  tl.store(out_ptr0 + (x1 + 4096*y0), tmp0, None)
+        /*0110*/                   S2UR UR7, SR_CgaCtaId ;
+        /*0120*/                   IMAD.SHL.U32 R3, R14.reuse, 0x10, RZ ;
+        /*0130*/                   UMOV UR6, 0x400 ;
+        /*0140*/                   IMAD.SHL.U32 R4, R14, 0x4, RZ ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:22  yindex = yoffset + tl.arange(0, YBLOCK)[:, None]
+        /*0150*/                   LOP3.LUT R2, R2, UR4, RZ, 0xfc, !PT ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:30  tl.store(out_ptr0 + (x1 + 4096*y0), tmp0, None)
+        /*0160*/                   LOP3.LUT R5, R3.reuse, 0x180, RZ, 0xc0, !PT ;
+        /*0170*/                   LOP3.LUT R4, R4, 0x10, RZ, 0xc0, !PT ;
+        /*0180*/                   LOP3.LUT R3, R3, 0x7f0, RZ, 0xc0, !PT ;
+        /*0190*/                   IMAD R5, R0, 0x20, R5 ;
+        /*01a0*/                   LOP3.LUT R5, R5, 0x60, R14, 0x78, !PT ;
+        /*01b0*/                   ULEA UR6, UR7, UR6, 0x18 ;
+        /*01c0*/                   LEA R6, R0, UR6, 0x9 ;
+        /*01d0*/                   IADD3 R12, PT, PT, R5, R6, R4 ;
+        /*01e0*/                   LOP3.LUT R4, R3, 0x60, R14, 0x78, !PT ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:25  xindex = xoffset + tl.arange(0, XBLOCK)[None, :]
+        /*01f0*/                   LEA R3, R0, UR5, 0x3 ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:30  tl.store(out_ptr0 + (x1 + 4096*y0), tmp0, None)
+        /*0200*/                   IMAD R3, R2, 0x1000, R3 ;
+        /*0210*/                   LEA R2, P0, R3, UR14, 0x1 ;
+        /*0220*/                   LEA.HI.X.SX32 R3, R3, UR15, 0x1, P0 ;
+        /*0230*/                   STS.128 [R12], R8 ;
+        /*0240*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+        /*0250*/                   LDSM.16.MT88.4 R4, [R4+UR6] ;
+        /*0260*/                   STG.E.128 desc[UR8][R2.64], R4 ;
+	// cflgxlqixfzgoe2waquzzkkuod73vkoejshvw6qp6xhb4ja5ptsa.py:18  def triton_poi_fused_clone_transpose_0(in_ptr0, out_ptr0, ynumel, xnumel, YBLOCK : tl.constexpr, XBLOCK : tl.constexpr):
+        /*0270*/                   EXIT ;
+.L_x_0:
+        /*0280*/                   BRA `(.L_x_0);
+        /*0290*/                   NOP;
+        /*02a0*/                   NOP;
+        /*02b0*/                   NOP;
+        /*02c0*/                   NOP;
+        /*02d0*/                   NOP;
+        /*02e0*/                   NOP;
+        /*02f0*/                   NOP;
+        /*0300*/                   NOP;
+        /*0310*/                   NOP;
+        /*0320*/                   NOP;
+        /*0330*/                   NOP;
+        /*0340*/                   NOP;
+        /*0350*/                   NOP;
+        /*0360*/                   NOP;
+        /*0370*/                   NOP;
+.L_x_1:
+
+
+//--------------------- SYMBOLS --------------------------
+
+	.type		.nv.reservedSmem.offset0,@object
+	.size		.nv.reservedSmem.offset0,0x4
+	.type		.nv.reservedSmem.cap,@object
+	.size		.nv.reservedSmem.cap,0x4
