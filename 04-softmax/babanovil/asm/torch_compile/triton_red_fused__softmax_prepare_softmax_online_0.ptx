@@ -23,74 +23,74 @@
 	.reg .pred 	%p<11>;
 	.reg .b32 	%r<479>;
 	.reg .b64 	%rd<13>;
-	.loc	1 18 0	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:18:0  def triton_red_fused__softmax_prepare_softmax_online_0(in_ptr0, out_ptr2, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+	.loc	1 18 0	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:18:0  def triton_red_fused__softmax_prepare_softmax_online_0(in_ptr0, out_ptr2, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
 $L__func_begin0:
-	.loc	1 18 0	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:18:0  def triton_red_fused__softmax_prepare_softmax_online_0(in_ptr0, out_ptr2, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+	.loc	1 18 0	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:18:0  def triton_red_fused__softmax_prepare_softmax_online_0(in_ptr0, out_ptr2, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
 
 // %bb.0:
 	ld.param.b64 	%rd9, [triton_red_fused__softmax_prepare_softmax_online_0_param_0];
 	ld.param.b64 	%rd10, [triton_red_fused__softmax_prepare_softmax_online_0_param_1];
 $L__tmp0:
-	.loc	1 23 15	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:23:15  xoffset = tl.program_id(0) * XBLOCK
+	.loc	1 23 15	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:23:15  xoffset = tl.program_id(0) * XBLOCK
 	mov.u32 	%r29, %ctaid.x;
-	.loc	1 26 15	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:26:15  r0_base = tl.arange(0, R0_BLOCK)[None, :]
+	.loc	1 26 15	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:26:15  r0_base = tl.arange(0, R0_BLOCK)[None, :]
 	mov.u32 	%r30, %tid.x;
 	shl.b32 	%r31, %r30, 2;
 	and.b32 	%r32, %r31, 2044;
-	.loc	1 37 42	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:42  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 42	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:42  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	shl.b32 	%r33, %r29, 12;
-	.loc	1 37 35	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:35  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 35	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:35  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	or.b32 	%r34, %r32, %r33;
 	or.b32 	%r35, %r33, %r31;
 	or.b32 	%r36, %r35, 2048;
-	.loc	1 37 24	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:24  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 24	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:24  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	mul.wide.s32 	%rd11, %r34, 4;
 	add.s64 	%rd1, %rd9, %rd11;
 	mul.wide.s32 	%rd12, %r36, 4;
 	add.s64 	%rd3, %rd9, %rd12;
-	.loc	1 37 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	// begin inline asm
-	.loc	1 37 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	mov.u64 %rd2, 0x0;
-	.loc	1 38 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
+	.loc	1 38 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
 	createpolicy.fractional.L2::evict_last.b64 %rd2, 1.0;
 
 	// end inline asm
 	mov.b32 	%r5, 0;
 	mov.pred 	%p1, -1;
 	// begin inline asm
-	.loc	1 37 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	mov.u32 %r1, %r5;
-	.loc	1 38 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
+	.loc	1 38 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
 	mov.u32 %r2, %r5;
-	.loc	1 39 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:39:16
+	.loc	1 39 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:39:16
 	mov.u32 %r3, %r5;
-	.loc	1 40 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:40:16  _tmp2_max_next, _tmp2_sum_next = triton_helpers.online_softmax_combine(
+	.loc	1 40 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:40:16  _tmp2_max_next, _tmp2_sum_next = triton_helpers.online_softmax_combine(
 	mov.u32 %r4, %r5;
 	@%p1 ld.global.L1::evict_last.L2::cache_hint.v4.b32 { %r1, %r2, %r3, %r4 }, [ %rd1 + 0 ], %rd2;
 
 	// end inline asm
 	// begin inline asm
-	.loc	1 37 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	mov.u64 %rd4, 0x0;
-	.loc	1 38 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
+	.loc	1 38 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
 	createpolicy.fractional.L2::evict_last.b64 %rd4, 1.0;
 
 	// end inline asm
 	// begin inline asm
-	.loc	1 37 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+	.loc	1 37 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:37:16  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
 	mov.u32 %r6, %r5;
-	.loc	1 38 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
+	.loc	1 38 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:38:16  tmp1 = tl.broadcast_to(tmp0, [XBLOCK, R0_BLOCK])
 	mov.u32 %r7, %r5;
-	.loc	1 39 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:39:16
+	.loc	1 39 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:39:16
 	mov.u32 %r8, %r5;
-	.loc	1 40 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:40:16  _tmp2_max_next, _tmp2_sum_next = triton_helpers.online_softmax_combine(
+	.loc	1 40 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:40:16  _tmp2_max_next, _tmp2_sum_next = triton_helpers.online_softmax_combine(
 	mov.u32 %r9, %r5;
 	@%p1 ld.global.L1::evict_last.L2::cache_hint.v4.b32 { %r6, %r7, %r8, %r9 }, [ %rd3 + 0 ], %rd4;
 
 	// end inline asm
 $L__tmp1:
-	.loc	1 48 18	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:48:18  tmp2, tmp3 = triton_helpers.online_softmax_reduce(
+	.loc	1 48 18	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:48:18  tmp2, tmp3 = triton_helpers.online_softmax_reduce(
 	.loc	2 355 19	// triton_helpers.py:355:19  out_max = max2(lhs_max, dim)
 	.loc	2 276 12	// triton_helpers.py:276:12  return tl.reduce(a, dim, maximum)
 	shr.u32 	%r37, %r30, 3;
@@ -100,7 +100,7 @@ $L__tmp1:
 	and.b32 	%r40, %r31, 60;
 	add.s32 	%r41, %r39, %r40;
 $L__tmp2:
-	.loc	1 40 42	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:40:42  _tmp2_max_next, _tmp2_sum_next = triton_helpers.online_softmax_combine(
+	.loc	1 40 42	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:40:42  _tmp2_max_next, _tmp2_sum_next = triton_helpers.online_softmax_combine(
 	.loc	2 382 9	// triton_helpers.py:382:9  out_max == float("-inf"), 1.0, exp(lhs_max - out_max, use_fast_math)
 	setp.eq.f32 	%p2, %r9, 0fFF800000;
 	setp.eq.f32 	%p3, %r7, 0fFF800000;
@@ -575,46 +575,46 @@ $L__tmp48:
 	.loc	3 263 12	// standard.py:263:12  return a + b
 	add.f32 	%r390, %r388, %r389;
 $L__tmp49:
-	.loc	1 59 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
+	.loc	1 59 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
 	// begin inline asm
-	.loc	1 59 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
+	.loc	1 59 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
 	mov.u64 %rd5, 0x0;
-	.loc	1 60 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:60:16  tmp5 = tmp4 - tmp2
+	.loc	1 60 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:60:16  tmp5 = tmp4 - tmp2
 	createpolicy.fractional.L2::evict_first.b64 %rd5, 1.0;
 
 	// end inline asm
 	// begin inline asm
-	.loc	1 59 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
+	.loc	1 59 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
 	mov.u32 %r13, %r5;
-	.loc	1 60 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:60:16  tmp5 = tmp4 - tmp2
+	.loc	1 60 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:60:16  tmp5 = tmp4 - tmp2
 	mov.u32 %r14, %r5;
-	.loc	1 61 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:61:16  tmp6 = libdevice.exp(tmp5)
+	.loc	1 61 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:61:16  tmp6 = libdevice.exp(tmp5)
 	mov.u32 %r15, %r5;
-	.loc	1 62 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:62:16  tmp7 = (tmp6 / tmp3)
+	.loc	1 62 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:62:16  tmp7 = (tmp6 / tmp3)
 	mov.u32 %r16, %r5;
 	@%p1 ld.global.L1::evict_first.L2::cache_hint.v4.b32 { %r13, %r14, %r15, %r16 }, [ %rd1 + 0 ], %rd5;
 
 	// end inline asm
 	// begin inline asm
-	.loc	1 59 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
+	.loc	1 59 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
 	mov.u64 %rd6, 0x0;
-	.loc	1 60 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:60:16  tmp5 = tmp4 - tmp2
+	.loc	1 60 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:60:16  tmp5 = tmp4 - tmp2
 	createpolicy.fractional.L2::evict_first.b64 %rd6, 1.0;
 
 	// end inline asm
 	// begin inline asm
-	.loc	1 59 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
+	.loc	1 59 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:59:16  tmp4 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
 	mov.u32 %r17, %r5;
-	.loc	1 60 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:60:16  tmp5 = tmp4 - tmp2
+	.loc	1 60 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:60:16  tmp5 = tmp4 - tmp2
 	mov.u32 %r18, %r5;
-	.loc	1 61 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:61:16  tmp6 = libdevice.exp(tmp5)
+	.loc	1 61 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:61:16  tmp6 = libdevice.exp(tmp5)
 	mov.u32 %r19, %r5;
-	.loc	1 62 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:62:16  tmp7 = (tmp6 / tmp3)
+	.loc	1 62 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:62:16  tmp7 = (tmp6 / tmp3)
 	mov.u32 %r20, %r5;
 	@%p1 ld.global.L1::evict_first.L2::cache_hint.v4.b32 { %r17, %r18, %r19, %r20 }, [ %rd3 + 0 ], %rd6;
 
 	// end inline asm
-	.loc	1 60 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:60:16  tmp5 = tmp4 - tmp2
+	.loc	1 60 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:60:16  tmp5 = tmp4 - tmp2
 	sub.f32 	%r391, %r13, %r265;
 	sub.f32 	%r392, %r14, %r265;
 	sub.f32 	%r393, %r15, %r265;
@@ -623,7 +623,7 @@ $L__tmp49:
 	sub.f32 	%r396, %r18, %r265;
 	sub.f32 	%r397, %r19, %r265;
 	sub.f32 	%r398, %r20, %r265;
-	.loc	1 61 16	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:61:16  tmp6 = libdevice.exp(tmp5)
+	.loc	1 61 16	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:61:16  tmp6 = libdevice.exp(tmp5)
 	fma.rn.ftz.f32 	%r399, %r391, %r52, %r51;
 	cvt.ftz.sat.f32.f32 	%r400, %r399;
 	fma.rm.ftz.f32 	%r401, %r400, %r56, %r55;
@@ -704,7 +704,7 @@ $L__tmp49:
 	mul.f32 	%r476, %r437, %r464;
 	mul.f32 	%r477, %r432, %r463;
 	mul.f32 	%r478, %r427, %r462;
-	.loc	1 62 17	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:62:17  tmp7 = (tmp6 / tmp3)
+	.loc	1 62 17	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:62:17  tmp7 = (tmp6 / tmp3)
 	div.full.f32 	%r21, %r478, %r390;
 	div.full.f32 	%r22, %r477, %r390;
 	div.full.f32 	%r23, %r476, %r390;
@@ -713,10 +713,10 @@ $L__tmp49:
 	div.full.f32 	%r26, %r473, %r390;
 	div.full.f32 	%r27, %r472, %r390;
 	div.full.f32 	%r28, %r471, %r390;
-	.loc	1 63 18	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:63:18  tl.store(out_ptr2 + (r0_1 + 4096*x0), tmp7, r0_mask)
+	.loc	1 63 18	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:63:18  tl.store(out_ptr2 + (r0_1 + 4096*x0), tmp7, r0_mask)
 	add.s64 	%rd7, %rd10, %rd11;
 	add.s64 	%rd8, %rd10, %rd12;
-	.loc	1 63 9	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:63:9  tl.store(out_ptr2 + (r0_1 + 4096*x0), tmp7, r0_mask)
+	.loc	1 63 9	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:63:9  tl.store(out_ptr2 + (r0_1 + 4096*x0), tmp7, r0_mask)
 	// begin inline asm
 	@%p1 st.global.v4.b32 [ %rd7 + 0 ], { %r21, %r22, %r23, %r24 };
 
@@ -725,13 +725,13 @@ $L__tmp49:
 	@%p1 st.global.v4.b32 [ %rd8 + 0 ], { %r25, %r26, %r27, %r28 };
 
 	// end inline asm
-	.loc	1 18 1	// ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py:18:1  def triton_red_fused__softmax_prepare_softmax_online_0(in_ptr0, out_ptr2, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+	.loc	1 18 1	// c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py:18:1  def triton_red_fused__softmax_prepare_softmax_online_0(in_ptr0, out_ptr2, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
 	ret;
 $L__tmp50:
 $L__func_end0:
                                         // -- End function
 }
-	.file	1 "/tmp/torchinductor_babanovil/tmpjhta4zxi/cq/ccqq4grtc6cxv22ovfgwweccv7u4km4v27izlc4x5rholitcgb6c.py"
+	.file	1 "/tmp/torchinductor_babanovil/tmp3tu4z10a/2c/c2clfzbcfke3dth7dfbzskdhody74n72ofu4y4kymglxmnosb7x2.py"
 	.file	2 "/home/babanovil/ysda-dsl/.venv/lib/python3.12/site-packages/torch/_inductor/runtime/triton_helpers.py"
 	.file	3 "/home/babanovil/ysda-dsl/.venv/lib/python3.12/site-packages/triton/language/standard.py"
 	.section	.debug_abbrev
@@ -842,57 +842,57 @@ $L__func_end0:
 .b8 2                                   // DW_AT_language
 .b8 0
 .b8 99                                  // DW_AT_name
-.b8 99
-.b8 113
-.b8 113
-.b8 52
-.b8 103
-.b8 114
-.b8 116
-.b8 99
-.b8 54
-.b8 99
-.b8 120
-.b8 118
 .b8 50
-.b8 50
-.b8 111
-.b8 118
-.b8 102
-.b8 103
-.b8 119
-.b8 119
-.b8 101
 .b8 99
-.b8 99
-.b8 118
-.b8 55
-.b8 117
-.b8 52
-.b8 107
-.b8 109
-.b8 52
-.b8 118
-.b8 50
-.b8 55
-.b8 105
-.b8 122
 .b8 108
+.b8 102
+.b8 122
+.b8 98
 .b8 99
-.b8 52
-.b8 120
-.b8 53
-.b8 114
+.b8 102
+.b8 107
+.b8 101
+.b8 51
+.b8 100
+.b8 116
+.b8 104
+.b8 55
+.b8 100
+.b8 102
+.b8 98
+.b8 122
+.b8 115
+.b8 107
+.b8 100
 .b8 104
 .b8 111
-.b8 108
-.b8 105
-.b8 116
-.b8 99
+.b8 100
+.b8 121
+.b8 55
+.b8 52
+.b8 110
+.b8 55
+.b8 50
+.b8 111
+.b8 102
+.b8 117
+.b8 52
+.b8 121
+.b8 52
+.b8 107
+.b8 121
+.b8 109
 .b8 103
+.b8 108
+.b8 120
+.b8 109
+.b8 110
+.b8 111
+.b8 115
 .b8 98
-.b8 54
-.b8 99
+.b8 55
+.b8 120
+.b8 50
 .b8 46
 .b8 112
 .b8 121
@@ -930,17 +930,17 @@ $L__func_end0:
 .b8 116
 .b8 109
 .b8 112
-.b8 106
-.b8 104
+.b8 51
 .b8 116
-.b8 97
+.b8 117
 .b8 52
 .b8 122
-.b8 120
-.b8 105
+.b8 49
+.b8 48
+.b8 97
 .b8 47
+.b8 50
 .b8 99
-.b8 113
 .b8 0
 .b8 2                                   // Abbrev [2] 0x7d:0x35 DW_TAG_subprogram
 .b8 116                                 // DW_AT_name

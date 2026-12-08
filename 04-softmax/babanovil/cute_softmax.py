@@ -90,7 +90,6 @@ def softmax_wide_kernel_scalar(x: cute.Tensor, out: cute.Tensor, V: cutlass.Cons
 @cute.jit
 def softmax_wide(x: cute.Tensor, out: cute.Tensor):
     V = cute.ceil_div(x.shape[-1], GROUP_SIZE)
-    print(V)
     if cutlass.const_expr(x.shape[-1] == V * GROUP_SIZE and V in (1, 2, 4, 8, 16)):
         softmax_wide_kernel(x, out, V).launch(
             grid=(x.shape[0], 1, 1),
@@ -102,7 +101,39 @@ def softmax_wide(x: cute.Tensor, out: cute.Tensor):
             block=(GROUP_SIZE, 1, 1)
         )
 
+
+@cute.kernel
+def softmax_online_kernel(x: cute.Tensor, out: cute.Tensor, V: cutlass.Constexpr):
+    tid, _, _ = cute.arch.thread_idx()
+    bid, _, _ = cute.arch.block_idx()
+    bdim, _, _ = cute.arch.block_dim()
+
+    if bid < x.shape[0]:
+        xRow = cutlass.make_array_view(x[bid, None])
+        
+        tidx = tid * V
+
+        thread_max = cute.Float32(float("-inf"))
+        thread_sum = cute.Float32(0.)
+        for idx in cutlass.range(tidx, x.shape[-1], V * bdim):
+            v = xRow[idx:V]
+            new_max = cute.arch.fmax(thread_max, v.reduce("max"))
+            thread_sum = (thread_sum * cute.math.exp(thread_max - new_max) + cute.math.exp(v - new_max).reduce("add"))
+            thread_max = new_max
+
+        row_max = block_max(thread_max)
+        row_sum = block_sum(thread_sum * cute.math.exp(thread_max - row_max)) 
+
+        outRow = cutlass.make_array_view(out[bid, None])
+        for idx in cutlass.range(tidx, x.shape[-1], V * bdim):
+            v = xRow[idx:V]
+            outRow[idx:V] = cute.math.exp(v - row_max) / row_sum
+
 @autotunable(configs=[AutotuneConfig()])
 @cute.jit
 def softmax_online(x: cute.Tensor, out: cute.Tensor):
-    raise NotImplementedError("TODO: implement me!")
+    V: cutlass.Constexpr = 4 if cutlass.const_expr(x.shape[-1] % 4 == 0) else 1
+    softmax_online_kernel(x, out, V).launch(
+            grid=(x.shape[0], 1, 1),
+            block=(GROUP_SIZE, 1, 1)
+        )
