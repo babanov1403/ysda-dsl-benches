@@ -6,8 +6,6 @@ import torch
 
 from common.run import _do_bench
 
-DEFAULT = ("stream", 1024, 4)
-
 
 def configurations(width):
     for mode, tile, warps in product(
@@ -45,8 +43,9 @@ class TunedRMSNorm:
         if key in self.cache:
             return self.cache[key]
         if not self.autotune or x.numel() == 0:
-            self.cache[key] = DEFAULT
-            return DEFAULT
+            # An empty argument list uses the extension's width-based default.
+            self.cache[key] = ()
+            return self.cache[key]
         expected = torch.nn.functional.rms_norm(x, (x.shape[-1],), w, 1e-6)
         samples = {}
         for config in configurations(x.shape[1]):

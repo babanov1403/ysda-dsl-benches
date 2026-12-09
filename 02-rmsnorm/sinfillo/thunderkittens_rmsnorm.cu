@@ -148,7 +148,20 @@ torch::Tensor rmsnorm(torch::Tensor x, torch::Tensor weight,
     return out;
 }
 
+torch::Tensor rmsnorm_default(torch::Tensor x, torch::Tensor weight) {
+    const auto cols = x.dim() == 2 ? x.size(1) : 0;
+    // Use up to 16 warps per row before increasing the register tile size.
+    if (cols <= 1024) return rmsnorm(x, weight, "cooperative", 256, 4);
+    if (cols <= 2048) return rmsnorm(x, weight, "cooperative", 256, 8);
+    if (cols <= 4096) return rmsnorm(x, weight, "cooperative", 256, 16);
+    if (cols <= 8192) return rmsnorm(x, weight, "cooperative", 512, 16);
+    if (cols <= 16384) return rmsnorm(x, weight, "cooperative", 1024, 16);
+    // Cap the default register tile at 1024 values per warp for wider rows.
+    return rmsnorm(x, weight, "stream", 1024, 4);
+}
+
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+    m.def("rmsnorm", &rmsnorm_default, pybind11::arg("x"), pybind11::arg("weight"));
     m.def("rmsnorm", &rmsnorm, pybind11::arg("x"), pybind11::arg("weight"),
           pybind11::arg("mode") = "stream", pybind11::arg("tile") = 1024, pybind11::arg("warps") = 4);
 }

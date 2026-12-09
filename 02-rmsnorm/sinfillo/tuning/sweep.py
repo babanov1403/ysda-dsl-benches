@@ -60,6 +60,8 @@ def check_variants(base):
         for m in (1, 5, 17):
             x, w = make_inputs((m, n), (n,))
             expected = reference(x, w)
+            torch.testing.assert_close(base(x, w), expected, rtol=1e-5, atol=1e-6,
+                                       msg=f"{m}x{n}: default")
             for config in configurations(n):
                 result = base(x, w, *config)
                 torch.testing.assert_close(result, expected, rtol=1e-5, atol=1e-6,
