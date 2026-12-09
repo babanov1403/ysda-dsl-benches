@@ -27,129 +27,113 @@ SOFTWARE.
 
 // Ported from GPGPUTasks2026/task03: matrix_03_multiply_naive.cu and
 // matrix_04_multiply_via_local_memory.cu.
-#include <ATen/ATen.h>
+#include <torch/extension.h>
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDAException.h>
 #include <c10/cuda/CUDAStream.h>
-#include <torch/csrc/utils/pybind.h>
-#include <cuda_runtime.h>
 
-#include <algorithm>
-#include <cstdint>
+constexpr int NAIVE_BLOCK = 16;
+constexpr int TILE = 32;
+constexpr int BLOCK_ROWS = 8;
+constexpr int ROWS_PER_THREAD = TILE / BLOCK_ROWS;
 
-namespace {
-
-constexpr int kNaiveBlock = 16;
-constexpr int kTile = 32;
-constexpr int kBlockRows = 8;
-constexpr int kRowsPerThread = kTile / kBlockRows;
-
-__global__ void matrix_multiply_naive(
-    const float* a, const float* b, float* c, int64_t w, int64_t h, int64_t k) {
-    const int64_t x = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
-    const int64_t y = int64_t(blockIdx.y) * blockDim.y + threadIdx.y;
-    if (x >= w || y >= h) return;
-
-    float acc = 0.0f;
-    for (int64_t idx = 0; idx < k; ++idx) {
-        acc = fmaf(a[idx + y * k], b[idx * w + x], acc);
-    }
-    c[x + w * y] = acc;
+// For very tall matrices, tile rows continue along grid.z after grid.y fills up.
+__device__ int64_t block_row() {
+    return int64_t(blockIdx.z) * gridDim.y + blockIdx.y;
 }
 
-__device__ void load_tile(const float* matrix, float tile[kTile][kTile + 1],
-                          int64_t tile_x, int64_t tile_y, int64_t h, int64_t w) {
-    const int x = threadIdx.x;
-    const int y = kRowsPerThread * threadIdx.y;
-    const int64_t col = tile_x * kTile + x;
-    for (int shift = 0; shift < kRowsPerThread; ++shift) {
-        const int64_t row = tile_y * kTile + y + shift;
-        tile[x][y + shift] = (col < w && row < h) ? matrix[row * w + col] : 0.0f;
+__global__ void matmul_naive_kernel(const float* a, const float* b, float* c,
+                                    int64_t m, int64_t n, int64_t k) {
+    const int64_t row = block_row() * blockDim.y + threadIdx.y;
+    const int64_t col = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
+    if (row >= m || col >= n) return;
+
+    float sum = 0.0f;
+    for (int64_t i = 0; i < k; ++i) {
+        sum = fmaf(a[row * k + i], b[i * n + col], sum);
     }
+    c[row * n + col] = sum;
 }
 
-__device__ void multiply_tiles(const float a[kTile][kTile + 1],
-                               const float b[kTile][kTile + 1],
-                               float out[kTile][kTile + 1]) {
+__device__ void load_tile(const float* matrix, float tile[TILE][TILE + 1],
+                          int64_t tile_row, int64_t tile_col, int64_t rows, int64_t cols) {
     const int x = threadIdx.x;
-    const int y = kRowsPerThread * threadIdx.y;
-    float ans[kRowsPerThread]{};
-    for (int shift = 0; shift < kRowsPerThread; ++shift) {
-        for (int k = 0; k < kTile; ++k) {
-            ans[shift] += a[k][y + shift] * b[x][k];
-        }
-    }
-    for (int shift = 0; shift < kRowsPerThread; ++shift) {
-        out[x][y + shift] += ans[shift];
+    const int y = ROWS_PER_THREAD * threadIdx.y;
+    const int64_t col = tile_col * TILE + x;
+    for (int i = 0; i < ROWS_PER_THREAD; ++i) {
+        const int64_t row = tile_row * TILE + y + i;
+        tile[x][y + i] = (row < rows && col < cols) ? matrix[row * cols + col] : 0.0f;
     }
 }
 
-__global__ void matrix_multiply_via_local_memory(
-    const float* a, const float* b, float* c, int64_t w, int64_t h, int64_t k) {
-    __shared__ float shared_a[kTile][kTile + 1];
-    __shared__ float shared_b[kTile][kTile + 1];
-    __shared__ float shared_c[kTile][kTile + 1];
+__global__ void matmul_shared_kernel(const float* a, const float* b, float* c,
+                                     int64_t m, int64_t n, int64_t k) {
+    __shared__ float tile_a[TILE][TILE + 1], tile_b[TILE][TILE + 1];
     const int x = threadIdx.x;
-    const int y = kRowsPerThread * threadIdx.y;
-    for (int shift = 0; shift < kRowsPerThread; ++shift) {
-        shared_c[x][y + shift] = 0.0f;
-    }
-    __syncthreads();
+    const int y = ROWS_PER_THREAD * threadIdx.y;
+    float result[ROWS_PER_THREAD]{};
 
-    for (int64_t tile = 0; tile < (k + kTile - 1) / kTile; ++tile) {
-        load_tile(a, shared_a, tile, blockIdx.y, h, k);
-        load_tile(b, shared_b, blockIdx.x, tile, k, w);
+    for (int64_t t = 0; t < (k + TILE - 1) / TILE; ++t) {
+        load_tile(a, tile_a, block_row(), t, m, k);
+        load_tile(b, tile_b, t, blockIdx.x, k, n);
         __syncthreads();
-        multiply_tiles(shared_a, shared_b, shared_c);
+        for (int i = 0; i < ROWS_PER_THREAD; ++i) {
+            float sum = 0.0f;
+            for (int j = 0; j < TILE; ++j) {
+                sum += tile_a[j][y + i] * tile_b[x][j];
+            }
+            result[i] += sum;
+        }
         __syncthreads();
     }
 
-    const int64_t col = int64_t(blockIdx.x) * kTile + x;
-    const int64_t first_row = int64_t(blockIdx.y) * kTile + y;
-    for (int shift = 0; shift < kRowsPerThread; ++shift) {
-        const int64_t row = first_row + shift;
-        if (col < w && row < h) {
-            c[row * w + col] = shared_c[x][y + shift];
-        }
+    const int64_t col = int64_t(blockIdx.x) * TILE + x;
+    for (int i = 0; i < ROWS_PER_THREAD; ++i) {
+        const int64_t row = block_row() * TILE + y + i;
+        if (row < m && col < n) c[row * n + col] = result[i];
     }
 }
 
-template <bool Tiled>
-at::Tensor matmul(const at::Tensor& a, const at::Tensor& b) {
-    TORCH_CHECK(a.is_cuda() && b.device() == a.device(), "A and B must be on the same CUDA device");
-    TORCH_CHECK(a.scalar_type() == at::kFloat && b.scalar_type() == at::kFloat, "Expected FP32 inputs");
+torch::Tensor matmul_output(const torch::Tensor& a, const torch::Tensor& b) {
+    TORCH_CHECK(a.is_cuda() && b.device() == a.device(), "Expected A and B on the same CUDA device");
+    TORCH_CHECK(a.scalar_type() == torch::kFloat32 && b.scalar_type() == torch::kFloat32, "Expected FP32");
     TORCH_CHECK(a.dim() == 2 && b.dim() == 2 && a.size(1) == b.size(0), "Expected A[M,K] and B[K,N]");
     TORCH_CHECK(a.is_contiguous() && b.is_contiguous(), "Expected contiguous row-major matrices");
-    const c10::cuda::CUDAGuard guard(a.device());
-    const auto m = a.size(0), k = a.size(1), n = b.size(1);
-    auto c = at::empty({m, n}, a.options());
-    if (c.numel() == 0) return c;
-    if (k == 0) return c.zero_();
+    return torch::empty({a.size(0), b.size(1)}, a.options());
+}
 
-    const auto stream = c10::cuda::getCurrentCUDAStream();
-    constexpr int width = Tiled ? kTile : kNaiveBlock;
-    const dim3 block(width, Tiled ? kBlockRows : kNaiveBlock);
-    // Each launch can address at most 65535 blocks along grid.y.
-    constexpr int64_t max_rows = int64_t{65535} * width;
-    for (int64_t start = 0; start < m; start += max_rows) {
-        const auto rows = std::min(max_rows, m - start);
-        const dim3 grid((n + width - 1) / width, (rows + width - 1) / width);
-        const auto* ap = a.data_ptr<float>() + start * k;
-        const auto* bp = b.data_ptr<float>();
-        auto* cp = c.data_ptr<float>() + start * n;
-        if constexpr (Tiled) {
-            matrix_multiply_via_local_memory<<<grid, block, 0, stream>>>(ap, bp, cp, n, rows, k);
-        } else {
-            matrix_multiply_naive<<<grid, block, 0, stream>>>(ap, bp, cp, n, rows, k);
-        }
-        C10_CUDA_KERNEL_LAUNCH_CHECK();
-    }
+dim3 matmul_grid(const torch::Tensor& out, int tile) {
+    const auto rows = (out.size(0) + tile - 1) / tile;
+    const auto cols = (out.size(1) + tile - 1) / tile;
+    const auto planes = (rows + 65535 - 1) / 65535;
+    return dim3(cols, (rows + planes - 1) / planes, planes);
+}
+
+torch::Tensor cuda_naive(torch::Tensor a, torch::Tensor b) {
+    auto c = matmul_output(a, b);
+    if (c.numel() == 0) return c;
+    c10::cuda::CUDAGuard guard(a.device());
+    auto stream = c10::cuda::getCurrentCUDAStream();
+    dim3 block(NAIVE_BLOCK, NAIVE_BLOCK);
+    matmul_naive_kernel<<<matmul_grid(c, NAIVE_BLOCK), block, 0, stream>>>(
+        a.data_ptr<float>(), b.data_ptr<float>(), c.data_ptr<float>(), c.size(0), c.size(1), a.size(1));
+    C10_CUDA_KERNEL_LAUNCH_CHECK();
     return c;
 }
 
-}  // namespace
+torch::Tensor cuda_shared(torch::Tensor a, torch::Tensor b) {
+    auto c = matmul_output(a, b);
+    if (c.numel() == 0) return c;
+    c10::cuda::CUDAGuard guard(a.device());
+    auto stream = c10::cuda::getCurrentCUDAStream();
+    dim3 block(TILE, BLOCK_ROWS);
+    matmul_shared_kernel<<<matmul_grid(c, TILE), block, 0, stream>>>(
+        a.data_ptr<float>(), b.data_ptr<float>(), c.data_ptr<float>(), c.size(0), c.size(1), a.size(1));
+    C10_CUDA_KERNEL_LAUNCH_CHECK();
+    return c;
+}
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
-    m.def("naive", &matmul<false>);
-    m.def("shared", &matmul<true>);
+    m.def("naive", &cuda_naive);
+    m.def("shared", &cuda_shared);
 }
