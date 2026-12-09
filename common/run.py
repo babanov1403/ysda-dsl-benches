@@ -144,7 +144,7 @@ def _cute_bench(fn, quantiles):
     return _do_bench(fn, warmup=5, rep=50, quantiles=list(quantiles))
 
 
-def _cute_runner(kernel, configs, key):
+def _cute_runner(kernel, configs, key, *, prepare=None):
     import cutlass.cute as cute
     from cutlass.base_dsl.compiler import DumpDir
     from cutlass.cute.runtime import from_dlpack
@@ -155,21 +155,23 @@ def _cute_runner(kernel, configs, key):
 
     def call(*inputs, **config):
         nonlocal last, last_config, held, held_wrapped
+        # A custom launcher can provide its output tensor and runtime arguments (e.g. a stream).
+        out, extra = prepare(*inputs) if prepare is not None else (torch.empty_like(inputs[0]), ())
         # from_dlpack costs ~5 us per tensor, so reuse the wrappers while the inputs stay the same.
         if held is None or any(x is not y for x, y in zip(inputs, held)):
-            held, held_wrapped = inputs, [from_dlpack(t, assumed_align=16) for t in inputs]
-        tensors = (*inputs, torch.empty_like(inputs[0]))
-        wrapped = [*held_wrapped, from_dlpack(tensors[-1], assumed_align=16)]
+            held, held_wrapped = inputs, [from_dlpack(t, assumed_align=16 if prepare is None else None) for t in inputs]
+        tensors = (*inputs, out)
+        wrapped = [*held_wrapped, from_dlpack(out, assumed_align=16)]
         spec = (tuple((t.device, t.dtype, t.shape, t.stride()) for t in tensors), *config.items())
         if spec not in cache:
             # CuTe reads the dumped PTX and cubin into memory, so the files don't need to outlive compile.
             # Line info adds .loc directives for asm() without changing the generated instructions.
             with tempfile.TemporaryDirectory() as dump_dir:
                 options = cute.KeepPTX, cute.KeepCUBIN, cute.GenerateLineInfo(True), DumpDir(dump_dir)
-                cache[spec] = cute.compile[options](kernel, *wrapped, **config)
+                cache[spec] = cute.compile[options](kernel, *wrapped, *extra, **config)
         last, last_config = cache[spec], config
-        last(*wrapped)
-        return tensors[-1]
+        last(*wrapped, *extra)
+        return out
 
     def asm():
         listing = cubin_asm({"ptx": last.__ptx__, "cubin": last.__cubin__})
@@ -180,8 +182,8 @@ def _cute_runner(kernel, configs, key):
     return autotune(configs, key, do_bench=_cute_bench, cache_results=False)(call), asm
 
 
-def _cute(selected):
-    return selected()
+def _cute(selected, **options):
+    return selected(**options)
 
 
 def _tilelang(kernel, specialize, name="tilelang"):

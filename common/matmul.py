@@ -6,8 +6,33 @@ import matplotlib.pyplot as plt
 import torch
 
 from common.inputs import make_inputs
-from common.run import run_benchmark
+from common.run import make_runner, run_benchmark
 from neuroslop.visualize_bench_results import plot_benchmark_sweep
+
+
+def cute_matmul_runner(kernel):
+    """Run a CuTe launcher with an M × N output on the current PyTorch stream."""
+    from cutlass.torch import current_stream
+
+    def prepare(a, b):
+        return a.new_empty((a.size(0), b.size(1))), (current_stream(),)
+
+    launch = make_runner("cute", kernel(autotune=False), prepare=prepare)
+
+    def run(a, b):
+        if a.ndim != 2 or b.ndim != 2 or a.size(1) != b.size(0):
+            raise ValueError("Expected A[M, K] and B[K, N]")
+        if not a.is_cuda or b.device != a.device or a.dtype != torch.float32 or b.dtype != torch.float32:
+            raise ValueError("Expected FP32 tensors on the same CUDA device")
+        if not a.is_contiguous() or not b.is_contiguous():
+            raise ValueError("Expected contiguous matrices")
+        shape = (a.size(0), b.size(1))
+        if not a.numel() or not b.numel():
+            return a.new_zeros(shape)
+        with torch.cuda.device(a.device):
+            return launch(a, b)
+
+    return run
 
 
 @torch.no_grad()
