@@ -25,14 +25,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
 
-// Ported from GPGPUTasks2026/task03: matrix_03_multiply_naive.cu and
-// matrix_04_multiply_via_local_memory.cu.
+// Ported from GPGPUTasks2026/task03: matrix_04_multiply_via_local_memory.cu.
 #include <torch/extension.h>
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDAException.h>
 #include <c10/cuda/CUDAStream.h>
 
-constexpr int NAIVE_BLOCK = 16;
 constexpr int TILE = 32;
 constexpr int BLOCK_ROWS = 8;
 constexpr int ROWS_PER_THREAD = TILE / BLOCK_ROWS;
@@ -40,19 +38,6 @@ constexpr int ROWS_PER_THREAD = TILE / BLOCK_ROWS;
 // For very tall matrices, tile rows continue along grid.z after grid.y fills up.
 __device__ int64_t block_row() {
     return int64_t(blockIdx.z) * gridDim.y + blockIdx.y;
-}
-
-__global__ void matmul_naive_kernel(const float* a, const float* b, float* c,
-                                    int64_t m, int64_t n, int64_t k) {
-    const int64_t row = block_row() * blockDim.y + threadIdx.y;
-    const int64_t col = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
-    if (row >= m || col >= n) return;
-
-    float sum = 0.0f;
-    for (int64_t i = 0; i < k; ++i) {
-        sum = fmaf(a[row * k + i], b[i * n + col], sum);
-    }
-    c[row * n + col] = sum;
 }
 
 __device__ void load_tile(const float* matrix, float tile[TILE][TILE + 1],
@@ -109,18 +94,6 @@ dim3 matmul_grid(const torch::Tensor& out, int tile) {
     return dim3(cols, (rows + planes - 1) / planes, planes);
 }
 
-torch::Tensor cuda_naive(torch::Tensor a, torch::Tensor b) {
-    auto c = matmul_output(a, b);
-    if (c.numel() == 0) return c;
-    c10::cuda::CUDAGuard guard(a.device());
-    auto stream = c10::cuda::getCurrentCUDAStream();
-    dim3 block(NAIVE_BLOCK, NAIVE_BLOCK);
-    matmul_naive_kernel<<<matmul_grid(c, NAIVE_BLOCK), block, 0, stream>>>(
-        a.data_ptr<float>(), b.data_ptr<float>(), c.data_ptr<float>(), c.size(0), c.size(1), a.size(1));
-    C10_CUDA_KERNEL_LAUNCH_CHECK();
-    return c;
-}
-
 torch::Tensor cuda_shared(torch::Tensor a, torch::Tensor b) {
     auto c = matmul_output(a, b);
     if (c.numel() == 0) return c;
@@ -134,6 +107,5 @@ torch::Tensor cuda_shared(torch::Tensor a, torch::Tensor b) {
 }
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
-    m.def("naive", &cuda_naive);
     m.def("shared", &cuda_shared);
 }
