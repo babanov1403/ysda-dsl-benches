@@ -8,17 +8,8 @@ from common.run import autotunable
 
 @cute.kernel
 def matmul_kernel(a: cute.Tensor, b: cute.Tensor, out: cute.Tensor):
-    tid, _, _ = cute.arch.thread_idx()
-    bid, _, _ = cute.arch.block_idx()
-    bdim, _, _ = cute.arch.block_dim()
-    idx = cutlass.Int64(bid) * bdim + tid
-    m, n = out.shape
-    if idx < m * n:
-        row, col = idx // n, idx % n
-        acc = cutlass.Float32(0)
-        for k in cutlass.range(a.shape[1]):
-            acc += a[row, k] * b[k, col]
-        out[row, col] = acc
+    # TODO
+    pass
 
 
 @autotunable(configs=[AutotuneConfig()])
