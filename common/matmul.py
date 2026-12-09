@@ -12,8 +12,11 @@ from neuroslop.visualize_bench_results import plot_benchmark_sweep
 
 @torch.no_grad()
 def bench_matmul(matmul, *, shapes=((512, 512, 512), (1024, 2048, 512), (2048, 2048, 2048)),
-                 dtype=torch.float16, warmup=25, rep=100):
-    """Compare matmul(a, b) with torch.mm and torch.compile on (M, N, K) shapes."""
+                 dtype=torch.float16, warmup=25, rep=100, atol=None):
+    """Compare one matmul(a, b) or a dict of named callables on (M, N, K) shapes."""
+    candidates = matmul if isinstance(matmul, dict) else {"matmul": matmul}
+    if not candidates or {"torch", "torch_compile"}.intersection(candidates):
+        raise ValueError("Provide at least one implementation; torch and torch_compile are reserved")
     device = torch.device("cuda", torch.cuda.current_device())
     tolerances = {
         torch.float16: (1e-3, 1e-2),
@@ -22,7 +25,9 @@ def bench_matmul(matmul, *, shapes=((512, 512, 512), (1024, 2048, 512), (2048, 2
     }
     if dtype not in tolerances:
         raise ValueError("Choose torch.float16, torch.bfloat16 or torch.float32")
-    rtol, atol = tolerances[dtype]
+    rtol, default_atol = tolerances[dtype]
+    if atol is None:
+        atol = default_atol
 
     def inputs_for(shape):
         m, n, k = shape
@@ -33,12 +38,14 @@ def bench_matmul(matmul, *, shapes=((512, 512, 512), (1024, 2048, 512), (2048, 2
 
     for shape in ((1, 1, 1), (7, 13, 5), (65, 97, 33)):
         a, b = inputs_for(shape)
-        torch.testing.assert_close(
-            matmul(a, b), reference(a, b), rtol=rtol, atol=atol,
-            msg=lambda detail: f"matmul, (M, N, K) = {shape}: {detail}",
-        )
+        expected = reference(a, b)
+        for name, run in candidates.items():
+            torch.testing.assert_close(
+                run(a, b), expected, rtol=rtol, atol=atol,
+                msg=lambda detail: f"{name}, (M, N, K) = {shape}: {detail}",
+            )
 
-    implementations = {"torch": torch.mm, "torch_compile": torch.compile(torch.mm), "matmul": matmul}
+    implementations = {"torch": torch.mm, "torch_compile": torch.compile(torch.mm), **candidates}
     results = run_benchmark(
         implementations, inputs=inputs_for, reference=reference, flops=lambda shape: 2 * prod(shape),
         shapes=shapes, warmup=warmup, rep=rep, rtol=rtol, atol=atol,
