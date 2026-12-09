@@ -13,7 +13,7 @@
 	// .globl	demo
 
 
-//restricted.cu:2 extern "C" __global__ void demo(const float* __restrict__ x, float* __restrict__ y, float* __restrict__ z) {
+//restricted.cu:2 extern "C" __global__ void demo(float* __restrict__ x, float* __restrict__ y, float* __restrict__ z) {
 .visible .entry demo(
 	.param .u64 demo_param_0,
 	.param .u64 demo_param_1,
@@ -25,7 +25,7 @@
 	.reg .b64 	%rd<11>;
 
 //restricted.cu:1 // nvcc -O3 -arch=sm_86 --ptx -lineinfo --source-in-ptx restricted.cu -o restricted.ptx
-//restricted.cu:2 extern "C" __global__ void demo(const float* __restrict__ x, float* __restrict__ y, float* __restrict__ z) {
+//restricted.cu:2 extern "C" __global__ void demo(float* __restrict__ x, float* __restrict__ y, float* __restrict__ z) {
 	.loc	1 2 0
 
 
