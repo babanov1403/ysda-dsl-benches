@@ -144,7 +144,7 @@ def _cute_bench(fn, quantiles):
     return _do_bench(fn, warmup=5, rep=50, quantiles=list(quantiles))
 
 
-def _cute_runner(kernel, configs, key):
+def _cute_runner(kernel, configs, key, *, prepare=None):
     import cutlass.cute as cute
     from cutlass.base_dsl.compiler import DumpDir
     from cutlass.cute.runtime import from_dlpack
@@ -155,21 +155,23 @@ def _cute_runner(kernel, configs, key):
 
     def call(*inputs, **config):
         nonlocal last, last_config, held, held_wrapped
+        # A custom launcher can provide its output tensor and runtime arguments (e.g. a stream).
+        out, extra = prepare(*inputs) if prepare is not None else (torch.empty_like(inputs[0]), ())
         # from_dlpack costs ~5 us per tensor, so reuse the wrappers while the inputs stay the same.
         if held is None or any(x is not y for x, y in zip(inputs, held)):
-            held, held_wrapped = inputs, [from_dlpack(t, assumed_align=16) for t in inputs]
-        tensors = (*inputs, torch.empty_like(inputs[0]))
-        wrapped = [*held_wrapped, from_dlpack(tensors[-1], assumed_align=16)]
+            held, held_wrapped = inputs, [from_dlpack(t, assumed_align=16 if prepare is None else None) for t in inputs]
+        tensors = (*inputs, out)
+        wrapped = [*held_wrapped, from_dlpack(out, assumed_align=16)]
         spec = (tuple((t.device, t.dtype, t.shape, t.stride()) for t in tensors), *config.items())
         if spec not in cache:
             # CuTe reads the dumped PTX and cubin into memory, so the files don't need to outlive compile.
             # Line info adds .loc directives for asm() without changing the generated instructions.
             with tempfile.TemporaryDirectory() as dump_dir:
                 options = cute.KeepPTX, cute.KeepCUBIN, cute.GenerateLineInfo(True), DumpDir(dump_dir)
-                cache[spec] = cute.compile[options](kernel, *wrapped, **config)
+                cache[spec] = cute.compile[options](kernel, *wrapped, *extra, **config)
         last, last_config = cache[spec], config
-        last(*wrapped)
-        return tensors[-1]
+        last(*wrapped, *extra)
+        return out
 
     def asm():
         listing = cubin_asm({"ptx": last.__ptx__, "cubin": last.__cubin__})
@@ -180,8 +182,8 @@ def _cute_runner(kernel, configs, key):
     return autotune(configs, key, do_bench=_cute_bench, cache_results=False)(call), asm
 
 
-def _cute(selected):
-    return selected()
+def _cute(selected, **options):
+    return selected(**options)
 
 
 def _tilelang(kernel, specialize, name="tilelang"):
@@ -249,29 +251,31 @@ def make_runner(backend, kernel, **options):
 
 
 @torch.no_grad()
-def run_benchmark(impls, inputs, reference, flops, baseline="torch_compile", warmup=25, rep=100, *, shapes=None):
+def run_benchmark(impls, inputs, reference, flops, baseline="torch_compile", warmup=25, rep=100,
+                  *, shapes=None, rtol=1e-5, atol=1e-6):
     """Time one input tuple, or sweep shapes with inputs(shape) and flops(shape) callbacks.
 
     A sweep returns {shape: {implementation: metrics}} in the supplied order.
     """
     if shapes is None:
-        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep)
+        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol)
 
     results = {}
     for shape in shapes:
         if shape in results:
             raise ValueError(f"Duplicate benchmark shape: {shape}")
         print(f"Shape {shape}")
-        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep)
+        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep, rtol, atol)
     return results
 
 
-def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep):
+def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol):
     expected = reference(*inputs)
     useful_bytes = sum(t.numel() * t.element_size() for t in (*inputs, expected))
     results = {}
     for name, fn in impls.items():
-        torch.testing.assert_close(fn(*inputs), expected, rtol=1e-5, atol=1e-6, msg=name)
+        torch.testing.assert_close(fn(*inputs), expected, rtol=rtol, atol=atol,
+                                   msg=lambda detail: f"{name}: {detail}")
         p20, median, p80 = _do_bench(lambda: fn(*inputs), warmup=warmup, rep=rep, quantiles=[0.2, 0.5, 0.8])
         seconds = median * 1e-3
         results[name] = {

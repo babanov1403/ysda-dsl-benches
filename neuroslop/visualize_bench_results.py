@@ -69,14 +69,18 @@ def plot_benchmark(results, baseline="pytorch", title="Сравнение реа
     return fig
 
 
-def plot_benchmark_sweep(results, baseline="torch_compile", title=None):
+def plot_benchmark_sweep(results, baseline="torch_compile", title=None, *, show_bandwidth=False):
     """Plot median latency, baseline-relative speedup, and throughput for each shape."""
     shapes = list(results)
     names = list(results[shapes[0]])
     width = 0.82 / len(names)
-    fig, (latency, speed, throughput) = plt.subplots(
-        1, 3, figsize=(max(17, 4.5 * len(shapes)), 5), layout="constrained",
-    )
+    if show_bandwidth:
+        fig, axes = plt.subplots(2, 2, figsize=(max(12, 3 * len(shapes)), 8), layout="constrained")
+        latency, speed, throughput, bandwidth = axes.flat
+    else:
+        fig, (latency, speed, throughput) = plt.subplots(
+            1, 3, figsize=(max(17, 4.5 * len(shapes)), 5), layout="constrained",
+        )
 
     for i, name in enumerate(names):
         positions = [j + (i - (len(names) - 1) / 2) * width for j in range(len(shapes))]
@@ -91,9 +95,11 @@ def plot_benchmark_sweep(results, baseline="torch_compile", title=None):
         latency.bar(positions, medians, width, label=name, color=color, yerr=errors, capsize=2)
         speed.bar(positions, speedups, width, color=color)
         throughput.bar(positions, [row["TFLOP/s"] for row in rows], width, color=color)
+        if show_bandwidth:
+            bandwidth.bar(positions, [row["effective_GB/s"] for row in rows], width, color=color)
 
     labels = [" × ".join(f"{dim:,}" for dim in shape) for shape in shapes]
-    for ax in (latency, speed, throughput):
+    for ax in fig.axes:
         ax.set_xticks(range(len(shapes)), labels)
         ax.set_xlabel("Input shape")
         ax.set_axisbelow(True)
@@ -102,6 +108,8 @@ def plot_benchmark_sweep(results, baseline="torch_compile", title=None):
     latency.set_ylabel("Median time (µs)")
     speed.set_ylabel(f"Speedup vs {baseline} (×)")
     throughput.set_ylabel("Throughput (TFLOP/s)")
+    if show_bandwidth:
+        bandwidth.set_ylabel("Effective bandwidth (GB/s)")
     speed.axhline(1, color="0.3", linestyle="--", linewidth=1)
     fig.legend(loc="outside lower center", ncols=min(len(names), 6), frameon=False)
     if title:
