@@ -1,0 +1,9 @@
+target-version = "py312"
+line-length = 100
+indent-width = 4
+extend-exclude = ["third_party", ".artifacts"]
+
+[format]
+indent-style = "space"
+quote-style = "preserve"
+line-ending = "auto"
