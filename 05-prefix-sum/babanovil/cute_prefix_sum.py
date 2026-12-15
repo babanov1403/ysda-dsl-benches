@@ -73,9 +73,10 @@ def scan_blocks(inp: cute.Tensor, out: cute.Tensor):
     if cutlass.const_expr(n > GROUP_SIZE):
         full_blocks = n // GROUP_SIZE
         if cutlass.const_expr(full_blocks > 1):
+            stride = out.stride[0]
             totals = cute.make_tensor(
-                out.iterator + (GROUP_SIZE - 1),
-                cute.make_layout((full_blocks,), stride=(GROUP_SIZE,)),
+                out.iterator + (GROUP_SIZE - 1) * stride,
+                cute.make_layout((full_blocks,), stride=(GROUP_SIZE * stride,)),
             )
             scan_blocks(totals, totals)
 

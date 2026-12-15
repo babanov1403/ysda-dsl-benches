@@ -7,7 +7,7 @@
 //
 
 .version 9.4
-.target sm_86
+.target sm_90a
 .address_size 64
 
 	// .globl	kernel_cutlass_prefix_sum_kernel_tensorptrf32gmemalign16o167772161_tensorptrf32gmemalign16o167772161_0
@@ -19,7 +19,7 @@
 )
 .reqntid 256, 1, 1
 {
-	.reg .pred 	%p<27>;
+	.reg .pred 	%p<28>;
 	.reg .b32 	%r<80>;
 	.reg .b64 	%rd<7>;
 	.loc	1 44 0	// cute_prefix_sum.py:44:0  @cute.kernel
@@ -246,10 +246,12 @@ $L__BB0_16:
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
 	st.shared.b32 	[%r70+1020], %r73;
 $L__BB0_18:
+	.loc	1 20 7	// cute_prefix_sum.py:20:7  if tidx < n:
+	setp.gt.s32 	%p26, %r4, 16777215;
 	.loc	1 31 8	// cute_prefix_sum.py:31:8  cute.arch.sync_threads()
 	bar.sync 	0;
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
-	@%p1 bra 	$L__BB0_22;
+	@%p26 bra 	$L__BB0_22;
 	.loc	1 36 26	// cute_prefix_sum.py:36:26  target_sum_position = tid + 1
 	add.s32 	%r78, %r2, 1;
 	mov.b32 	%r79, 0f00000000;
@@ -265,9 +267,9 @@ $L__BB0_20:
 	.loc	1 40 30	// cute_prefix_sum.py:40:30  target_sum_position = target_sum_position & (target_sum_position - 1)
 	and.b32 	%r78, %r74, %r78;
 	.loc	1 38 10	// cute_prefix_sum.py:38:10  while target_sum_position > 0:
-	setp.ne.b32 	%p26, %r78, 0;
+	setp.ne.b32 	%p27, %r78, 0;
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
-	@%p26 bra 	$L__BB0_20;
+	@%p27 bra 	$L__BB0_20;
 	.loc	1 53 8	// cute_prefix_sum.py:53:8  out[tidx] = down(shmem, tid)
 	mul.wide.s32 	%rd5, %r4, 4;
 	add.s64 	%rd6, %rd2, %rd5;
@@ -284,7 +286,7 @@ $L__BB0_22:
 )
 .reqntid 256, 1, 1
 {
-	.reg .pred 	%p<27>;
+	.reg .pred 	%p<28>;
 	.reg .b32 	%r<82>;
 	.reg .b64 	%rd<7>;
 	.loc	1 44 0	// cute_prefix_sum.py:44:0  @cute.kernel
@@ -512,10 +514,12 @@ $L__BB1_16:
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
 	st.shared.b32 	[%r71+1020], %r74;
 $L__BB1_18:
+	.loc	1 20 7	// cute_prefix_sum.py:20:7  if tidx < n:
+	setp.gt.s32 	%p26, %r4, 65535;
 	.loc	1 31 8	// cute_prefix_sum.py:31:8  cute.arch.sync_threads()
 	bar.sync 	0;
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
-	@%p1 bra 	$L__BB1_22;
+	@%p26 bra 	$L__BB1_22;
 	.loc	1 36 26	// cute_prefix_sum.py:36:26  target_sum_position = tid + 1
 	add.s32 	%r80, %r2, 1;
 	mov.b32 	%r81, 0f00000000;
@@ -531,9 +535,9 @@ $L__BB1_20:
 	.loc	1 40 30	// cute_prefix_sum.py:40:30  target_sum_position = target_sum_position & (target_sum_position - 1)
 	and.b32 	%r80, %r75, %r80;
 	.loc	1 38 10	// cute_prefix_sum.py:38:10  while target_sum_position > 0:
-	setp.ne.b32 	%p26, %r80, 0;
+	setp.ne.b32 	%p27, %r80, 0;
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
-	@%p26 bra 	$L__BB1_20;
+	@%p27 bra 	$L__BB1_20;
 	.loc	1 53 8	// cute_prefix_sum.py:53:8  out[tidx] = down(shmem, tid)
 	shl.b32 	%r79, %r4, 8;
 	mul.wide.s32 	%rd5, %r79, 4;
@@ -551,7 +555,7 @@ $L__BB1_22:
 )
 .reqntid 256, 1, 1
 {
-	.reg .pred 	%p<27>;
+	.reg .pred 	%p<28>;
 	.reg .b32 	%r<82>;
 	.reg .b64 	%rd<7>;
 	.loc	1 44 0	// cute_prefix_sum.py:44:0  @cute.kernel
@@ -779,10 +783,12 @@ $L__BB2_16:
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
 	st.shared.b32 	[%r71+1020], %r74;
 $L__BB2_18:
+	.loc	1 20 7	// cute_prefix_sum.py:20:7  if tidx < n:
+	setp.gt.s32 	%p26, %r4, 255;
 	.loc	1 31 8	// cute_prefix_sum.py:31:8  cute.arch.sync_threads()
 	bar.sync 	0;
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
-	@%p1 bra 	$L__BB2_22;
+	@%p26 bra 	$L__BB2_22;
 	.loc	1 36 26	// cute_prefix_sum.py:36:26  target_sum_position = tid + 1
 	add.s32 	%r80, %r2, 1;
 	mov.b32 	%r81, 0f00000000;
@@ -798,9 +804,9 @@ $L__BB2_20:
 	.loc	1 40 30	// cute_prefix_sum.py:40:30  target_sum_position = target_sum_position & (target_sum_position - 1)
 	and.b32 	%r80, %r75, %r80;
 	.loc	1 38 10	// cute_prefix_sum.py:38:10  while target_sum_position > 0:
-	setp.ne.b32 	%p26, %r80, 0;
+	setp.ne.b32 	%p27, %r80, 0;
 	.loc	1 86 0	// cute_prefix_sum.py:86:0  @cute.jit
-	@%p26 bra 	$L__BB2_20;
+	@%p27 bra 	$L__BB2_20;
 	.loc	1 53 8	// cute_prefix_sum.py:53:8  out[tidx] = down(shmem, tid)
 	shl.b32 	%r79, %r4, 16;
 	mul.wide.s32 	%rd5, %r79, 4;
@@ -901,4 +907,4 @@ $L__BB4_2:
 	ret;
 
 }
-	.file	1 "/home/babanovil/ysda-dsl/05-prefix-sum/babanovil/cute_prefix_sum.py"
+	.file	1 "/home/anmepacan/ysda-dsl/05-prefix-sum/babanovil/cute_prefix_sum.py"
