@@ -1,0 +1,1348 @@
+	.headerflags	@"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_ACCELERATORS EF_CUDA_SM90 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM90)"
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text._Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_ --------------------------
+	.section	.text._Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_,"ax",@progbits
+	.sectionflags	@"SHF_BARRIERS=1"
+	.align	128
+        .global         _Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_
+        .type           _Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_,@function
+        .size           _Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_,(.L_x_17 - _Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_)
+        .other          _Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_,@"STO_CUDA_ENTRY STV_DEFAULT"
+_Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_:
+.text._Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_:
+	// thunderkittens_rmsnorm.cu:69  void retained_kernel(GlobalMatrix x, GlobalMatrix weight, GlobalMatrix out) {
+        /*0000*/                   LDC R1, c[0x0][0x28] ;
+	// thunderkittens_rmsnorm.cu:70  const int row = Cooperative ? blockIdx.x : blockIdx.x * Warps + warpid();
+        /*0010*/                   S2UR UR4, SR_CTAID.X ;
+	// thunderkittens_rmsnorm.cu:71  if (row >= x.rows()) return;
+        /*0020*/                   LDC R0, c[0x0][0x220] ;
+        /*0030*/                   ISETP.LE.AND P0, PT, R0, UR4, PT ;
+        /*0040*/               @P0 EXIT ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;)
+	// thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;
+        /*0050*/                   S2R R54, SR_TID.X ;
+	// thunderkittens_rmsnorm.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0060*/                   LDC R53, c[0x0][0x228] ;
+        /*0070*/                   ULDC.64 UR6, c[0x0][0x208] ;
+        /*0080*/                   BSSY B0, `(.L_x_0) ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;)
+	// thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;
+        /*0090*/                   SHF.R.U32.HI R41, RZ, 0x5, R54 ;
+	// thunderkittens_rmsnorm.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*00a0*/                   IMAD.SHL.U32 R2, R41, 0x400, RZ ;
+        /*00b0*/                   IMAD.IADD R0, R53, 0x1, -R2 ;
+        /*00c0*/                   ISETP.GT.AND P0, PT, R0, 0x3ff, PT ;
+        /*00d0*/               @P0 BRA `(.L_x_1) ;
+	// util.cuh:66  __device__ __forceinline__ int laneid() { return threadIdx.x & 0x1f; }  (inlined at thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();)
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*00e0*/                   LOP3.LUT R3, R54, 0x1f, RZ, 0xc0, !PT ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*00f0*/                   USHF.R.S32.HI UR5, URZ, 0x1f, UR4 ;
+        /*0100*/                   SHF.R.S32.HI R0, RZ, 0x1f, R53 ;
+        /*0110*/                   ULDC.64 UR8, c[0x0][0x210] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0120*/                   IADD3 R2, R2, R3, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0130*/                   CS2R R22, SRZ ;
+        /*0140*/                   CS2R R20, SRZ ;
+        /*0150*/                   IMAD R8, R0, UR4, RZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0160*/                   IADD3 R6, R2.reuse, 0x60, RZ ;
+        /*0170*/                   VIADD R0, R2.reuse, 0x20 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0180*/                   SHF.R.S32.HI R3, RZ, 0x1f, R2 ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0190*/                   VIADD R4, R2, 0x40 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*01a0*/                   ISETP.GE.AND P5, PT, R6, R53.reuse, PT ;
+        /*01b0*/                   IMAD R5, R53.reuse, UR5, R8 ;
+        /*01c0*/                   ISETP.GE.AND P2, PT, R2, R53.reuse, PT ;
+        /*01d0*/                   IMAD.WIDE.U32 R6, R53, UR4, R2 ;
+        /*01e0*/                   ISETP.GE.AND P3, PT, R0, R53, PT ;
+        /*01f0*/                   ISETP.GE.AND P4, PT, R4, R53, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0200*/                   VIADD R0, R2.reuse, 0x80 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0210*/                   IADD3 R3, R7, R5, RZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0220*/                   VIADD R8, R2, 0xa0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0230*/                   LEA R4, P1, R6, UR8, 0x2 ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0240*/                   VIADD R10, R2, 0xc0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0250*/                   ISETP.GE.AND P6, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0260*/                   VIADD R0, R2, 0xe0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0270*/                   LEA.HI.X R5, R6, UR9, R3, 0x2, P1 ;
+        /*0280*/                   ISETP.GE.AND P0, PT, R8, R53, PT ;
+        /*0290*/                   CS2R R24, SRZ ;
+        /*02a0*/                   ISETP.GE.AND P1, PT, R10, R53.reuse, PT ;
+        /*02b0*/              @!P2 LDG.E R22, desc[UR6][R4.64] ;
+        /*02c0*/                   ISETP.GE.AND P2, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*02d0*/                   VIADD R0, R2.reuse, 0x120 ;
+        /*02e0*/                   IADD3 R6, R2, 0x100, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*02f0*/              @!P4 LDG.E R21, desc[UR6][R4.64+0x100] ;
+        /*0300*/                   ISETP.GE.AND P4, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0310*/                   VIADD R0, R2, 0x140 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0320*/              @!P5 LDG.E R23, desc[UR6][R4.64+0x180] ;
+        /*0330*/                   ISETP.GE.AND P5, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0340*/                   VIADD R0, R2, 0x180 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0350*/              @!P3 LDG.E R20, desc[UR6][R4.64+0x80] ;
+        /*0360*/                   ISETP.GE.AND P3, PT, R6, R53, PT ;
+        /*0370*/                   CS2R R26, SRZ ;
+        /*0380*/              @!P0 LDG.E R25, desc[UR6][R4.64+0x280] ;
+        /*0390*/                   ISETP.GE.AND P0, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*03a0*/                   VIADD R0, R2.reuse, 0x1a0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*03b0*/                   CS2R R28, SRZ ;
+        /*03c0*/              @!P1 LDG.E R26, desc[UR6][R4.64+0x300] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*03d0*/                   IADD3 R6, R2, 0x160, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*03e0*/                   ISETP.GE.AND P1, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*03f0*/                   VIADD R0, R2, 0x1e0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0400*/              @!P6 LDG.E R24, desc[UR6][R4.64+0x200] ;
+        /*0410*/                   ISETP.GE.AND P6, PT, R6, R53, PT ;
+        /*0420*/              @!P3 LDG.E R28, desc[UR6][R4.64+0x400] ;
+        /*0430*/                   ISETP.GE.AND P3, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0440*/                   VIADD R0, R2.reuse, 0x200 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0450*/                   CS2R R30, SRZ ;
+        /*0460*/              @!P4 LDG.E R29, desc[UR6][R4.64+0x480] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0470*/                   IADD3 R6, R2, 0x1c0, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0480*/                   ISETP.GE.AND P4, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0490*/                   VIADD R0, R2, 0x240 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*04a0*/              @!P2 LDG.E R27, desc[UR6][R4.64+0x380] ;
+        /*04b0*/                   ISETP.GE.AND P2, PT, R6, R53, PT ;
+        /*04c0*/                   CS2R R32, SRZ ;
+        /*04d0*/              @!P6 LDG.E R31, desc[UR6][R4.64+0x580] ;
+        /*04e0*/                   ISETP.GE.AND P6, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*04f0*/                   VIADD R0, R2.reuse, 0x260 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0500*/                   CS2R R34, SRZ ;
+        /*0510*/              @!P0 LDG.E R32, desc[UR6][R4.64+0x600] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0520*/                   IADD3 R6, R2, 0x220, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0530*/                   ISETP.GE.AND P0, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0540*/                   VIADD R0, R2, 0x2a0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0550*/              @!P5 LDG.E R30, desc[UR6][R4.64+0x500] ;
+        /*0560*/                   ISETP.GE.AND P5, PT, R6, R53, PT ;
+        /*0570*/              @!P2 LDG.E R34, desc[UR6][R4.64+0x700] ;
+        /*0580*/                   ISETP.GE.AND P2, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0590*/                   VIADD R0, R2.reuse, 0x2c0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*05a0*/                   CS2R R36, SRZ ;
+        /*05b0*/              @!P3 LDG.E R35, desc[UR6][R4.64+0x780] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*05c0*/                   IADD3 R6, R2, 0x280, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*05d0*/                   ISETP.GE.AND P3, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*05e0*/                   VIADD R0, R2, 0x300 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*05f0*/              @!P1 LDG.E R33, desc[UR6][R4.64+0x680] ;
+        /*0600*/                   ISETP.GE.AND P1, PT, R6, R53, PT ;
+        /*0610*/                   CS2R R38, SRZ ;
+        /*0620*/              @!P5 LDG.E R37, desc[UR6][R4.64+0x880] ;
+        /*0630*/                   ISETP.GE.AND P5, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0640*/                   VIADD R0, R2.reuse, 0x320 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0650*/                   HFMA2.MMA R40, -RZ, RZ, 0, 0 ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0660*/                   IADD3 R6, R2, 0x2e0, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0670*/              @!P6 LDG.E R38, desc[UR6][R4.64+0x900] ;
+        /*0680*/                   ISETP.GE.AND P6, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0690*/                   VIADD R0, R2, 0x360 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*06a0*/              @!P4 LDG.E R36, desc[UR6][R4.64+0x800] ;
+        /*06b0*/                   ISETP.GE.AND P4, PT, R6, R53, PT ;
+        /*06c0*/                   CS2R R42, SRZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*06d0*/                   VIADD R6, R2, 0x340 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*06e0*/              @!P1 LDG.E R40, desc[UR6][R4.64+0xa00] ;
+        /*06f0*/                   ISETP.GE.AND P1, PT, R0, R53.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0700*/                   IADD3 R0, R2, 0x380, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0710*/              @!P0 LDG.E R39, desc[UR6][R4.64+0x980] ;
+        /*0720*/                   CS2R R44, SRZ ;
+        /*0730*/                   ISETP.GE.AND P0, PT, R6, R53.reuse, PT ;
+        /*0740*/              @!P2 LDG.E R42, desc[UR6][R4.64+0xa80] ;
+        /*0750*/                   ISETP.GE.AND P2, PT, R0, R53, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0760*/                   VIADD R6, R2, 0x3a0 ;
+        /*0770*/                   VIADD R0, R2, 0x3c0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0780*/              @!P3 LDG.E R43, desc[UR6][R4.64+0xb00] ;
+        /*0790*/                   ISETP.GE.AND P3, PT, R6, R53.reuse, PT ;
+        /*07a0*/              @!P4 LDG.E R44, desc[UR6][R4.64+0xb80] ;
+        /*07b0*/                   ISETP.GE.AND P4, PT, R0, R53, PT ;
+        /*07c0*/                   CS2R R46, SRZ ;
+        /*07d0*/                   CS2R R48, SRZ ;
+        /*07e0*/                   CS2R R50, SRZ ;
+        /*07f0*/              @!P5 LDG.E R45, desc[UR6][R4.64+0xc00] ;
+        /*0800*/              @!P6 LDG.E R46, desc[UR6][R4.64+0xc80] ;
+        /*0810*/              @!P1 LDG.E R48, desc[UR6][R4.64+0xd80] ;
+        /*0820*/              @!P2 LDG.E R49, desc[UR6][R4.64+0xe00] ;
+        /*0830*/              @!P3 LDG.E R50, desc[UR6][R4.64+0xe80] ;
+        /*0840*/              @!P4 LDG.E R51, desc[UR6][R4.64+0xf00] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0850*/                   IADD3 R2, R2, 0x3e0, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0860*/              @!P0 LDG.E R47, desc[UR6][R4.64+0xd00] ;
+        /*0870*/                   ISETP.GE.AND P0, PT, R2, R53, PT ;
+        /*0880*/                   IMAD.MOV.U32 R52, RZ, RZ, RZ ;
+        /*0890*/               @P0 BRA `(.L_x_2) ;
+        /*08a0*/                   LDG.E R52, desc[UR6][R4.64+0xf80] ;
+        /*08b0*/                   BRA `(.L_x_2) ;
+.L_x_1:
+	// gl.cuh:175  return raw_ptr[(((size_t)idx.b*depth() + idx.d)*rows() + idx.r)*cols() + idx.c];  (inlined at global_to_register.cuh:22  U *src_ptr = (U*)&src[(idx.template unit_coord<-1, 3>())];)
+	// global_to_register.cuh:22  U *src_ptr = (U*)&src[(idx.template unit_coord<-1, 3>())];  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*08c0*/                   SHF.R.S32.HI R3, RZ, 0x1f, R2.reuse ;
+        /*08d0*/                   USHF.R.S32.HI UR5, URZ, 0x1f, UR4 ;
+        /*08e0*/                   SHF.R.S32.HI R0, RZ, 0x1f, R53 ;
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*08f0*/                   ULDC.64 UR8, c[0x0][0x210] ;
+	// util.cuh:66  __device__ __forceinline__ int laneid() { return threadIdx.x & 0x1f; }  (inlined at global_to_register.cuh:23  int laneid = ::kittens::laneid();)
+	// global_to_register.cuh:23  int laneid = ::kittens::laneid();  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0900*/                   LOP3.LUT R7, R54, 0x1f, RZ, 0xc0, !PT ;
+	// gl.cuh:175  return raw_ptr[(((size_t)idx.b*depth() + idx.d)*rows() + idx.r)*cols() + idx.c];  (inlined at global_to_register.cuh:22  U *src_ptr = (U*)&src[(idx.template unit_coord<-1, 3>())];)
+	// global_to_register.cuh:22  U *src_ptr = (U*)&src[(idx.template unit_coord<-1, 3>())];  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0910*/                   IMAD.WIDE.U32 R2, R53, UR4, R2 ;
+        /*0920*/                   IMAD R0, R0, UR4, RZ ;
+        /*0930*/                   IMAD R5, R53, UR5, R0 ;
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0940*/                   IADD3 R0, P0, R7, R2, RZ ;
+        /*0950*/                   IMAD.X R3, R5, 0x1, R3, P0 ;
+        /*0960*/                   LEA R2, P0, R0, UR8, 0x2 ;
+        /*0970*/                   LEA.HI.X R3, R0, UR9, R3, 0x2, P0 ;
+	// base_types.cuh:553  return (T)u;  (inlined at global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);)
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0980*/                   LDG.E R22, desc[UR6][R2.64] ;
+        /*0990*/                   LDG.E R20, desc[UR6][R2.64+0x80] ;
+        /*09a0*/                   LDG.E R21, desc[UR6][R2.64+0x100] ;
+        /*09b0*/                   LDG.E R23, desc[UR6][R2.64+0x180] ;
+        /*09c0*/                   LDG.E R24, desc[UR6][R2.64+0x200] ;
+        /*09d0*/                   LDG.E R25, desc[UR6][R2.64+0x280] ;
+        /*09e0*/                   LDG.E R26, desc[UR6][R2.64+0x300] ;
+        /*09f0*/                   LDG.E R27, desc[UR6][R2.64+0x380] ;
+        /*0a00*/                   LDG.E R28, desc[UR6][R2.64+0x400] ;
+        /*0a10*/                   LDG.E R29, desc[UR6][R2.64+0x480] ;
+        /*0a20*/                   LDG.E R30, desc[UR6][R2.64+0x500] ;
+        /*0a30*/                   LDG.E R31, desc[UR6][R2.64+0x580] ;
+        /*0a40*/                   LDG.E R32, desc[UR6][R2.64+0x600] ;
+        /*0a50*/                   LDG.E R33, desc[UR6][R2.64+0x680] ;
+        /*0a60*/                   LDG.E R34, desc[UR6][R2.64+0x700] ;
+        /*0a70*/                   LDG.E R35, desc[UR6][R2.64+0x780] ;
+        /*0a80*/                   LDG.E R36, desc[UR6][R2.64+0x800] ;
+        /*0a90*/                   LDG.E R37, desc[UR6][R2.64+0x880] ;
+        /*0aa0*/                   LDG.E R38, desc[UR6][R2.64+0x900] ;
+        /*0ab0*/                   LDG.E R39, desc[UR6][R2.64+0x980] ;
+        /*0ac0*/                   LDG.E R40, desc[UR6][R2.64+0xa00] ;
+        /*0ad0*/                   LDG.E R42, desc[UR6][R2.64+0xa80] ;
+        /*0ae0*/                   LDG.E R43, desc[UR6][R2.64+0xb00] ;
+        /*0af0*/                   LDG.E R44, desc[UR6][R2.64+0xb80] ;
+        /*0b00*/                   LDG.E R45, desc[UR6][R2.64+0xc00] ;
+        /*0b10*/                   LDG.E R46, desc[UR6][R2.64+0xc80] ;
+        /*0b20*/                   LDG.E R47, desc[UR6][R2.64+0xd00] ;
+        /*0b30*/                   LDG.E R48, desc[UR6][R2.64+0xd80] ;
+        /*0b40*/                   LDG.E R49, desc[UR6][R2.64+0xe00] ;
+        /*0b50*/                   LDG.E R50, desc[UR6][R2.64+0xe80] ;
+        /*0b60*/                   LDG.E R51, desc[UR6][R2.64+0xf00] ;
+        /*0b70*/                   LDG.E R52, desc[UR6][R2.64+0xf80] ;
+.L_x_2:
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0b80*/                   BSYNC B0 ;
+.L_x_0:
+	// base_ops.cuh:319  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }  (inlined at maps.cuh:41  dst[i][j] = op::template op<typename T::dtype>(lhs[i][j], rhs[i][j]);)
+	// maps.cuh:41  dst[i][j] = op::template op<typename T::dtype>(lhs[i][j], rhs[i][j]);  (inlined at maps.cuh:360  bin_op<base_ops::mul, T>(dst, lhs, rhs);)
+	// maps.cuh:360  bin_op<base_ops::mul, T>(dst, lhs, rhs);  (inlined at thunderkittens_rmsnorm.cu:75  warp::mul(squares, values, values);)
+	// thunderkittens_rmsnorm.cu:75  warp::mul(squares, values, values);
+        /*0b90*/                   FMUL R3, R20, R20 ;
+	// thunderkittens_rmsnorm.cu:80  if (laneid() == 0) partial[warpid()] = total;
+        /*0ba0*/                   S2UR UR5, SR_CgaCtaId ;
+	// util.cuh:66  __device__ __forceinline__ int laneid() { return threadIdx.x & 0x1f; }  (inlined at thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();)
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*0bb0*/                   LOP3.LUT P0, R54, R54, 0x1f, RZ, 0xc0, !PT ;
+	// thunderkittens_rmsnorm.cu:80  if (laneid() == 0) partial[warpid()] = total;
+        /*0bc0*/                   UMOV UR4, 0x400 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0bd0*/                   FFMA R0, R22, R22, R3 ;
+        /*0be0*/                   FFMA R0, R21, R21, R0 ;
+        /*0bf0*/                   FFMA R3, R23, R23, R0 ;
+        /*0c00*/                   FFMA R0, R24, R24, R3 ;
+        /*0c10*/                   FFMA R3, R25, R25, R0 ;
+        /*0c20*/                   FFMA R0, R26, R26, R3 ;
+	// thunderkittens_rmsnorm.cu:80  if (laneid() == 0) partial[warpid()] = total;
+        /*0c30*/                   ULEA UR4, UR5, UR4, 0x18 ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);)
+	// reductions.cuh:71  accum = op::template op<T>(accum, src[i][0]);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0c40*/                   FFMA R3, R27, R27, R0 ;
+        /*0c50*/                   FFMA R0, R28, R28, R3 ;
+        /*0c60*/                   FFMA R3, R29, R29, R0 ;
+        /*0c70*/                   FFMA R0, R30, R30, R3 ;
+        /*0c80*/                   FFMA R3, R31, R31, R0 ;
+        /*0c90*/                   FFMA R0, R32, R32, R3 ;
+        /*0ca0*/                   FFMA R3, R33, R33, R0 ;
+        /*0cb0*/                   FFMA R0, R34, R34, R3 ;
+        /*0cc0*/                   FFMA R3, R35, R35, R0 ;
+        /*0cd0*/                   FFMA R0, R36, R36, R3 ;
+        /*0ce0*/                   FFMA R3, R37, R37, R0 ;
+        /*0cf0*/                   FFMA R0, R38, R38, R3 ;
+        /*0d00*/                   FFMA R3, R39, R39, R0 ;
+        /*0d10*/                   FFMA R3, R40, R40, R3 ;
+        /*0d20*/                   FFMA R0, R42, R42, R3 ;
+        /*0d30*/                   FFMA R3, R43, R43, R0 ;
+        /*0d40*/                   FFMA R0, R44, R44, R3 ;
+        /*0d50*/                   FFMA R3, R45, R45, R0 ;
+        /*0d60*/                   FFMA R0, R46, R46, R3 ;
+        /*0d70*/                   FFMA R3, R47, R47, R0 ;
+        /*0d80*/                   FFMA R0, R48, R48, R3 ;
+        /*0d90*/                   FFMA R3, R49, R49, R0 ;
+        /*0da0*/                   FFMA R0, R50, R50, R3 ;
+        /*0db0*/                   FFMA R3, R51, R51, R0 ;
+        /*0dc0*/                   FFMA R3, R52, R52, R3 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0dd0*/                   SHFL.DOWN PT, R0, R3, 0x10, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));)
+	// reductions.cuh:74  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0de0*/                   FADD R0, R3, R0 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0df0*/                   SHFL.DOWN PT, R5, R0, 0x8, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));)
+	// reductions.cuh:75  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e00*/                   FADD R5, R0, R5 ;
+	// thunderkittens_rmsnorm.cu:80  if (laneid() == 0) partial[warpid()] = total;
+        /*0e10*/              @!P0 LEA R0, R41, UR4, 0x2 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e20*/                   SHFL.DOWN PT, R2, R5, 0x4, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));)
+	// reductions.cuh:76  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e30*/                   FADD R2, R5, R2 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e40*/                   SHFL.DOWN PT, R7, R2, 0x2, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));)
+	// reductions.cuh:77  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e50*/                   FADD R8, R2, R7 ;
+	// sm_30_intrinsics.hpp:440  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);  (inlined at util.cuh:148  return __shfl_down_sync(mask, f, delta);)
+	// util.cuh:148  return __shfl_down_sync(mask, f, delta);  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e60*/                   SHFL.DOWN PT, R7, R8, 0x1, 0x1f ;
+	// base_ops.cuh:267  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }  (inlined at reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));)
+	// reductions.cuh:78  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e70*/                   FADD R16, R8, R7 ;
+	// sm_30_intrinsics.hpp:422  ret = __nvvm_shfl_idx_sync(mask, __float_as_int(var), srcLane, c);  (inlined at util.cuh:186  return __shfl_sync(mask, f, src);)
+	// util.cuh:186  return __shfl_sync(mask, f, src);  (inlined at reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);)
+	// reductions.cuh:80  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);  (inlined at reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);)
+	// reductions.cuh:130  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);  (inlined at thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);)
+	// thunderkittens_rmsnorm.cu:77  warp::sum(total, squares);
+        /*0e80*/                   SHFL.IDX PT, R3, R16, RZ, 0x1f ;
+	// thunderkittens_rmsnorm.cu:80  if (laneid() == 0) partial[warpid()] = total;
+        /*0e90*/              @!P0 STS [R0], R3 ;
+	// thunderkittens_rmsnorm.cu:81  __syncthreads();
+        /*0ea0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// thunderkittens_rmsnorm.cu:86  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+        /*0eb0*/                   I2FP.F32.S32 R3, R53 ;
+        /*0ec0*/                   MUFU.RCP R2, R3 ;
+	// thunderkittens_rmsnorm.cu:84  for (int w = 0; w < Warps; ++w) total += partial[w];
+        /*0ed0*/                   LDS.128 R4, [UR4] ;
+        /*0ee0*/                   LDS.128 R8, [UR4+0x10] ;
+        /*0ef0*/                   LDS.128 R12, [UR4+0x20] ;
+        /*0f00*/                   LDS.128 R16, [UR4+0x30] ;
+        /*0f10*/                   FADD R4, RZ, R4 ;
+        /*0f20*/                   FADD R5, R4, R5 ;
+        /*0f30*/                   FADD R6, R5, R6 ;
+	// thunderkittens_rmsnorm.cu:86  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+        /*0f40*/                   FFMA R5, -R3, R2, 1 ;
+	// thunderkittens_rmsnorm.cu:84  for (int w = 0; w < Warps; ++w) total += partial[w];
+        /*0f50*/                   FADD R7, R6, R7 ;
+	// thunderkittens_rmsnorm.cu:86  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+        /*0f60*/                   FFMA R5, R2, R5, R2 ;
+	// thunderkittens_rmsnorm.cu:84  for (int w = 0; w < Warps; ++w) total += partial[w];
+        /*0f70*/                   FADD R8, R7, R8 ;
+        /*0f80*/                   FADD R9, R8, R9 ;
+        /*0f90*/                   FADD R10, R9, R10 ;
+        /*0fa0*/                   FADD R11, R10, R11 ;
+        /*0fb0*/                   FADD R12, R11, R12 ;
+        /*0fc0*/                   FADD R13, R12, R13 ;
+        /*0fd0*/                   FADD R14, R13, R14 ;
+        /*0fe0*/                   FADD R15, R14, R15 ;
+        /*0ff0*/                   FADD R16, R15, R16 ;
+        /*1000*/                   FADD R17, R16, R17 ;
+        /*1010*/                   FADD R0, R17, R18 ;
+        /*1020*/                   FADD R0, R0, R19 ;
+	// thunderkittens_rmsnorm.cu:86  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+        /*1030*/                   FCHK P0, R0, R3 ;
+        /*1040*/                   FFMA R2, R0, R5, RZ ;
+        /*1050*/                   FFMA R4, -R3, R2, R0 ;
+        /*1060*/                   FFMA R67, R5, R4, R2 ;
+        /*1070*/              @!P0 BRA `(.L_x_3) ;
+        /*1080*/                   MOV R8, 0x10a0 ;
+        /*1090*/                   CALL.REL.NOINC `($__internal_27_$__cuda_sm3x_div_rn_noftz_f32_slowpath) ;
+        /*10a0*/                   MOV R67, R5 ;
+.L_x_3:
+	// thunderkittens_rmsnorm.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*10b0*/                   LDC R62, c[0x0][0x250] ;
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*10c0*/                   IMAD R59, R41.reuse, 0x400, R54 ;
+        /*10d0*/                   BSSY B0, `(.L_x_4) ;
+        /*10e0*/                   LDC.64 R2, c[0x0][0x238] ;
+	// thunderkittens_rmsnorm.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*10f0*/                   IMAD R0, R41, -0x400, R62 ;
+        /*1100*/                   ISETP.GT.AND P0, PT, R0, 0x3ff, PT ;
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1110*/                   IMAD.WIDE R2, R59, 0x4, R2 ;
+	// thunderkittens_rmsnorm.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1120*/               @P0 BRA `(.L_x_5) ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1130*/                   VIADD R0, R59.reuse, 0x20 ;
+        /*1140*/                   IADD3 R4, R59.reuse, 0x40, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1150*/                   IMAD.MOV.U32 R68, RZ, RZ, RZ ;
+        /*1160*/                   ISETP.GE.AND P4, PT, R59.reuse, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1170*/                   VIADD R6, R59.reuse, 0xc0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1180*/                   ISETP.GE.AND P3, PT, R0, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1190*/                   VIADD R0, R59.reuse, 0x60 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*11a0*/                   ISETP.GE.AND P1, PT, R4, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*11b0*/                   VIADD R4, R59.reuse, 0x80 ;
+        /*11c0*/                   IADD3 R5, R59, 0xa0, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*11d0*/                   ISETP.GE.AND P2, PT, R0, R62.reuse, PT ;
+        /*11e0*/                   IMAD.MOV.U32 R0, RZ, RZ, RZ ;
+        /*11f0*/                   ISETP.GE.AND P6, PT, R5, R62.reuse, PT ;
+        /*1200*/                   HFMA2.MMA R5, -RZ, RZ, 0, 0 ;
+        /*1210*/                   ISETP.GE.AND P0, PT, R4, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1220*/                   VIADD R4, R59.reuse, 0xe0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1230*/                   ISETP.GE.AND P5, PT, R6, R62.reuse, PT ;
+        /*1240*/              @!P4 LDG.E R68, desc[UR6][R2.64] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1250*/                   IADD3 R6, R59.reuse, 0x100, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1260*/                   IMAD.MOV.U32 R9, RZ, RZ, RZ ;
+        /*1270*/                   ISETP.GE.AND P4, PT, R4, R62, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1280*/                   VIADD R4, R59.reuse, 0x120 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1290*/              @!P1 LDG.E R0, desc[UR6][R2.64+0x100] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*12a0*/                   VIADD R7, R59, 0x140 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*12b0*/              @!P3 LDG.E R5, desc[UR6][R2.64+0x80] ;
+        /*12c0*/                   ISETP.GE.AND P3, PT, R6, R62.reuse, PT ;
+        /*12d0*/                   MOV R6, RZ ;
+        /*12e0*/              @!P2 LDG.E R9, desc[UR6][R2.64+0x180] ;
+        /*12f0*/                   ISETP.GE.AND P1, PT, R4, R62.reuse, PT ;
+        /*1300*/                   IMAD.MOV.U32 R4, RZ, RZ, RZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1310*/                   IADD3 R8, R59, 0x160, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1320*/                   IMAD.MOV.U32 R10, RZ, RZ, RZ ;
+        /*1330*/                   ISETP.GE.AND P2, PT, R7, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1340*/                   VIADD R7, R59.reuse, 0x180 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1350*/              @!P0 LDG.E R6, desc[UR6][R2.64+0x200] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1360*/                   VIADD R11, R59, 0x1a0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1370*/                   ISETP.GE.AND P0, PT, R8, R62.reuse, PT ;
+        /*1380*/                   IMAD.MOV.U32 R8, RZ, RZ, RZ ;
+        /*1390*/              @!P6 LDG.E R4, desc[UR6][R2.64+0x280] ;
+        /*13a0*/                   ISETP.GE.AND P6, PT, R7, R62, PT ;
+        /*13b0*/                   HFMA2.MMA R7, -RZ, RZ, 0, 0 ;
+        /*13c0*/              @!P5 LDG.E R10, desc[UR6][R2.64+0x300] ;
+        /*13d0*/                   ISETP.GE.AND P5, PT, R11, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*13e0*/                   VIADD R11, R59.reuse, 0x1e0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*13f0*/              @!P3 LDG.E R8, desc[UR6][R2.64+0x400] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1400*/                   IADD3 R12, R59, 0x1c0, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1410*/                   ISETP.GE.AND P3, PT, R11, R62.reuse, PT ;
+        /*1420*/                   IMAD.MOV.U32 R11, RZ, RZ, RZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1430*/                   IADD3 R14, R59, 0x200, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1440*/              @!P4 LDG.E R7, desc[UR6][R2.64+0x380] ;
+        /*1450*/                   ISETP.GE.AND P4, PT, R12, R62, PT ;
+        /*1460*/                   CS2R R12, SRZ ;
+        /*1470*/              @!P1 LDG.E R11, desc[UR6][R2.64+0x480] ;
+        /*1480*/                   ISETP.GE.AND P1, PT, R14, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1490*/                   VIADD R15, R59.reuse, 0x220 ;
+        /*14a0*/                   VIADD R14, R59, 0x240 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*14b0*/              @!P2 LDG.E R12, desc[UR6][R2.64+0x500] ;
+        /*14c0*/                   ISETP.GE.AND P2, PT, R15, R62.reuse, PT ;
+        /*14d0*/              @!P0 LDG.E R13, desc[UR6][R2.64+0x580] ;
+        /*14e0*/                   ISETP.GE.AND P0, PT, R14, R62, PT ;
+        /*14f0*/                   CS2R R14, SRZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1500*/                   VIADD R18, R59.reuse, 0x280 ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;)
+	// thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;
+        /*1510*/                   S2R R58, SR_TID.X ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1520*/                   IADD3 R17, R59, 0x260, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1530*/              @!P5 LDG.E R15, desc[UR6][R2.64+0x680] ;
+        /*1540*/                   ISETP.GE.AND P5, PT, R18, R62.reuse, PT ;
+        /*1550*/                   IMAD.MOV.U32 R18, RZ, RZ, RZ ;
+        /*1560*/                   IMAD.MOV.U32 R16, RZ, RZ, RZ ;
+        /*1570*/              @!P6 LDG.E R14, desc[UR6][R2.64+0x600] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1580*/                   VIADD R19, R59, 0x2c0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1590*/                   ISETP.GE.AND P6, PT, R17, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*15a0*/                   IADD3 R17, R59, 0x2a0, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*15b0*/              @!P3 LDG.E R18, desc[UR6][R2.64+0x780] ;
+        /*15c0*/                   ISETP.GE.AND P3, PT, R19, R62.reuse, PT ;
+        /*15d0*/                   HFMA2.MMA R53, -RZ, RZ, 0, 0 ;
+        /*15e0*/                   IMAD.MOV.U32 R19, RZ, RZ, RZ ;
+        /*15f0*/              @!P4 LDG.E R16, desc[UR6][R2.64+0x700] ;
+        /*1600*/                   ISETP.GE.AND P4, PT, R17, R62, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1610*/                   VIADD R55, R59.reuse, 0x300 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1620*/                   MOV R17, RZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1630*/                   VIADD R41, R59.reuse, 0x2e0 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1640*/              @!P2 LDG.E R19, desc[UR6][R2.64+0x880] ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1650*/                   IADD3 R56, R59, 0x320, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1660*/                   ISETP.GE.AND P2, PT, R55, R62.reuse, PT ;
+        /*1670*/              @!P1 LDG.E R17, desc[UR6][R2.64+0x800] ;
+        /*1680*/                   IMAD.MOV.U32 R55, RZ, RZ, RZ ;
+        /*1690*/                   ISETP.GE.AND P1, PT, R41, R62.reuse, PT ;
+        /*16a0*/                   IMAD.MOV.U32 R41, RZ, RZ, RZ ;
+        /*16b0*/              @!P0 LDG.E R53, desc[UR6][R2.64+0x900] ;
+        /*16c0*/                   ISETP.GE.AND P0, PT, R56, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*16d0*/                   VIADD R57, R59.reuse, 0x340 ;
+        /*16e0*/                   IADD3 R56, R59, 0x360, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*16f0*/              @!P5 LDG.E R55, desc[UR6][R2.64+0xa00] ;
+        /*1700*/                   ISETP.GE.AND P5, PT, R56, R62.reuse, PT ;
+        /*1710*/              @!P6 LDG.E R41, desc[UR6][R2.64+0x980] ;
+        /*1720*/                   IMAD.MOV.U32 R56, RZ, RZ, RZ ;
+        /*1730*/                   ISETP.GE.AND P6, PT, R57, R62, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1740*/                   VIADD R57, R59, 0x380 ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;)
+	// thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;
+        /*1750*/                   SHF.R.U32.HI R58, RZ, 0x5, R58 ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1760*/              @!P4 LDG.E R56, desc[UR6][R2.64+0xa80] ;
+        /*1770*/                   ISETP.GE.AND P4, PT, R57, R62.reuse, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1780*/                   IMAD.SHL.U32 R61, R58, 0x400, RZ ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1790*/                   MOV R57, RZ ;
+        /*17a0*/                   HFMA2.MMA R58, -RZ, RZ, 0, 0 ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*17b0*/                   VIADD R59, R59, 0x3a0 ;
+        /*17c0*/                   LOP3.LUT R60, R61, 0xfffffc00, R54, 0xe2, !PT ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*17d0*/              @!P3 LDG.E R57, desc[UR6][R2.64+0xb00] ;
+        /*17e0*/                   ISETP.GE.AND P3, PT, R59, R62, PT ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*17f0*/                   LOP3.LUT R59, R60.reuse, 0x3c0, RZ, 0xfc, !PT ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1800*/              @!P1 LDG.E R58, desc[UR6][R2.64+0xb80] ;
+        /*1810*/                   ISETP.GE.AND P1, PT, R59, R62, PT ;
+        /*1820*/                   IMAD.MOV.U32 R59, RZ, RZ, RZ ;
+	// thunderkittens_rmsnorm.cu:22  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1830*/                   LOP3.LUT R60, R60, 0x3e0, RZ, 0xfc, !PT ;
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1840*/                   IMAD.MOV.U32 R66, RZ, RZ, RZ ;
+        /*1850*/                   CS2R R64, SRZ ;
+        /*1860*/              @!P2 LDG.E R59, desc[UR6][R2.64+0xc00] ;
+        /*1870*/                   ISETP.GE.AND P2, PT, R60, R62, PT ;
+        /*1880*/                   CS2R R62, SRZ ;
+        /*1890*/                   CS2R R60, SRZ ;
+        /*18a0*/              @!P0 LDG.E R66, desc[UR6][R2.64+0xc80] ;
+        /*18b0*/              @!P6 LDG.E R65, desc[UR6][R2.64+0xd00] ;
+        /*18c0*/              @!P5 LDG.E R64, desc[UR6][R2.64+0xd80] ;
+        /*18d0*/              @!P3 LDG.E R63, desc[UR6][R2.64+0xe80] ;
+        /*18e0*/              @!P4 LDG.E R62, desc[UR6][R2.64+0xe00] ;
+        /*18f0*/              @!P1 LDG.E R61, desc[UR6][R2.64+0xf00] ;
+        /*1900*/               @P2 BRA `(.L_x_6) ;
+        /*1910*/                   LDG.E R60, desc[UR6][R2.64+0xf80] ;
+        /*1920*/                   BRA `(.L_x_6) ;
+.L_x_5:
+	// base_types.cuh:553  return (T)u;  (inlined at global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);)
+	// global_to_register.cuh:69  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);  (inlined at thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});)
+	// thunderkittens_rmsnorm.cu:17  warp::load(values, input, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1930*/                   LDG.E R68, desc[UR6][R2.64] ;
+        /*1940*/                   LDG.E R5, desc[UR6][R2.64+0x80] ;
+        /*1950*/                   LDG.E R0, desc[UR6][R2.64+0x100] ;
+        /*1960*/                   LDG.E R9, desc[UR6][R2.64+0x180] ;
+        /*1970*/                   LDG.E R6, desc[UR6][R2.64+0x200] ;
+        /*1980*/                   LDG.E R4, desc[UR6][R2.64+0x280] ;
+        /*1990*/                   LDG.E R10, desc[UR6][R2.64+0x300] ;
+        /*19a0*/                   LDG.E R7, desc[UR6][R2.64+0x380] ;
+        /*19b0*/                   LDG.E R8, desc[UR6][R2.64+0x400] ;
+        /*19c0*/                   LDG.E R11, desc[UR6][R2.64+0x480] ;
+        /*19d0*/                   LDG.E R12, desc[UR6][R2.64+0x500] ;
+        /*19e0*/                   LDG.E R13, desc[UR6][R2.64+0x580] ;
+        /*19f0*/                   LDG.E R14, desc[UR6][R2.64+0x600] ;
+        /*1a00*/                   LDG.E R15, desc[UR6][R2.64+0x680] ;
+        /*1a10*/                   LDG.E R16, desc[UR6][R2.64+0x700] ;
+        /*1a20*/                   LDG.E R18, desc[UR6][R2.64+0x780] ;
+        /*1a30*/                   LDG.E R17, desc[UR6][R2.64+0x800] ;
+        /*1a40*/                   LDG.E R19, desc[UR6][R2.64+0x880] ;
+        /*1a50*/                   LDG.E R53, desc[UR6][R2.64+0x900] ;
+        /*1a60*/                   LDG.E R41, desc[UR6][R2.64+0x980] ;
+        /*1a70*/                   LDG.E R55, desc[UR6][R2.64+0xa00] ;
+        /*1a80*/                   LDG.E R56, desc[UR6][R2.64+0xa80] ;
+        /*1a90*/                   LDG.E R57, desc[UR6][R2.64+0xb00] ;
+        /*1aa0*/                   LDG.E R58, desc[UR6][R2.64+0xb80] ;
+        /*1ab0*/                   LDG.E R59, desc[UR6][R2.64+0xc00] ;
+        /*1ac0*/                   LDG.E R66, desc[UR6][R2.64+0xc80] ;
+        /*1ad0*/                   LDG.E R65, desc[UR6][R2.64+0xd00] ;
+        /*1ae0*/                   LDG.E R64, desc[UR6][R2.64+0xd80] ;
+        /*1af0*/                   LDG.E R62, desc[UR6][R2.64+0xe00] ;
+        /*1b00*/                   LDG.E R63, desc[UR6][R2.64+0xe80] ;
+        /*1b10*/                   LDG.E R61, desc[UR6][R2.64+0xf00] ;
+        /*1b20*/                   LDG.E R60, desc[UR6][R2.64+0xf80] ;
+.L_x_6:
+	// thunderkittens_rmsnorm.cu:23  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;  (inlined at thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);)
+	// thunderkittens_rmsnorm.cu:87  load_vector<Tile>(weights, weight, 0, tile);
+        /*1b30*/                   BSYNC B0 ;
+.L_x_4:
+	// thunderkittens_rmsnorm.cu:86  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+        /*1b40*/                   FADD R67, R67, 9.9999999747524270788e-07 ;
+	// thunderkittens_rmsnorm.cu:29  if (out.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*1b50*/                   ULDC UR5, c[0x0][0x278] ;
+	// thunderkittens_rmsnorm.cu:86  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+        /*1b60*/                   FSETP.GEU.AND P0, PT, |R67|, 1.175494350822287508e-38, PT ;
+        /*1b70*/              @!P0 FMUL R67, R67, 16777216 ;
+        /*1b80*/                   MUFU.RSQ R3, R67 ;
+        /*1b90*/              @!P0 FMUL R3, R3, 4096 ;
+	// base_ops.cuh:319  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }  (inlined at maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);)
+	// maps.cuh:60  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);  (inlined at maps.cuh:360  bin_op<base_ops::mul, T>(dst, lhs, rhs);)
+	// maps.cuh:360  bin_op<base_ops::mul, T>(dst, lhs, rhs);  (inlined at thunderkittens_rmsnorm.cu:88  warp::mul(values, values, inv_rms);)
+	// thunderkittens_rmsnorm.cu:88  warp::mul(values, values, inv_rms);
+        /*1ba0*/                   FMUL R69, R3.reuse, R22 ;
+        /*1bb0*/                   FMUL R2, R3.reuse, R23 ;
+        /*1bc0*/                   FMUL R23, R3.reuse, R24 ;
+        /*1bd0*/                   FMUL R24, R3, R27 ;
+        /*1be0*/                   FMUL R22, R69, R68 ;
+        /*1bf0*/                   FMUL R69, R3.reuse, R26 ;
+        /*1c00*/                   FMUL R26, R3.reuse, R29 ;
+        /*1c10*/                   FMUL R27, R3.reuse, R28 ;
+        /*1c20*/                   FMUL R29, R3.reuse, R30 ;
+        /*1c30*/                   FMUL R28, R3.reuse, R31 ;
+        /*1c40*/                   FMUL R30, R3.reuse, R33 ;
+        /*1c50*/                   FMUL R31, R3.reuse, R32 ;
+        /*1c60*/                   FMUL R33, R3.reuse, R34 ;
+        /*1c70*/                   FMUL R32, R3.reuse, R37 ;
+        /*1c80*/                   FMUL R34, R3.reuse, R39 ;
+        /*1c90*/                   FMUL R37, R3.reuse, R42 ;
+        /*1ca0*/                   FMUL R39, R3.reuse, R44 ;
+        /*1cb0*/                   FMUL R42, R3.reuse, R43 ;
+        /*1cc0*/                   FMUL R44, R3.reuse, R45 ;
+        /*1cd0*/                   FMUL R43, R3.reuse, R46 ;
+        /*1ce0*/                   FMUL R45, R3.reuse, R48 ;
+        /*1cf0*/                   FMUL R20, R3.reuse, R20 ;
+        /*1d00*/                   FMUL R21, R3.reuse, R21 ;
+        /*1d10*/                   FMUL R25, R3.reuse, R25 ;
+        /*1d20*/                   FMUL R35, R3.reuse, R35 ;
+        /*1d30*/                   FMUL R36, R3.reuse, R36 ;
+        /*1d40*/                   FMUL R38, R3.reuse, R38 ;
+        /*1d50*/                   FMUL R40, R3.reuse, R40 ;
+        /*1d60*/                   FMUL R46, R3.reuse, R47 ;
+        /*1d70*/                   FMUL R49, R3.reuse, R49 ;
+        /*1d80*/                   FMUL R50, R3.reuse, R50 ;
+        /*1d90*/                   FMUL R48, R3.reuse, R51 ;
+        /*1da0*/                   FMUL R3, R3, R52 ;
+        /*1db0*/                   FMUL R9, R2, R9 ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;)
+	// thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;
+        /*1dc0*/                   S2R R52, SR_TID.X ;
+	// base_ops.cuh:319  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }  (inlined at maps.cuh:41  dst[i][j] = op::template op<typename T::dtype>(lhs[i][j], rhs[i][j]);)
+	// maps.cuh:41  dst[i][j] = op::template op<typename T::dtype>(lhs[i][j], rhs[i][j]);  (inlined at maps.cuh:360  bin_op<base_ops::mul, T>(dst, lhs, rhs);)
+	// maps.cuh:360  bin_op<base_ops::mul, T>(dst, lhs, rhs);  (inlined at thunderkittens_rmsnorm.cu:89  warp::mul(values, values, weights);)
+	// thunderkittens_rmsnorm.cu:89  warp::mul(values, values, weights);
+        /*1dd0*/                   FMUL R25, R25, R4 ;
+        /*1de0*/                   FMUL R0, R21, R0 ;
+        /*1df0*/                   FMUL R21, R23, R6 ;
+        /*1e00*/                   FMUL R5, R20, R5 ;
+        /*1e10*/                   FMUL R69, R69, R10 ;
+        /*1e20*/                   FMUL R23, R24, R7 ;
+        /*1e30*/                   FMUL R27, R27, R8 ;
+        /*1e40*/                   FMUL R11, R26, R11 ;
+        /*1e50*/                   FMUL R29, R29, R12 ;
+        /*1e60*/                   FMUL R13, R28, R13 ;
+        /*1e70*/                   FMUL R31, R31, R14 ;
+        /*1e80*/                   FMUL R15, R30, R15 ;
+        /*1e90*/                   FMUL R33, R33, R16 ;
+        /*1ea0*/                   FMUL R35, R35, R18 ;
+        /*1eb0*/                   FMUL R17, R36, R17 ;
+        /*1ec0*/                   FMUL R19, R32, R19 ;
+        /*1ed0*/                   FMUL R53, R38, R53 ;
+        /*1ee0*/                   FMUL R41, R34, R41 ;
+        /*1ef0*/                   FMUL R47, R40, R55 ;
+        /*1f00*/                   FMUL R37, R37, R56 ;
+        /*1f10*/                   FMUL R57, R42, R57 ;
+        /*1f20*/                   FMUL R39, R39, R58 ;
+        /*1f30*/                   FMUL R59, R44, R59 ;
+        /*1f40*/                   FMUL R43, R43, R66 ;
+        /*1f50*/                   FMUL R65, R46, R65 ;
+        /*1f60*/                   FMUL R45, R45, R64 ;
+        /*1f70*/                   FMUL R49, R49, R62 ;
+        /*1f80*/                   FMUL R63, R50, R63 ;
+        /*1f90*/                   FMUL R61, R48, R61 ;
+        /*1fa0*/                   FMUL R51, R3, R60 ;
+	// thunderkittens_rmsnorm.cu:16  if (input.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);)
+	// thunderkittens_rmsnorm.cu:74  load_vector<Tile>(values, x, row, tile);
+        /*1fb0*/                   SHF.L.U32 R2, R52, 0x5, RZ ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;)
+	// thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;
+        /*1fc0*/                   LOP3.LUT R2, R2, 0xfffffc00, RZ, 0xc0, !PT ;
+	// thunderkittens_rmsnorm.cu:29  if (out.cols() - tile * Tile >= Tile) {  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*1fd0*/                   IADD3 R4, -R2, UR5, RZ ;
+        /*1fe0*/                   ISETP.GT.AND P0, PT, R4, 0x3ff, PT ;
+        /*1ff0*/               @P0 BRA `(.L_x_7) ;
+	// thunderkittens_rmsnorm.cu:70  const int row = Cooperative ? blockIdx.x : blockIdx.x * Warps + warpid();
+        /*2000*/                   S2R R7, SR_CTAID.X ;
+	// util.cuh:56  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }  (inlined at thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;)
+	// thunderkittens_rmsnorm.cu:72  const int tile = Cooperative ? warpid() : 0;
+        /*2010*/                   SHF.R.U32.HI R52, RZ, 0x5, R52 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2020*/                   USHF.R.S32.HI UR4, URZ, 0x1f, UR5 ;
+        /*2030*/                   ULDC.64 UR8, c[0x0][0x260] ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2040*/                   IMAD.SHL.U32 R55, R52, 0x400, RZ ;
+        /*2050*/                   LOP3.LUT R54, R55, 0xfffffc00, R54, 0xe2, !PT ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2060*/                   SHF.R.S32.HI R55, RZ, 0x1f, R54 ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2070*/                   VIADD R4, R54.reuse, 0x20 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2080*/                   ISETP.GE.AND P2, PT, R54.reuse, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2090*/                   VIADD R8, R54, 0xc0 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*20a0*/                   ISETP.GE.AND P3, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*20b0*/                   VIADD R4, R54, 0x60 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*20c0*/                   ISETP.GE.AND P1, PT, R8, UR5, PT ;
+        /*20d0*/                   ISETP.GE.AND P5, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*20e0*/                   IADD3 R4, R54, 0x80, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*20f0*/                   SHF.R.S32.HI R3, RZ, 0x1f, R7 ;
+        /*2100*/                   IMAD R2, R7.reuse, UR4, RZ ;
+        /*2110*/                   ISETP.GE.AND P6, PT, R4, UR5, PT ;
+        /*2120*/                   IMAD.WIDE.U32 R6, R7, UR5, R54 ;
+        /*2130*/                   IMAD R3, R3, UR5, R2 ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2140*/                   IADD3 R2, R54.reuse, 0x40, RZ ;
+        /*2150*/                   VIADD R4, R54, 0x100 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2160*/                   IMAD.IADD R3, R7, 0x1, R3 ;
+        /*2170*/                   ISETP.GE.AND P4, PT, R2, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2180*/                   VIADD R7, R54, 0xa0 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2190*/                   LEA R2, P0, R6, UR8, 0x2 ;
+        /*21a0*/                   LEA.HI.X R3, R6, UR9, R3, 0x2, P0 ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*21b0*/                   IADD3 R6, R54, 0xe0, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*21c0*/                   ISETP.GE.AND P0, PT, R7, UR5, PT ;
+        /*21d0*/              @!P2 STG.E desc[UR6][R2.64], R22 ;
+        /*21e0*/                   ISETP.GE.AND P2, PT, R6, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*21f0*/                   VIADD R6, R54, 0x120 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2200*/              @!P3 STG.E desc[UR6][R2.64+0x80], R5 ;
+        /*2210*/                   ISETP.GE.AND P3, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2220*/                   IADD3 R4, R54, 0x140, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2230*/              @!P4 STG.E desc[UR6][R2.64+0x100], R0 ;
+        /*2240*/                   ISETP.GE.AND P4, PT, R6, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2250*/                   VIADD R6, R54, 0x160 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2260*/              @!P5 STG.E desc[UR6][R2.64+0x180], R9 ;
+        /*2270*/                   ISETP.GE.AND P5, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2280*/                   VIADD R4, R54, 0x180 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2290*/              @!P6 STG.E desc[UR6][R2.64+0x200], R21 ;
+        /*22a0*/                   ISETP.GE.AND P6, PT, R6, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*22b0*/                   IADD3 R5, R54.reuse, 0x1a0, RZ ;
+        /*22c0*/                   VIADD R0, R54, 0x1c0 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*22d0*/              @!P2 STG.E desc[UR6][R2.64+0x380], R23 ;
+        /*22e0*/              @!P0 STG.E desc[UR6][R2.64+0x280], R25 ;
+        /*22f0*/                   ISETP.GE.AND P2, PT, R0, UR5, PT ;
+        /*2300*/                   ISETP.GE.AND P0, PT, R4, UR5, PT ;
+        /*2310*/              @!P1 STG.E desc[UR6][R2.64+0x300], R69 ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2320*/                   IADD3 R0, R54.reuse, 0x200, RZ ;
+        /*2330*/                   VIADD R4, R54, 0x1e0 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2340*/                   ISETP.GE.AND P1, PT, R5, UR5, PT ;
+        /*2350*/              @!P4 STG.E desc[UR6][R2.64+0x480], R11 ;
+        /*2360*/                   ISETP.GE.AND P4, PT, R0, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2370*/                   VIADD R0, R54, 0x240 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2380*/              @!P3 STG.E desc[UR6][R2.64+0x400], R27 ;
+        /*2390*/                   ISETP.GE.AND P3, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*23a0*/                   VIADD R4, R54, 0x220 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*23b0*/              @!P6 STG.E desc[UR6][R2.64+0x580], R13 ;
+        /*23c0*/                   ISETP.GE.AND P6, PT, R0, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*23d0*/                   VIADD R0, R54, 0x280 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*23e0*/              @!P5 STG.E desc[UR6][R2.64+0x500], R29 ;
+        /*23f0*/                   ISETP.GE.AND P5, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2400*/                   IADD3 R4, R54, 0x260, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2410*/              @!P1 STG.E desc[UR6][R2.64+0x680], R15 ;
+        /*2420*/                   ISETP.GE.AND P1, PT, R0, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2430*/                   IADD3 R0, R54, 0x2c0, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2440*/              @!P0 STG.E desc[UR6][R2.64+0x600], R31 ;
+        /*2450*/                   ISETP.GE.AND P0, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2460*/                   VIADD R4, R54, 0x2a0 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2470*/              @!P3 STG.E desc[UR6][R2.64+0x780], R35 ;
+        /*2480*/                   ISETP.GE.AND P3, PT, R0, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2490*/                   VIADD R0, R54, 0x300 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*24a0*/              @!P2 STG.E desc[UR6][R2.64+0x700], R33 ;
+        /*24b0*/                   ISETP.GE.AND P2, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*24c0*/                   VIADD R4, R54, 0x2e0 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*24d0*/              @!P5 STG.E desc[UR6][R2.64+0x880], R19 ;
+        /*24e0*/                   ISETP.GE.AND P5, PT, R0, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*24f0*/                   VIADD R0, R54, 0x340 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2500*/              @!P4 STG.E desc[UR6][R2.64+0x800], R17 ;
+        /*2510*/                   ISETP.GE.AND P4, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2520*/                   IADD3 R4, R54, 0x320, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2530*/              @!P0 STG.E desc[UR6][R2.64+0x980], R41 ;
+        /*2540*/                   ISETP.GE.AND P0, PT, R0, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2550*/                   IADD3 R0, R54, 0x380, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2560*/              @!P6 STG.E desc[UR6][R2.64+0x900], R53 ;
+        /*2570*/                   ISETP.GE.AND P6, PT, R4, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2580*/                   VIADD R4, R54, 0x360 ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2590*/              @!P1 STG.E desc[UR6][R2.64+0xa00], R47 ;
+        /*25a0*/                   ISETP.GE.AND P1, PT, R4, UR5, PT ;
+        /*25b0*/              @!P2 STG.E desc[UR6][R2.64+0xa80], R37 ;
+        /*25c0*/                   ISETP.GE.AND P2, PT, R0, UR5, PT ;
+	// thunderkittens_rmsnorm.cu:35  const int col = tile * Tile + j * WARP_THREADS + laneid();  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*25d0*/                   VIADD R4, R54.reuse, 0x3a0 ;
+        /*25e0*/                   VIADD R0, R54.reuse, 0x3c0 ;
+        /*25f0*/                   IADD3 R54, R54, 0x3e0, RZ ;
+	// thunderkittens_rmsnorm.cu:36  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2600*/              @!P3 STG.E desc[UR6][R2.64+0xb00], R57 ;
+        /*2610*/                   ISETP.GE.AND P3, PT, R4, UR5, PT ;
+        /*2620*/              @!P4 STG.E desc[UR6][R2.64+0xb80], R39 ;
+        /*2630*/                   ISETP.GE.AND P4, PT, R0, UR5, PT ;
+        /*2640*/              @!P0 STG.E desc[UR6][R2.64+0xd00], R65 ;
+        /*2650*/                   ISETP.GE.AND P0, PT, R54, UR5, PT ;
+        /*2660*/              @!P5 STG.E desc[UR6][R2.64+0xc00], R59 ;
+        /*2670*/              @!P6 STG.E desc[UR6][R2.64+0xc80], R43 ;
+        /*2680*/              @!P1 STG.E desc[UR6][R2.64+0xd80], R45 ;
+        /*2690*/              @!P2 STG.E desc[UR6][R2.64+0xe00], R49 ;
+        /*26a0*/              @!P3 STG.E desc[UR6][R2.64+0xe80], R63 ;
+        /*26b0*/              @!P4 STG.E desc[UR6][R2.64+0xf00], R61 ;
+        /*26c0*/               @P0 EXIT ;
+        /*26d0*/                   STG.E desc[UR6][R2.64+0xf80], R51 ;
+	// thunderkittens_rmsnorm.cu:91  }
+        /*26e0*/                   EXIT ;
+.L_x_7:
+	// thunderkittens_rmsnorm.cu:70  const int row = Cooperative ? blockIdx.x : blockIdx.x * Warps + warpid();
+        /*26f0*/                   S2R R7, SR_CTAID.X ;
+	// gl.cuh:175  return raw_ptr[(((size_t)idx.b*depth() + idx.d)*rows() + idx.r)*cols() + idx.c];  (inlined at global_to_register.cuh:95  U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];)
+	// global_to_register.cuh:95  U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];  (inlined at thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});)
+	// thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2700*/                   SHF.R.S32.HI R3, RZ, 0x1f, R2.reuse ;
+        /*2710*/                   USHF.R.S32.HI UR4, URZ, 0x1f, UR5 ;
+	// global_to_register.cuh:129  dst_ptr[w*32 + laneid] = base_types::convertor<U, T>::convert(src[w][0]);  (inlined at thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});)
+	// thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2720*/                   ULDC.64 UR8, c[0x0][0x260] ;
+	// gl.cuh:175  return raw_ptr[(((size_t)idx.b*depth() + idx.d)*rows() + idx.r)*cols() + idx.c];  (inlined at global_to_register.cuh:95  U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];)
+	// global_to_register.cuh:95  U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];  (inlined at thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});)
+	// thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2730*/                   IMAD.WIDE.U32 R2, R7, UR5, R2 ;
+        /*2740*/                   SHF.R.S32.HI R4, RZ, 0x1f, R7 ;
+        /*2750*/                   IMAD R55, R7, UR4, RZ ;
+	// global_to_register.cuh:129  dst_ptr[w*32 + laneid] = base_types::convertor<U, T>::convert(src[w][0]);  (inlined at thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});)
+	// thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2760*/                   IADD3 R54, P0, R54, R2, RZ ;
+	// gl.cuh:175  return raw_ptr[(((size_t)idx.b*depth() + idx.d)*rows() + idx.r)*cols() + idx.c];  (inlined at global_to_register.cuh:95  U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];)
+	// global_to_register.cuh:95  U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];  (inlined at thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});)
+	// thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2770*/                   IMAD R55, R4, UR5, R55 ;
+	// global_to_register.cuh:129  dst_ptr[w*32 + laneid] = base_types::convertor<U, T>::convert(src[w][0]);  (inlined at thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});)
+	// thunderkittens_rmsnorm.cu:30  warp::store(out, values, {row, tile});  (inlined at thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);)
+	// thunderkittens_rmsnorm.cu:90  store_vector<Tile>(out, values, row, tile);
+        /*2780*/                   IMAD.X R3, R55, 0x1, R3, P0 ;
+        /*2790*/                   LEA R2, P0, R54, UR8, 0x2 ;
+        /*27a0*/                   LEA.HI.X R3, R54, UR9, R3, 0x2, P0 ;
+        /*27b0*/                   STG.E desc[UR6][R2.64], R22 ;
+        /*27c0*/                   STG.E desc[UR6][R2.64+0x80], R5 ;
+        /*27d0*/                   STG.E desc[UR6][R2.64+0x100], R0 ;
+        /*27e0*/                   STG.E desc[UR6][R2.64+0x180], R9 ;
+        /*27f0*/                   STG.E desc[UR6][R2.64+0x200], R21 ;
+        /*2800*/                   STG.E desc[UR6][R2.64+0x280], R25 ;
+        /*2810*/                   STG.E desc[UR6][R2.64+0x300], R69 ;
+        /*2820*/                   STG.E desc[UR6][R2.64+0x380], R23 ;
+        /*2830*/                   STG.E desc[UR6][R2.64+0x400], R27 ;
+        /*2840*/                   STG.E desc[UR6][R2.64+0x480], R11 ;
+        /*2850*/                   STG.E desc[UR6][R2.64+0x500], R29 ;
+        /*2860*/                   STG.E desc[UR6][R2.64+0x580], R13 ;
+        /*2870*/                   STG.E desc[UR6][R2.64+0x600], R31 ;
+        /*2880*/                   STG.E desc[UR6][R2.64+0x680], R15 ;
+        /*2890*/                   STG.E desc[UR6][R2.64+0x700], R33 ;
+        /*28a0*/                   STG.E desc[UR6][R2.64+0x780], R35 ;
+        /*28b0*/                   STG.E desc[UR6][R2.64+0x800], R17 ;
+        /*28c0*/                   STG.E desc[UR6][R2.64+0x880], R19 ;
+        /*28d0*/                   STG.E desc[UR6][R2.64+0x900], R53 ;
+        /*28e0*/                   STG.E desc[UR6][R2.64+0x980], R41 ;
+        /*28f0*/                   STG.E desc[UR6][R2.64+0xa00], R47 ;
+        /*2900*/                   STG.E desc[UR6][R2.64+0xa80], R37 ;
+        /*2910*/                   STG.E desc[UR6][R2.64+0xb00], R57 ;
+        /*2920*/                   STG.E desc[UR6][R2.64+0xb80], R39 ;
+        /*2930*/                   STG.E desc[UR6][R2.64+0xc00], R59 ;
+        /*2940*/                   STG.E desc[UR6][R2.64+0xc80], R43 ;
+        /*2950*/                   STG.E desc[UR6][R2.64+0xd00], R65 ;
+        /*2960*/                   STG.E desc[UR6][R2.64+0xd80], R45 ;
+        /*2970*/                   STG.E desc[UR6][R2.64+0xe00], R49 ;
+        /*2980*/                   STG.E desc[UR6][R2.64+0xe80], R63 ;
+        /*2990*/                   STG.E desc[UR6][R2.64+0xf00], R61 ;
+        /*29a0*/                   STG.E desc[UR6][R2.64+0xf80], R51 ;
+        /*29b0*/                   EXIT ;
+        .weak           $__internal_27_$__cuda_sm3x_div_rn_noftz_f32_slowpath
+        .type           $__internal_27_$__cuda_sm3x_div_rn_noftz_f32_slowpath,@function
+        .size           $__internal_27_$__cuda_sm3x_div_rn_noftz_f32_slowpath,(.L_x_17 - $__internal_27_$__cuda_sm3x_div_rn_noftz_f32_slowpath)
+$__internal_27_$__cuda_sm3x_div_rn_noftz_f32_slowpath:
+        /*29c0*/                   SHF.R.U32.HI R4, RZ, 0x17, R3.reuse ;
+        /*29d0*/                   IMAD.MOV.U32 R5, RZ, RZ, R0.reuse ;
+        /*29e0*/                   SHF.R.U32.HI R2, RZ, 0x17, R0 ;
+        /*29f0*/                   IMAD.MOV.U32 R6, RZ, RZ, R3 ;
+        /*2a00*/                   LOP3.LUT R4, R4, 0xff, RZ, 0xc0, !PT ;
+        /*2a10*/                   LOP3.LUT R2, R2, 0xff, RZ, 0xc0, !PT ;
+        /*2a20*/                   VIADD R10, R4, 0xffffffff ;
+        /*2a30*/                   IADD3 R9, R2, -0x1, RZ ;
+        /*2a40*/                   ISETP.GT.U32.AND P0, PT, R10, 0xfd, PT ;
+        /*2a50*/                   ISETP.GT.U32.OR P0, PT, R9, 0xfd, P0 ;
+        /*2a60*/              @!P0 MOV R7, RZ ;
+        /*2a70*/              @!P0 BRA `(.L_x_8) ;
+        /*2a80*/                   FSETP.GTU.FTZ.AND P0, PT, |R0|, +INF , PT ;
+        /*2a90*/                   FSETP.GTU.FTZ.AND P1, PT, |R3|, +INF , PT ;
+        /*2aa0*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*2ab0*/               @P0 BRA `(.L_x_9) ;
+        /*2ac0*/                   LOP3.LUT P0, RZ, R6, 0x7fffffff, R5, 0xc8, !PT ;
+        /*2ad0*/              @!P0 BRA `(.L_x_10) ;
+        /*2ae0*/                   FSETP.NEU.FTZ.AND P2, PT, |R0|.reuse, +INF , PT ;
+        /*2af0*/                   FSETP.NEU.FTZ.AND P0, PT, |R3|, +INF , PT ;
+        /*2b00*/                   FSETP.NEU.FTZ.AND P1, PT, |R0|, +INF , PT ;
+        /*2b10*/              @!P0 BRA !P2, `(.L_x_10) ;
+        /*2b20*/                   LOP3.LUT P2, RZ, R5, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*2b30*/                   PLOP3.LUT P0, PT, P0, P2, PT, 0x2a, 0x0 ;
+        /*2b40*/               @P0 BRA `(.L_x_11) ;
+        /*2b50*/                   LOP3.LUT P0, RZ, R6, 0x7fffffff, RZ, 0xc0, !PT ;
+        /*2b60*/                   PLOP3.LUT P0, PT, P1, P0, PT, 0x2a, 0x0 ;
+        /*2b70*/               @P0 BRA `(.L_x_12) ;
+        /*2b80*/                   ISETP.GE.AND P0, PT, R9, RZ, PT ;
+        /*2b90*/                   ISETP.GE.AND P1, PT, R10, RZ, PT ;
+        /*2ba0*/               @P0 IMAD.MOV.U32 R7, RZ, RZ, RZ ;
+        /*2bb0*/              @!P0 FFMA R5, R0, 1.84467440737095516160e+19, RZ ;
+        /*2bc0*/              @!P0 IMAD.MOV.U32 R7, RZ, RZ, -0x40 ;
+        /*2bd0*/              @!P1 FFMA R6, R3, 1.84467440737095516160e+19, RZ ;
+        /*2be0*/              @!P1 IADD3 R7, R7, 0x40, RZ ;
+.L_x_8:
+        /*2bf0*/                   LEA R3, R4, 0xc0800000, 0x17 ;
+        /*2c00*/                   VIADD R2, R2, 0xffffff81 ;
+        /*2c10*/                   IMAD.IADD R3, R6, 0x1, -R3 ;
+        /*2c20*/                   IMAD R0, R2.reuse, -0x800000, R5 ;
+        /*2c30*/                   IADD3 R2, R2, 0x7f, -R4 ;
+        /*2c40*/                   MUFU.RCP R6, R3 ;
+        /*2c50*/                   FADD.FTZ R9, -R3, -RZ ;
+        /*2c60*/                   IADD3 R2, R2, R7, RZ ;
+        /*2c70*/                   FFMA R11, R6, R9, 1 ;
+        /*2c80*/                   FFMA R10, R6, R11, R6 ;
+        /*2c90*/                   FFMA R5, R0, R10, RZ ;
+        /*2ca0*/                   FFMA R6, R9, R5, R0 ;
+        /*2cb0*/                   FFMA R11, R10, R6, R5 ;
+        /*2cc0*/                   FFMA R6, R9, R11, R0 ;
+        /*2cd0*/                   FFMA R5, R10, R6, R11 ;
+        /*2ce0*/                   SHF.R.U32.HI R0, RZ, 0x17, R5 ;
+        /*2cf0*/                   LOP3.LUT R0, R0, 0xff, RZ, 0xc0, !PT ;
+        /*2d00*/                   IMAD.IADD R4, R0, 0x1, R2 ;
+        /*2d10*/                   IADD3 R0, R4, -0x1, RZ ;
+        /*2d20*/                   ISETP.GE.U32.AND P0, PT, R0, 0xfe, PT ;
+        /*2d30*/              @!P0 BRA `(.L_x_13) ;
+        /*2d40*/                   ISETP.GT.AND P0, PT, R4, 0xfe, PT ;
+        /*2d50*/               @P0 BRA `(.L_x_14) ;
+        /*2d60*/                   ISETP.GE.AND P0, PT, R4, 0x1, PT ;
+        /*2d70*/               @P0 BRA `(.L_x_15) ;
+        /*2d80*/                   ISETP.GE.AND P0, PT, R4, -0x18, PT ;
+        /*2d90*/                   LOP3.LUT R5, R5, 0x80000000, RZ, 0xc0, !PT ;
+        /*2da0*/              @!P0 BRA `(.L_x_15) ;
+        /*2db0*/                   FFMA.RZ R0, R10, R6.reuse, R11.reuse ;
+        /*2dc0*/                   VIADD R7, R4, 0x20 ;
+        /*2dd0*/                   FFMA.RM R3, R10, R6.reuse, R11.reuse ;
+        /*2de0*/                   ISETP.NE.AND P2, PT, R4, RZ, PT ;
+        /*2df0*/                   LOP3.LUT R2, R0, 0x7fffff, RZ, 0xc0, !PT ;
+        /*2e00*/                   FFMA.RP R0, R10, R6, R11 ;
+        /*2e10*/                   ISETP.NE.AND P1, PT, R4, RZ, PT ;
+        /*2e20*/                   LOP3.LUT R2, R2, 0x800000, RZ, 0xfc, !PT ;
+        /*2e30*/                   IADD3 R4, -R4, RZ, RZ ;
+        /*2e40*/                   SHF.L.U32 R7, R2, R7, RZ ;
+        /*2e50*/                   FSETP.NEU.FTZ.AND P0, PT, R0, R3, PT ;
+        /*2e60*/                   SEL R3, R4, RZ, P2 ;
+        /*2e70*/                   ISETP.NE.AND P1, PT, R7, RZ, P1 ;
+        /*2e80*/                   SHF.R.U32.HI R3, RZ, R3, R2 ;
+        /*2e90*/                   PLOP3.LUT P0, PT, P0, P1, PT, 0xa8, 0x0 ;
+        /*2ea0*/                   SHF.R.U32.HI R7, RZ, 0x1, R3 ;
+        /*2eb0*/                   SEL R0, RZ, 0x1, !P0 ;
+        /*2ec0*/                   LOP3.LUT R0, R0, 0x1, R7, 0xf8, !PT ;
+        /*2ed0*/                   LOP3.LUT R0, R0, R3, RZ, 0xc0, !PT ;
+        /*2ee0*/                   IMAD.IADD R0, R7, 0x1, R0 ;
+        /*2ef0*/                   LOP3.LUT R5, R0, R5, RZ, 0xfc, !PT ;
+        /*2f00*/                   BRA `(.L_x_15) ;
+.L_x_14:
+        /*2f10*/                   LOP3.LUT R5, R5, 0x80000000, RZ, 0xc0, !PT ;
+        /*2f20*/                   LOP3.LUT R5, R5, 0x7f800000, RZ, 0xfc, !PT ;
+        /*2f30*/                   BRA `(.L_x_15) ;
+.L_x_13:
+        /*2f40*/                   LEA R5, R2, R5, 0x17 ;
+        /*2f50*/                   BRA `(.L_x_15) ;
+.L_x_12:
+        /*2f60*/                   LOP3.LUT R5, R6, 0x80000000, R5, 0x48, !PT ;
+        /*2f70*/                   LOP3.LUT R5, R5, 0x7f800000, RZ, 0xfc, !PT ;
+        /*2f80*/                   BRA `(.L_x_15) ;
+.L_x_11:
+        /*2f90*/                   LOP3.LUT R5, R6, 0x80000000, R5, 0x48, !PT ;
+        /*2fa0*/                   BRA `(.L_x_15) ;
+.L_x_10:
+        /*2fb0*/                   MUFU.RSQ R5, -QNAN  ;
+        /*2fc0*/                   BRA `(.L_x_15) ;
+.L_x_9:
+        /*2fd0*/                   FADD.FTZ R5, R0, R3 ;
+.L_x_15:
+        /*2fe0*/                   HFMA2.MMA R3, -RZ, RZ, 0, 0 ;
+        /*2ff0*/                   IMAD.MOV.U32 R2, RZ, RZ, R8 ;
+        /*3000*/                   RET.REL.NODEC R2 `(_Z15retained_kernelILi1024ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_) ;
+.L_x_16:
+        /*3010*/                   BRA `(.L_x_16);
+        /*3020*/                   NOP;
+        /*3030*/                   NOP;
+        /*3040*/                   NOP;
+        /*3050*/                   NOP;
+        /*3060*/                   NOP;
+        /*3070*/                   NOP;
+        /*3080*/                   NOP;
+        /*3090*/                   NOP;
+        /*30a0*/                   NOP;
+        /*30b0*/                   NOP;
+        /*30c0*/                   NOP;
+        /*30d0*/                   NOP;
+        /*30e0*/                   NOP;
+        /*30f0*/                   NOP;
+.L_x_17:
+
+
+//--------------------- SYMBOLS --------------------------
+
+	.type		.nv.reservedSmem.offset0,@object
+	.size		.nv.reservedSmem.offset0,0x4
