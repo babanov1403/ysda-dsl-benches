@@ -4,7 +4,6 @@
 #include <c10/cuda/CUDAException.h>
 #include <c10/cuda/CUDAStream.h>
 
-// GPGPUTasks2026, task03 (5ab97a7), src/kernels/cu/matrix_0{1,2}_transpose*.cu
 #define GROUP_SIZE_X 16
 #define GROUP_SIZE_Y 16
 #define GROUP_SIZE_X_TR 32
