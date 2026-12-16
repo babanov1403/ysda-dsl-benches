@@ -92,7 +92,7 @@ def _torch(kernel):
     return kernel, dict
 
 
-def _torch_compile(kernel):
+def _torch_compile(kernel, *, options=None, dynamic=None):
     from torch._inductor.runtime.triton_heuristics import CachingAutotuner
 
     torch._inductor.config.force_disable_caches = True
@@ -103,11 +103,17 @@ def _torch_compile(kernel):
     known = {id(t) for t in tuners()}
 
     def asm():
-        winners = {t.compile_results[0].kernel.hash for t in tuners() if id(t) not in known}
+        # Inductor may have cleared the compile results of unused autotuning candidates.
+        winners = {
+            t.compile_results[0].kernel.hash
+            for t in tuners()
+            if id(t) not in known and t.compile_results and hasattr(t.compile_results[0].kernel, "hash")
+        }
         # Autotuning picks a new kernel per shape: the latest compile wins each name.
-        return {k.name: cubin_asm(k.asm) for h, k in _compiled.items() if h in winners}
+        selected = {k.name: k for h, k in _compiled.items() if h in winners}
+        return {name: cubin_asm(kernel.asm) for name, kernel in selected.items()}
 
-    return torch.compile(kernel), asm
+    return torch.compile(kernel, options=options, dynamic=dynamic), asm
 
 
 def autotunable(configs, key=None):
@@ -127,12 +133,12 @@ def autotunable(configs, key=None):
     return decorate
 
 
-def _triton(kernel, grid, extra_args=lambda *tensors: (), **constants):
+def _triton(kernel, grid, extra_args=lambda *tensors: (), *, allocate_output=None, **constants):
     last = None
 
     def call(*inputs):
         nonlocal last
-        out = torch.empty_like(inputs[0])
+        out = torch.empty_like(inputs[0]) if allocate_output is None else allocate_output(*inputs)
         last = kernel[grid](*inputs, out, *extra_args(*inputs, out), **constants)
         return out
 
@@ -144,7 +150,7 @@ def _cute_bench(fn, quantiles):
     return _do_bench(fn, warmup=5, rep=50, quantiles=list(quantiles))
 
 
-def _cute_runner(kernel, configs, key):
+def _cute_runner(kernel, configs, key, *, prepare=None):
     import cutlass.cute as cute
     from cutlass.base_dsl.compiler import DumpDir
     from cutlass.cute.runtime import from_dlpack
@@ -155,21 +161,23 @@ def _cute_runner(kernel, configs, key):
 
     def call(*inputs, **config):
         nonlocal last, last_config, held, held_wrapped
+        # A custom launcher can provide its output tensor and runtime arguments (e.g. a stream).
+        out, extra = prepare(*inputs) if prepare is not None else (torch.empty_like(inputs[0]), ())
         # from_dlpack costs ~5 us per tensor, so reuse the wrappers while the inputs stay the same.
         if held is None or any(x is not y for x, y in zip(inputs, held)):
-            held, held_wrapped = inputs, [from_dlpack(t, assumed_align=16) for t in inputs]
-        tensors = (*inputs, torch.empty_like(inputs[0]))
-        wrapped = [*held_wrapped, from_dlpack(tensors[-1], assumed_align=16)]
+            held, held_wrapped = inputs, [from_dlpack(t, assumed_align=16 if prepare is None else None) for t in inputs]
+        tensors = (*inputs, out)
+        wrapped = [*held_wrapped, from_dlpack(out, assumed_align=16)]
         spec = (tuple((t.device, t.dtype, t.shape, t.stride()) for t in tensors), *config.items())
         if spec not in cache:
             # CuTe reads the dumped PTX and cubin into memory, so the files don't need to outlive compile.
             # Line info adds .loc directives for asm() without changing the generated instructions.
             with tempfile.TemporaryDirectory() as dump_dir:
                 options = cute.KeepPTX, cute.KeepCUBIN, cute.GenerateLineInfo(True), DumpDir(dump_dir)
-                cache[spec] = cute.compile[options](kernel, *wrapped, **config)
+                cache[spec] = cute.compile[options](kernel, *wrapped, *extra, **config)
         last, last_config = cache[spec], config
-        last(*wrapped)
-        return tensors[-1]
+        last(*wrapped, *extra)
+        return out
 
     def asm():
         listing = cubin_asm({"ptx": last.__ptx__, "cubin": last.__cubin__})
@@ -180,18 +188,18 @@ def _cute_runner(kernel, configs, key):
     return autotune(configs, key, do_bench=_cute_bench, cache_results=False)(call), asm
 
 
-def _cute(selected):
-    return selected()
+def _cute(selected, **options):
+    return selected(**options)
 
 
-def _tilelang(kernel, specialize, name="tilelang"):
-    # specialize maps runtime inputs to the JITKernel that will be launched.
+def _tilelang(kernel, specialize=None, name="tilelang", *, allocate_output=None):
+    # With no separate specializer, kernel itself maps inputs to a JITKernel.
     last = None
 
     def call(*inputs):
         nonlocal last
-        out = torch.empty_like(inputs[0])
-        compiled = specialize(kernel, *inputs)
+        out = torch.empty_like(inputs[0]) if allocate_output is None else allocate_output(*inputs)
+        compiled = kernel(*inputs) if specialize is None else specialize(kernel, *inputs)
         compiled(*inputs, out)
         last = compiled
         return out
@@ -213,7 +221,7 @@ def _tilelang(kernel, specialize, name="tilelang"):
     return call, asm
 
 
-def _cuda(source, entry):
+def _cuda(source, entry, *, extra_include_paths=(), extra_cuda_cflags=()):
     from torch.utils.cpp_extension import load
 
     source = Path(source).resolve()
@@ -222,7 +230,12 @@ def _cuda(source, entry):
     def call(*inputs):
         nonlocal module
         if module is None:
-            module = load(name=source.stem, sources=[str(source)], extra_cuda_cflags=["-O3", "-lineinfo"])
+            module = load(
+                name=source.stem,
+                sources=[str(source)],
+                extra_include_paths=list(extra_include_paths),
+                extra_cuda_cflags=["-O3", "-lineinfo", *extra_cuda_cflags],
+            )
         return getattr(module, entry)(*inputs)
 
     return call, lambda: {source.stem: so_asm(module.__file__)}
@@ -233,7 +246,10 @@ BACKENDS = {"torch": _torch, "torch_compile": _torch_compile, "triton": _triton,
 
 
 def make_runner(backend, kernel, **options):
-    """Returns fn(*inputs) -> output, with fn.asm() -> {name: {"ptx", "sass"}} after a call."""
+    """Returns fn(*inputs) -> output, with fn.asm() -> {name: {"ptx", "sass"}} after a call.
+
+    Triton and TileLang accept an allocate_output(*inputs) callback for custom output shapes or layouts.
+    """
     call, asm = BACKENDS[backend](kernel, **options)
 
     def runner(*inputs):
@@ -244,29 +260,40 @@ def make_runner(backend, kernel, **options):
 
 
 @torch.no_grad()
-def run_benchmark(impls, inputs, reference, flops, baseline="torch_compile", warmup=25, rep=100, *, shapes=None):
+def run_benchmark(impls, inputs, reference, flops, baseline="torch_compile", warmup=25, rep=100,
+                  *, shapes=None, rtol=1e-5, atol=1e-6, validation_overrides=None):
     """Time one input tuple, or sweep shapes with inputs(shape) and flops(shape) callbacks.
 
     A sweep returns {shape: {implementation: metrics}} in the supplied order.
+    validation_overrides maps implementation names to (reference, rtol, atol) tuples.
     """
+    validation_overrides = {} if validation_overrides is None else validation_overrides
     if shapes is None:
-        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep)
+        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol,
+                                 validation_overrides)
 
     results = {}
     for shape in shapes:
         if shape in results:
             raise ValueError(f"Duplicate benchmark shape: {shape}")
         print(f"Shape {shape}")
-        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep)
+        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep,
+                                           rtol, atol, validation_overrides)
     return results
 
 
-def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep):
-    expected = reference(*inputs)
-    useful_bytes = sum(t.numel() * t.element_size() for t in (*inputs, expected))
+def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol, validation_overrides):
+    default_expected = reference(*inputs) if any(name not in validation_overrides for name in impls) else None
     results = {}
     for name, fn in impls.items():
-        torch.testing.assert_close(fn(*inputs), expected, rtol=1e-5, atol=1e-6, msg=name)
+        if name in validation_overrides:
+            ref, impl_rtol, impl_atol = validation_overrides[name]
+            expected = ref(*inputs)
+        else:
+            expected, impl_rtol, impl_atol = default_expected, rtol, atol
+        useful_bytes = sum(t.numel() * t.element_size() for t in (*inputs, expected))
+        torch.testing.assert_close(fn(*inputs), expected, rtol=impl_rtol, atol=impl_atol,
+                                   msg=lambda detail: f"{name}: {detail}")
         p20, median, p80 = _do_bench(lambda: fn(*inputs), warmup=warmup, rep=rep, quantiles=[0.2, 0.5, 0.8])
         seconds = median * 1e-3
         results[name] = {

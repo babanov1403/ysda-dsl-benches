@@ -69,14 +69,18 @@ def plot_benchmark(results, baseline="pytorch", title="Сравнение реа
     return fig
 
 
-def plot_benchmark_sweep(results, baseline="torch_compile", title=None):
-    """Plot median latency, baseline-relative speedup, and throughput for each shape."""
+def plot_benchmark_sweep(results, baseline="torch_compile", title=None, *, show_flops=True, show_bandwidth=False):
+    """Plot latency, speedup, and optional TFLOP/s and bandwidth for each shape."""
     shapes = list(results)
     names = list(results[shapes[0]])
     width = 0.82 / len(names)
-    fig, (latency, speed, throughput) = plt.subplots(
-        1, 3, figsize=(max(17, 4.5 * len(shapes)), 5), layout="constrained",
-    )
+    if show_flops and show_bandwidth:
+        fig, axes = plt.subplots(2, 2, figsize=(max(12, 3 * len(shapes)), 8), layout="constrained")
+    else:
+        panels = 3 if show_flops or show_bandwidth else 2
+        plot_width = max(17, 4.5 * len(shapes)) if panels == 3 else max(12, 3.5 * len(shapes))
+        fig, axes = plt.subplots(1, panels, figsize=(plot_width, 5), layout="constrained")
+    latency, speed, *metrics = axes.flat
 
     for i, name in enumerate(names):
         positions = [j + (i - (len(names) - 1) / 2) * width for j in range(len(shapes))]
@@ -90,10 +94,13 @@ def plot_benchmark_sweep(results, baseline="torch_compile", title=None):
         color = f"C{i % 10}"
         latency.bar(positions, medians, width, label=name, color=color, yerr=errors, capsize=2)
         speed.bar(positions, speedups, width, color=color)
-        throughput.bar(positions, [row["TFLOP/s"] for row in rows], width, color=color)
+        if show_flops:
+            metrics[0].bar(positions, [row["TFLOP/s"] for row in rows], width, color=color)
+        if show_bandwidth:
+            metrics[-1].bar(positions, [row["effective_GB/s"] for row in rows], width, color=color)
 
     labels = [" × ".join(f"{dim:,}" for dim in shape) for shape in shapes]
-    for ax in (latency, speed, throughput):
+    for ax in fig.axes:
         ax.set_xticks(range(len(shapes)), labels)
         ax.set_xlabel("Input shape")
         ax.set_axisbelow(True)
@@ -101,7 +108,10 @@ def plot_benchmark_sweep(results, baseline="torch_compile", title=None):
         ax.spines[["top", "right"]].set_visible(False)
     latency.set_ylabel("Median time (µs)")
     speed.set_ylabel(f"Speedup vs {baseline} (×)")
-    throughput.set_ylabel("Throughput (TFLOP/s)")
+    if show_flops:
+        metrics[0].set_ylabel("Throughput (TFLOP/s)")
+    if show_bandwidth:
+        metrics[-1].set_ylabel("Effective bandwidth (GB/s)")
     speed.axhline(1, color="0.3", linestyle="--", linewidth=1)
     fig.legend(loc="outside lower center", ncols=min(len(names), 6), frameon=False)
     if title:
