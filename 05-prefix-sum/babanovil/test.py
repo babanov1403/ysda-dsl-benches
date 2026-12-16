@@ -5,7 +5,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from common.run import make_runner
-from cute_prefix_sum import prefix_sum
+from cute_prefix_sum_2 import prefix_sum
 
 
 if __name__ == "__main__":
