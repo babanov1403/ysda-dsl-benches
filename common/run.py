@@ -92,7 +92,7 @@ def _torch(kernel):
     return kernel, dict
 
 
-def _torch_compile(kernel):
+def _torch_compile(kernel, *, options=None, dynamic=None):
     from torch._inductor.runtime.triton_heuristics import CachingAutotuner
 
     torch._inductor.config.force_disable_caches = True
@@ -103,11 +103,17 @@ def _torch_compile(kernel):
     known = {id(t) for t in tuners()}
 
     def asm():
-        winners = {t.compile_results[0].kernel.hash for t in tuners() if id(t) not in known}
+        # Inductor may have cleared the compile results of unused autotuning candidates.
+        winners = {
+            t.compile_results[0].kernel.hash
+            for t in tuners()
+            if id(t) not in known and t.compile_results and hasattr(t.compile_results[0].kernel, "hash")
+        }
         # Autotuning picks a new kernel per shape: the latest compile wins each name.
-        return {k.name: cubin_asm(k.asm) for h, k in _compiled.items() if h in winners}
+        selected = {k.name: k for h, k in _compiled.items() if h in winners}
+        return {name: cubin_asm(kernel.asm) for name, kernel in selected.items()}
 
-    return torch.compile(kernel), asm
+    return torch.compile(kernel, options=options, dynamic=dynamic), asm
 
 
 def autotunable(configs, key=None):
@@ -186,14 +192,14 @@ def _cute(selected, **options):
     return selected(**options)
 
 
-def _tilelang(kernel, specialize, name="tilelang", *, allocate_output=None):
-    # specialize maps runtime inputs to the JITKernel that will be launched.
+def _tilelang(kernel, specialize=None, name="tilelang", *, allocate_output=None):
+    # With no separate specializer, kernel itself maps inputs to a JITKernel.
     last = None
 
     def call(*inputs):
         nonlocal last
         out = torch.empty_like(inputs[0]) if allocate_output is None else allocate_output(*inputs)
-        compiled = specialize(kernel, *inputs)
+        compiled = kernel(*inputs) if specialize is None else specialize(kernel, *inputs)
         compiled(*inputs, out)
         last = compiled
         return out
@@ -255,29 +261,38 @@ def make_runner(backend, kernel, **options):
 
 @torch.no_grad()
 def run_benchmark(impls, inputs, reference, flops, baseline="torch_compile", warmup=25, rep=100,
-                  *, shapes=None, rtol=1e-5, atol=1e-6):
+                  *, shapes=None, rtol=1e-5, atol=1e-6, validation_overrides=None):
     """Time one input tuple, or sweep shapes with inputs(shape) and flops(shape) callbacks.
 
     A sweep returns {shape: {implementation: metrics}} in the supplied order.
+    validation_overrides maps implementation names to (reference, rtol, atol) tuples.
     """
+    validation_overrides = {} if validation_overrides is None else validation_overrides
     if shapes is None:
-        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol)
+        return _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol,
+                                 validation_overrides)
 
     results = {}
     for shape in shapes:
         if shape in results:
             raise ValueError(f"Duplicate benchmark shape: {shape}")
         print(f"Shape {shape}")
-        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep, rtol, atol)
+        results[shape] = _benchmark_inputs(impls, inputs(shape), reference, flops(shape), baseline, warmup, rep,
+                                           rtol, atol, validation_overrides)
     return results
 
 
-def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol):
-    expected = reference(*inputs)
-    useful_bytes = sum(t.numel() * t.element_size() for t in (*inputs, expected))
+def _benchmark_inputs(impls, inputs, reference, flops, baseline, warmup, rep, rtol, atol, validation_overrides):
+    default_expected = reference(*inputs) if any(name not in validation_overrides for name in impls) else None
     results = {}
     for name, fn in impls.items():
-        torch.testing.assert_close(fn(*inputs), expected, rtol=rtol, atol=atol,
+        if name in validation_overrides:
+            ref, impl_rtol, impl_atol = validation_overrides[name]
+            expected = ref(*inputs)
+        else:
+            expected, impl_rtol, impl_atol = default_expected, rtol, atol
+        useful_bytes = sum(t.numel() * t.element_size() for t in (*inputs, expected))
+        torch.testing.assert_close(fn(*inputs), expected, rtol=impl_rtol, atol=impl_atol,
                                    msg=lambda detail: f"{name}: {detail}")
         p20, median, p80 = _do_bench(lambda: fn(*inputs), warmup=warmup, rep=rep, quantiles=[0.2, 0.5, 0.8])
         seconds = median * 1e-3
