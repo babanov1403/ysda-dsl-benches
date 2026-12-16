@@ -1,0 +1,160 @@
+	.headerflags	@"EF_CUDA_TEXMODE_UNIFIED EF_CUDA_64BIT_ADDRESS EF_CUDA_ACCELERATORS EF_CUDA_SM90 EF_CUDA_VIRTUAL_SM(EF_CUDA_SM90)"
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.triton_red_fused_add_mean_mul_pow_rsqrt_0 --------------------------
+	.section	.text.triton_red_fused_add_mean_mul_pow_rsqrt_0,"ax",@progbits
+	.sectionflags	@"SHF_BARRIERS=1"
+	.align	128
+        .global         triton_red_fused_add_mean_mul_pow_rsqrt_0
+        .type           triton_red_fused_add_mean_mul_pow_rsqrt_0,@function
+        .size           triton_red_fused_add_mean_mul_pow_rsqrt_0,(.L_x_1 - triton_red_fused_add_mean_mul_pow_rsqrt_0)
+        .other          triton_red_fused_add_mean_mul_pow_rsqrt_0,@"STO_CUDA_ENTRY STV_DEFAULT"
+triton_red_fused_add_mean_mul_pow_rsqrt_0:
+.text.triton_red_fused_add_mean_mul_pow_rsqrt_0:
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:18  def triton_red_fused_add_mean_mul_pow_rsqrt_0(in_ptr0, in_ptr1, out_ptr1, xnumel, r0_numel, XBLOCK : tl.constexpr, R0_BLOCK : tl.constexpr):
+        /*0000*/                   LDC R1, c[0x0][0x28] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:26  r0_base = tl.arange(0, R0_BLOCK)[None, :]
+        /*0010*/                   S2R R17, SR_TID.X ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:36  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+        /*0020*/                   LDC.64 R2, c[0x0][0x210] ;
+        /*0030*/                   ULDC.64 UR6, c[0x0][0x208] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:23  xoffset = tl.program_id(0) * XBLOCK
+        /*0040*/                   S2R R5, SR_CTAID.X ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:26  r0_base = tl.arange(0, R0_BLOCK)[None, :]
+        /*0050*/                   SHF.L.U32 R13, R17, 0x2, RZ ;
+        /*0060*/                   LOP3.LUT R14, R13, 0x7fc, RZ, 0xc0, !PT ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:36  tmp0 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_last', other=0.0)
+        /*0070*/                   LEA R0, R5, R14, 0xc ;
+        /*0080*/                   IMAD.WIDE R2, R0, 0x4, R2 ;
+        /*0090*/                   LDG.E.EL.128 R4, desc[UR6][R2.64+0x2000] ;
+        /*00a0*/                   LDG.E.EL.128 R8, desc[UR6][R2.64] ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*00b0*/                   S2UR UR5, SR_CgaCtaId ;
+        /*00c0*/                   LOP3.LUT P0, RZ, R17.reuse, 0x1f, RZ, 0xc0, !PT ;
+        /*00d0*/                   UMOV UR4, 0x400 ;
+        /*00e0*/                   ISETP.GE.AND P1, PT, R17, 0x10, PT ;
+        /*00f0*/                   UPRMT UR4, UR5, 0x654, UR4 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:37  tmp1 = tmp0 * tmp0
+        /*0100*/                   FMUL R16, R5, R5 ;
+        /*0110*/                   FMUL R5, R4, R4 ;
+        /*0120*/                   FMUL R15, R6, R6 ;
+        /*0130*/                   FMUL R4, R7, R7 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:39  tmp4 = _tmp3 + tmp2
+        /*0140*/                   FFMA R16, R9, R9, R16 ;
+        /*0150*/                   FFMA R5, R8, R8, R5 ;
+        /*0160*/                   FFMA R15, R10, R10, R15 ;
+        /*0170*/                   FFMA R4, R11, R11, R4 ;
+	// standard.py:256  return a + b
+        /*0180*/                   FADD R16, R16, R5 ;
+        /*0190*/                   FADD R15, R15, R16 ;
+        /*01a0*/                   FADD R4, R4, R15 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*01b0*/                   SHFL.BFLY PT, R5, R4, 0x10, 0x1f ;
+	// standard.py:256  return a + b
+        /*01c0*/                   FADD R5, R4, R5 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*01d0*/                   SHF.R.U32.HI R4, RZ, 0x3, R17 ;
+        /*01e0*/                   SHFL.BFLY PT, R6, R5, 0x8, 0x1f ;
+	// standard.py:256  return a + b
+        /*01f0*/                   FADD R6, R5, R6 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*0200*/                   SHFL.BFLY PT, R7, R6, 0x4, 0x1f ;
+	// standard.py:256  return a + b
+        /*0210*/                   FADD R7, R6, R7 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*0220*/                   LOP3.LUT R6, R4, 0x3c, RZ, 0xc0, !PT ;
+        /*0230*/                   SHFL.BFLY PT, R8, R7, 0x2, 0x1f ;
+	// standard.py:256  return a + b
+        /*0240*/                   FADD R8, R7, R8 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*0250*/                   SHFL.BFLY PT, R9, R8, 0x1, 0x1f ;
+	// standard.py:256  return a + b
+        /*0260*/                   FADD R9, R8, R9 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*0270*/              @!P0 STS [R6+UR4], R9 ;
+        /*0280*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+        /*0290*/                   LOP3.LUT P0, RZ, R17, 0xf, RZ, 0xc0, !PT ;
+        /*02a0*/                   ISETP.LT.AND P0, PT, R17, 0x10, !P0 ;
+        /*02b0*/              @!P1 LDS R12, [R13+UR4] ;
+        /*02c0*/                   SHFL.BFLY PT, R5, R12, 0x8, 0x1f ;
+	// standard.py:256  return a + b
+        /*02d0*/                   FADD R7, R12, R5 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*02e0*/                   SHFL.BFLY PT, R4, R7, 0x4, 0x1f ;
+	// standard.py:256  return a + b
+        /*02f0*/                   FADD R8, R7, R4 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*0300*/                   SHFL.BFLY PT, R5, R8, 0x2, 0x1f ;
+	// standard.py:256  return a + b
+        /*0310*/                   FADD R16, R8, R5 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:49  tmp12 = tl.load(in_ptr1 + (r0_1), r0_mask, eviction_policy='evict_last', other=0.0)
+        /*0320*/                   LDC.64 R4, c[0x0][0x218] ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*0330*/                   SHFL.BFLY PT, R11, R16, 0x1, 0x1f ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:49  tmp12 = tl.load(in_ptr1 + (r0_1), r0_mask, eviction_policy='evict_last', other=0.0)
+        /*0340*/                   IMAD.WIDE.U32 R14, R14, 0x4, R4 ;
+	// standard.py:256  return a + b
+        /*0350*/                   FADD R18, R16, R11 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*0360*/               @P0 STS [R13+UR4], R18 ;
+        /*0370*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:48  tmp5 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
+        /*0380*/                   LDG.E.EF.128 R4, desc[UR6][R2.64] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:49  tmp12 = tl.load(in_ptr1 + (r0_1), r0_mask, eviction_policy='evict_last', other=0.0)
+        /*0390*/                   LDG.E.EL.128 R8, desc[UR6][R14.64] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:53  tmp9 = tmp7 + tmp8
+        /*03a0*/                   HFMA2.MMA R17, -RZ, RZ, 0.6875, 0 ;
+	// standard.py:286  return core.reduce(input, axis, _sum_combine, keep_dims=keep_dims)
+        /*03b0*/                   LDS R12, [UR4] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:53  tmp9 = tmp7 + tmp8
+        /*03c0*/                   FFMA R12, R12, R17, 9.9999999747524270788e-07 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:57  tl.store(out_ptr1 + (r0_1 + 4096*x0), tmp13, r0_mask)
+        /*03d0*/                   LDC.64 R16, c[0x0][0x220] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:54  tmp10 = libdevice.rsqrt(tmp9)
+        /*03e0*/                   MUFU.RSQ R12, R12 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:57  tl.store(out_ptr1 + (r0_1 + 4096*x0), tmp13, r0_mask)
+        /*03f0*/                   IMAD.WIDE R20, R0, 0x4, R16 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:55  tmp11 = tmp5 * tmp10
+        /*0400*/                   FMUL R19, R12.reuse, R4 ;
+        /*0410*/                   FMUL R4, R12.reuse, R5 ;
+        /*0420*/                   FMUL R5, R12.reuse, R6 ;
+        /*0430*/                   FMUL R6, R12, R7 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:56  tmp13 = tmp11 * tmp12
+        /*0440*/                   FMUL R8, R8, R19 ;
+        /*0450*/                   FMUL R9, R9, R4 ;
+        /*0460*/                   FMUL R10, R10, R5 ;
+        /*0470*/                   FMUL R11, R11, R6 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:57  tl.store(out_ptr1 + (r0_1 + 4096*x0), tmp13, r0_mask)
+        /*0480*/                   STG.E.128 desc[UR6][R20.64], R8 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:48  tmp5 = tl.load(in_ptr0 + (r0_1 + 4096*x0), r0_mask, eviction_policy='evict_first', other=0.0)
+        /*0490*/                   LDG.E.EF.128 R4, desc[UR6][R2.64+0x2000] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:49  tmp12 = tl.load(in_ptr1 + (r0_1), r0_mask, eviction_policy='evict_last', other=0.0)
+        /*04a0*/                   LDG.E.EL.128 R16, desc[UR6][R14.64+0x2000] ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:55  tmp11 = tmp5 * tmp10
+        /*04b0*/                   FMUL R0, R12.reuse, R5 ;
+        /*04c0*/                   FMUL R13, R12.reuse, R4 ;
+        /*04d0*/                   FMUL R5, R12.reuse, R6 ;
+        /*04e0*/                   FMUL R12, R12, R7 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:56  tmp13 = tmp11 * tmp12
+        /*04f0*/                   FMUL R17, R17, R0 ;
+        /*0500*/                   FMUL R16, R16, R13 ;
+        /*0510*/                   FMUL R18, R18, R5 ;
+        /*0520*/                   FMUL R19, R19, R12 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:57  tl.store(out_ptr1 + (r0_1 + 4096*x0), tmp13, r0_mask)
+        /*0530*/                   STG.E.128 desc[UR6][R20.64+0x2000], R16 ;
+	// clmk3shtr47wdinuvf23yyt4fku6qw46hox3ald56wid2cuhdqmi.py:42  for r0_offset in range(0, r0_numel, R0_BLOCK):
+        /*0540*/                   EXIT ;
+.L_x_0:
+        /*0550*/                   BRA `(.L_x_0);
+        /*0560*/                   NOP;
+        /*0570*/                   NOP;
+        /*0580*/                   NOP;
+        /*0590*/                   NOP;
+        /*05a0*/                   NOP;
+        /*05b0*/                   NOP;
+        /*05c0*/                   NOP;
+        /*05d0*/                   NOP;
+        /*05e0*/                   NOP;
+        /*05f0*/                   NOP;
+.L_x_1:
