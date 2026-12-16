@@ -3,3 +3,4 @@ __pycache__
 !.env.example
 !.gitmodules
 *.cubin
+/*/*/cuda/tilelang/*.cu
