@@ -1,0 +1,635 @@
+.version 8.8
+.target sm_90a
+.address_size 64
+
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo5beginE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo3endE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo6cbeginE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo4cendE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo6rbeginE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo4rendE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo7crbeginE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__45__cpo5crendE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__458_GLOBAL__N__60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab76ignoreE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__419piecewise_constructE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__48in_placeE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std3__420unreachable_sentinelE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo4swapE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo9iter_moveE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo7advanceE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo5beginE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo3endE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo6cbeginE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo4cendE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo9iter_swapE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo4nextE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo4prevE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo4dataE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo5cdataE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo4sizeE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo5ssizeE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab74cuda3std6ranges3__45__cpo8distanceE[1];
+.global .align 1 .b8 _ZN56_INTERNAL_60613ad1_25_thunderkittens_rmsnorm_cu_7fc1dab76thrust23THRUST_200802_SM_900_NS6system6detail10sequential3seqE[1];
+
+.visible .entry _Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_(
+.param .align 8 .b8 _Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_0[40],
+.param .align 8 .b8 _Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_1[40],
+.param .align 8 .b8 _Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_2[40]
+)
+.maxntid 512, 1, 1
+{
+.reg .pred %p<36>;
+.reg .b16 %rs<61>;
+.reg .f32 %f<179>;
+.reg .b32 %r<83>;
+.reg .b64 %rd<49>;
+.loc	1 69 0	// thunderkittens_rmsnorm.cu:69:0  void retained_kernel(GlobalMatrix x, GlobalMatrix weight, GlobalMatrix out) {
+//
+.shared .align 4 .b8 _ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial[64];
+
+ld.param.u64 %rd16, [_Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_2+24];
+ld.param.u64 %rd14, [_Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_2];
+ld.param.u64 %rd13, [_Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_1+24];
+ld.param.u64 %rd11, [_Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_1];
+ld.param.u64 %rd10, [_Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_0+24];
+ld.param.u64 %rd9, [_Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_0+16];
+ld.param.u64 %rd8, [_Z15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2__param_0];
+cvta.to.global.u64 %rd1, %rd8;
+cvta.to.global.u64 %rd2, %rd14;
+.loc	1 71 5	// thunderkittens_rmsnorm.cu:71:5  if (row >= x.rows()) return;
+.loc	3 144 80	// gl.cuh:144:80  template <int R=__r__> __device__ __host__ std::enable_if_t<(R == -1), int> rows() const { return rows_internal; }
+cvt.u32.u64 %r13, %rd9;
+.loc	1 70 5	// thunderkittens_rmsnorm.cu:70:5  const int row = Cooperative ? blockIdx.x : blockIdx.x * Warps + warpid();
+mov.u32 %r1, %ctaid.x;
+.loc	1 71 5	// thunderkittens_rmsnorm.cu:71:5  if (row >= x.rows()) return;
+setp.ge.s32 %p2, %r1, %r13;
+@%p2 bra $L__BB8_57;
+
+.loc	1 72 5	// thunderkittens_rmsnorm.cu:72:5  const int tile = Cooperative ? warpid() : 0;
+.loc	2 56 31	// util.cuh:56:31  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }
+mov.u32 %r2, %tid.x;
+shr.u32 %r3, %r2, 5;
+.loc	1 74 5	// thunderkittens_rmsnorm.cu:74:5  load_vector<Tile>(values, x, row, tile);
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+shl.b32 %r4, %r3, 8;
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+.loc	3 146 80	// gl.cuh:146:80  template <int C=__c__> __device__ __host__ std::enable_if_t<(C == -1), int> cols() const { return cols_internal; }
+cvt.u32.u64 %r5, %rd10;
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+sub.s32 %r14, %r5, %r4;
+setp.gt.s32 %p3, %r14, 255;
+@%p3 bra $L__BB8_18;
+bra.uni $L__BB8_2;
+
+$L__BB8_18:
+.loc	1 17 9	// thunderkittens_rmsnorm.cu:17:9  warp::load(values, input, {row, tile});
+.loc	4 22 9	// global_to_register.cuh:22:9  U *src_ptr = (U*)&src[(idx.template unit_coord<-1, 3>())];
+.loc	3 175 9	// gl.cuh:175:9  return raw_ptr[(((size_t)idx.b*depth() + idx.d)*rows() + idx.r)*cols() + idx.c];
+cvt.s64.s32 %rd23, %r1;
+cvt.s64.s32 %rd24, %rd10;
+mul.lo.s64 %rd25, %rd24, %rd23;
+cvt.s64.s32 %rd26, %r4;
+add.s64 %rd27, %rd25, %rd26;
+.loc	4 23 9	// global_to_register.cuh:23:9  int laneid = ::kittens::laneid();
+.loc	2 66 31	// util.cuh:66:31  __device__ __forceinline__ int laneid() { return threadIdx.x & 0x1f; }
+and.b32 %r23, %r2, 31;
+.loc	4 69 21	// global_to_register.cuh:69:21  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);
+cvt.u64.u32 %rd28, %r23;
+add.s64 %rd29, %rd27, %rd28;
+shl.b64 %rd30, %rd29, 2;
+add.s64 %rd31, %rd1, %rd30;
+.loc	4 69 21	// global_to_register.cuh:69:21  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);
+.loc	5 553 9	// base_types.cuh:553:9  return (T)u;
+ld.global.f32 %f156, [%rd31];
+ld.global.f32 %f157, [%rd31+128];
+ld.global.f32 %f158, [%rd31+256];
+ld.global.f32 %f159, [%rd31+384];
+ld.global.f32 %f160, [%rd31+512];
+ld.global.f32 %f161, [%rd31+640];
+ld.global.f32 %f162, [%rd31+768];
+ld.global.f32 %f163, [%rd31+896];
+bra.uni $L__BB8_19;
+
+$L__BB8_2:
+.loc	5 0 9	// base_types.cuh:0:9
+and.b32 %r15, %r2, 31;
+add.s32 %r6, %r4, %r15;
+cvt.s64.s32 %rd17, %rd10;
+cvt.s64.s32 %rd18, %r1;
+mul.lo.s64 %rd19, %rd17, %rd18;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p4, %r6, %r5;
+cvt.s64.s32 %rd20, %r6;
+add.s64 %rd21, %rd19, %rd20;
+shl.b64 %rd22, %rd21, 2;
+add.s64 %rd4, %rd1, %rd22;
+mov.f32 %f157, 0f00000000;
+mov.f32 %f156, %f157;
+@%p4 bra $L__BB8_4;
+
+ld.global.f32 %f156, [%rd4];
+
+$L__BB8_4:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r16, %r6, 32;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p5, %r16, %r5;
+@%p5 bra $L__BB8_6;
+
+ld.global.f32 %f157, [%rd4+128];
+
+$L__BB8_6:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r17, %r6, 64;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p6, %r17, %r5;
+mov.f32 %f159, 0f00000000;
+mov.f32 %f158, %f159;
+@%p6 bra $L__BB8_8;
+
+ld.global.f32 %f158, [%rd4+256];
+
+$L__BB8_8:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r18, %r6, 96;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p7, %r18, %r5;
+@%p7 bra $L__BB8_10;
+
+ld.global.f32 %f159, [%rd4+384];
+
+$L__BB8_10:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r19, %r6, 128;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p8, %r19, %r5;
+mov.f32 %f161, 0f00000000;
+mov.f32 %f160, %f161;
+@%p8 bra $L__BB8_12;
+
+ld.global.f32 %f160, [%rd4+512];
+
+$L__BB8_12:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r20, %r6, 160;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p9, %r20, %r5;
+@%p9 bra $L__BB8_14;
+
+ld.global.f32 %f161, [%rd4+640];
+
+$L__BB8_14:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r21, %r6, 192;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p10, %r21, %r5;
+mov.f32 %f163, 0f00000000;
+mov.f32 %f162, %f163;
+@%p10 bra $L__BB8_16;
+
+ld.global.f32 %f162, [%rd4+768];
+
+$L__BB8_16:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r22, %r6, 224;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p11, %r22, %r5;
+@%p11 bra $L__BB8_19;
+
+ld.global.f32 %f163, [%rd4+896];
+
+$L__BB8_19:
+.loc	1 75 5	// thunderkittens_rmsnorm.cu:75:5  warp::mul(squares, values, values);
+.loc	6 360 5	// maps.cuh:360:5  bin_op<base_ops::mul, T>(dst, lhs, rhs);
+.loc	6 41 13	// maps.cuh:41:13  dst[i][j] = op::template op<typename T::dtype>(lhs[i][j], rhs[i][j]);
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f80, %f157, %f157;
+.loc	1 77 5	// thunderkittens_rmsnorm.cu:77:5  warp::sum(total, squares);
+.loc	8 130 5	// reductions.cuh:130:5  reduce<base_ops::sum, RV, true>(sum_val, src, sum_val);
+.loc	8 71 17	// reductions.cuh:71:17  accum = op::template op<T>(accum, src[i][0]);
+.loc	7 267 52	// base_ops.cuh:267:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }
+fma.rn.f32 %f81, %f156, %f156, %f80;
+fma.rn.f32 %f82, %f158, %f158, %f81;
+fma.rn.f32 %f83, %f159, %f159, %f82;
+fma.rn.f32 %f84, %f160, %f160, %f83;
+fma.rn.f32 %f85, %f161, %f161, %f84;
+fma.rn.f32 %f86, %f162, %f162, %f85;
+fma.rn.f32 %f87, %f163, %f163, %f86;
+.loc	8 74 9	// reductions.cuh:74:9  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));
+.loc	2 148 5	// util.cuh:148:5  return __shfl_down_sync(mask, f, delta);
+.loc	9 440 9	// sm_30_intrinsics.hpp:440:9  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);
+mov.b32 %r24, %f87;
+mov.u32 %r25, 2;
+mov.u32 %r26, 31;
+mov.u32 %r27, 16;
+mov.u32 %r28, -1;
+shfl.sync.down.b32 %r29|%p12, %r24, %r27, %r26, %r28;
+.loc	9 441 2	// sm_30_intrinsics.hpp:441:2  return __int_as_float(ret);
+mov.b32 %f88, %r29;
+.loc	8 74 9	// reductions.cuh:74:9  if(RV::length > 16) accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 16));
+.loc	7 267 52	// base_ops.cuh:267:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }
+add.f32 %f89, %f87, %f88;
+.loc	8 75 9	// reductions.cuh:75:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));
+.loc	2 148 5	// util.cuh:148:5  return __shfl_down_sync(mask, f, delta);
+.loc	9 440 9	// sm_30_intrinsics.hpp:440:9  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);
+mov.b32 %r30, %f89;
+mov.u32 %r31, 8;
+shfl.sync.down.b32 %r32|%p13, %r30, %r31, %r26, %r28;
+.loc	9 441 2	// sm_30_intrinsics.hpp:441:2  return __int_as_float(ret);
+mov.b32 %f90, %r32;
+.loc	8 75 9	// reductions.cuh:75:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 8));
+.loc	7 267 52	// base_ops.cuh:267:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }
+add.f32 %f91, %f89, %f90;
+.loc	8 76 9	// reductions.cuh:76:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));
+.loc	2 148 5	// util.cuh:148:5  return __shfl_down_sync(mask, f, delta);
+.loc	9 440 9	// sm_30_intrinsics.hpp:440:9  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);
+mov.b32 %r33, %f91;
+mov.u32 %r34, 4;
+shfl.sync.down.b32 %r35|%p14, %r33, %r34, %r26, %r28;
+.loc	9 441 2	// sm_30_intrinsics.hpp:441:2  return __int_as_float(ret);
+mov.b32 %f92, %r35;
+.loc	8 76 9	// reductions.cuh:76:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 4));
+.loc	7 267 52	// base_ops.cuh:267:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }
+add.f32 %f93, %f91, %f92;
+.loc	8 77 9	// reductions.cuh:77:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));
+.loc	2 148 5	// util.cuh:148:5  return __shfl_down_sync(mask, f, delta);
+.loc	9 440 9	// sm_30_intrinsics.hpp:440:9  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);
+mov.b32 %r36, %f93;
+shfl.sync.down.b32 %r37|%p15, %r36, %r25, %r26, %r28;
+.loc	9 441 2	// sm_30_intrinsics.hpp:441:2  return __int_as_float(ret);
+mov.b32 %f94, %r37;
+.loc	8 77 9	// reductions.cuh:77:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 2));
+.loc	7 267 52	// base_ops.cuh:267:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }
+add.f32 %f95, %f93, %f94;
+.loc	8 78 9	// reductions.cuh:78:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));
+.loc	2 148 5	// util.cuh:148:5  return __shfl_down_sync(mask, f, delta);
+.loc	9 440 9	// sm_30_intrinsics.hpp:440:9  ret = __nvvm_shfl_down_sync(mask, __float_as_int(var), delta, c);
+mov.b32 %r38, %f95;
+mov.u32 %r39, 1;
+shfl.sync.down.b32 %r40|%p16, %r38, %r39, %r26, %r28;
+.loc	9 441 2	// sm_30_intrinsics.hpp:441:2  return __int_as_float(ret);
+mov.b32 %f96, %r40;
+.loc	8 78 9	// reductions.cuh:78:9  accum = op::template op<T>(accum, packed_shfl_down_sync(kittens::MASK_ALL, accum, 1));
+.loc	7 267 52	// base_ops.cuh:267:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a+b; }
+add.f32 %f97, %f95, %f96;
+.loc	8 80 9	// reductions.cuh:80:9  dst_accum = packed_shfl_sync(kittens::MASK_ALL, accum, 0);
+.loc	2 186 5	// util.cuh:186:5  return __shfl_sync(mask, f, src);
+.loc	9 422 9	// sm_30_intrinsics.hpp:422:9  ret = __nvvm_shfl_idx_sync(mask, __float_as_int(var), srcLane, c);
+mov.b32 %r41, %f97;
+mov.u32 %r42, 0;
+shfl.sync.idx.b32 %r7|%p1, %r41, %r42, %r26, %r28;
+and.b32 %r8, %r2, 31;
+.loc	1 80 9	// thunderkittens_rmsnorm.cu:80:9  if (laneid() == 0) partial[warpid()] = total;
+setp.ne.s32 %p17, %r8, 0;
+@%p17 bra $L__BB8_21;
+
+shl.b32 %r43, %r3, 2;
+mov.u32 %r44, _ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial;
+add.s32 %r45, %r44, %r43;
+st.shared.u32 [%r45], %r7;
+
+$L__BB8_21:
+.loc	1 81 9	// thunderkittens_rmsnorm.cu:81:9  __syncthreads();
+bar.sync 0;
+.loc	1 84 9	// thunderkittens_rmsnorm.cu:84:9  for (int w = 0; w < Warps; ++w) total += partial[w];
+ld.shared.f32 %f98, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial];
+add.f32 %f99, %f98, 0f00000000;
+ld.shared.f32 %f100, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+4];
+add.f32 %f101, %f99, %f100;
+ld.shared.f32 %f102, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+8];
+add.f32 %f103, %f101, %f102;
+ld.shared.f32 %f104, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+12];
+add.f32 %f105, %f103, %f104;
+ld.shared.f32 %f106, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+16];
+add.f32 %f107, %f105, %f106;
+ld.shared.f32 %f108, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+20];
+add.f32 %f109, %f107, %f108;
+ld.shared.f32 %f110, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+24];
+add.f32 %f111, %f109, %f110;
+ld.shared.f32 %f112, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+28];
+add.f32 %f113, %f111, %f112;
+ld.shared.f32 %f114, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+32];
+add.f32 %f115, %f113, %f114;
+ld.shared.f32 %f116, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+36];
+add.f32 %f117, %f115, %f116;
+ld.shared.f32 %f118, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+40];
+add.f32 %f119, %f117, %f118;
+ld.shared.f32 %f120, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+44];
+add.f32 %f121, %f119, %f120;
+ld.shared.f32 %f122, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+48];
+add.f32 %f123, %f121, %f122;
+ld.shared.f32 %f124, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+52];
+add.f32 %f125, %f123, %f124;
+ld.shared.f32 %f126, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+56];
+add.f32 %f127, %f125, %f126;
+ld.shared.f32 %f128, [_ZZ15retained_kernelILi256ELi16ELb1EEvN7kittens2glIfLi1ELi1ELin1ELin1EJEEES2_S2_E7partial+60];
+add.f32 %f129, %f127, %f128;
+.loc	1 86 5	// thunderkittens_rmsnorm.cu:86:5  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+cvt.rn.f32.s32 %f130, %r5;
+div.rn.f32 %f32, %f129, %f130;
+.loc	1 87 5	// thunderkittens_rmsnorm.cu:87:5  load_vector<Tile>(weights, weight, 0, tile);
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+.loc	3 146 80	// gl.cuh:146:80  template <int C=__c__> __device__ __host__ std::enable_if_t<(C == -1), int> cols() const { return cols_internal; }
+cvt.u32.u64 %r9, %rd13;
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+sub.s32 %r46, %r9, %r4;
+setp.gt.s32 %p18, %r46, 255;
+.loc	1 17 9	// thunderkittens_rmsnorm.cu:17:9  warp::load(values, input, {row, tile});
+.loc	4 69 21	// global_to_register.cuh:69:21  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);
+add.s32 %r47, %r8, %r4;
+cvta.to.global.u64 %rd32, %rd11;
+mul.wide.s32 %rd33, %r47, 4;
+add.s64 %rd6, %rd32, %rd33;
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+@%p18 bra $L__BB8_38;
+bra.uni $L__BB8_22;
+
+$L__BB8_38:
+.loc	4 69 21	// global_to_register.cuh:69:21  dst[w][0] = base_types::convertor<T, U>::convert(src_ptr[w*32 + laneid]);
+.loc	5 553 9	// base_types.cuh:553:9  return (T)u;
+ld.global.f32 %f178, [%rd6];
+ld.global.f32 %f177, [%rd6+128];
+ld.global.f32 %f176, [%rd6+256];
+ld.global.f32 %f175, [%rd6+384];
+ld.global.f32 %f174, [%rd6+512];
+ld.global.f32 %f173, [%rd6+640];
+ld.global.f32 %f172, [%rd6+768];
+ld.global.f32 %f171, [%rd6+896];
+bra.uni $L__BB8_39;
+
+$L__BB8_22:
+.loc	5 0 9	// base_types.cuh:0:9
+add.s32 %r10, %r4, %r8;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p19, %r10, %r9;
+mov.f32 %f177, 0f00000000;
+mov.f32 %f178, %f177;
+@%p19 bra $L__BB8_24;
+
+ld.global.f32 %f178, [%rd6];
+
+$L__BB8_24:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r48, %r10, 32;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p20, %r48, %r9;
+@%p20 bra $L__BB8_26;
+
+ld.global.f32 %f177, [%rd6+128];
+
+$L__BB8_26:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r49, %r10, 64;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p21, %r49, %r9;
+mov.f32 %f175, 0f00000000;
+mov.f32 %f176, %f175;
+@%p21 bra $L__BB8_28;
+
+ld.global.f32 %f176, [%rd6+256];
+
+$L__BB8_28:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r50, %r10, 96;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p22, %r50, %r9;
+@%p22 bra $L__BB8_30;
+
+ld.global.f32 %f175, [%rd6+384];
+
+$L__BB8_30:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r51, %r10, 128;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p23, %r51, %r9;
+mov.f32 %f173, 0f00000000;
+mov.f32 %f174, %f173;
+@%p23 bra $L__BB8_32;
+
+ld.global.f32 %f174, [%rd6+512];
+
+$L__BB8_32:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r52, %r10, 160;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p24, %r52, %r9;
+@%p24 bra $L__BB8_34;
+
+ld.global.f32 %f173, [%rd6+640];
+
+$L__BB8_34:
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+prmt.b32 %r56, %r3, %r8, 8452;
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+or.b32 %r57, %r56, 192;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p25, %r57, %r9;
+mov.f32 %f171, 0f00000000;
+mov.f32 %f172, %f171;
+@%p25 bra $L__BB8_36;
+
+ld.global.f32 %f172, [%rd6+768];
+
+$L__BB8_36:
+.loc	1 22 9	// thunderkittens_rmsnorm.cu:22:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+or.b32 %r62, %r56, 224;
+.loc	1 23 9	// thunderkittens_rmsnorm.cu:23:9  values[j][0] = col < input.cols() ? input.raw_ptr[size_t(row) * input.cols() + col] : 0.f;
+setp.ge.s32 %p26, %r62, %r9;
+@%p26 bra $L__BB8_39;
+
+ld.global.f32 %f171, [%rd6+896];
+
+$L__BB8_39:
+.loc	1 86 5	// thunderkittens_rmsnorm.cu:86:5  const float inv_rms = rsqrtf(total / x.cols() + kEps);
+add.f32 %f139, %f32, 0f358637BD;
+rsqrt.approx.f32 %f140, %f139;
+.loc	1 88 5	// thunderkittens_rmsnorm.cu:88:5  warp::mul(values, values, inv_rms);
+.loc	6 360 5	// maps.cuh:360:5  bin_op<base_ops::mul, T>(dst, lhs, rhs);
+.loc	6 60 13	// maps.cuh:60:13  dst[i][j] = op::template op<typename T::dtype>(src[i][j], param);
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f141, %f140, %f156;
+.loc	1 89 5	// thunderkittens_rmsnorm.cu:89:5  warp::mul(values, values, weights);
+.loc	6 360 5	// maps.cuh:360:5  bin_op<base_ops::mul, T>(dst, lhs, rhs);
+.loc	6 41 13	// maps.cuh:41:13  dst[i][j] = op::template op<typename T::dtype>(lhs[i][j], rhs[i][j]);
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f64, %f141, %f178;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f142, %f140, %f157;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f65, %f142, %f177;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f143, %f140, %f158;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f66, %f143, %f176;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f144, %f140, %f159;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f67, %f144, %f175;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f145, %f140, %f160;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f68, %f145, %f174;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f146, %f140, %f161;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f69, %f146, %f173;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f147, %f140, %f162;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f70, %f147, %f172;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f148, %f140, %f163;
+.loc	7 319 52	// base_ops.cuh:319:52  template<typename T> static __device__ inline T op(const T &a, const T &b) { return a*b; }
+mul.f32 %f71, %f148, %f171;
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+shl.b32 %r64, %r2, 3;
+.loc	2 56 31	// util.cuh:56:31  __device__ __forceinline__ int warpid() { return threadIdx.x >> 5; }
+and.b32 %r65, %r64, -256;
+.loc	1 90 5	// thunderkittens_rmsnorm.cu:90:5  store_vector<Tile>(out, values, row, tile);
+.loc	1 29 5	// thunderkittens_rmsnorm.cu:29:5  if (out.cols() - tile * Tile >= Tile) {
+.loc	3 146 80	// gl.cuh:146:80  template <int C=__c__> __device__ __host__ std::enable_if_t<(C == -1), int> cols() const { return cols_internal; }
+cvt.u32.u64 %r11, %rd16;
+.loc	1 29 5	// thunderkittens_rmsnorm.cu:29:5  if (out.cols() - tile * Tile >= Tile) {
+sub.s32 %r66, %r11, %r65;
+setp.gt.s32 %p27, %r66, 255;
+@%p27 bra $L__BB8_56;
+bra.uni $L__BB8_40;
+
+$L__BB8_56:
+.loc	1 30 9	// thunderkittens_rmsnorm.cu:30:9  warp::store(out, values, {row, tile});
+.loc	4 95 9	// global_to_register.cuh:95:9  U *dst_ptr = (U*)&dst[(idx.template unit_coord<-1, 3>())];
+.loc	3 175 9	// gl.cuh:175:9  return raw_ptr[(((size_t)idx.b*depth() + idx.d)*rows() + idx.r)*cols() + idx.c];
+cvt.s64.s32 %rd40, %r1;
+cvt.s64.s32 %rd41, %rd16;
+mul.lo.s64 %rd42, %rd41, %rd40;
+cvt.s64.s32 %rd43, %r65;
+add.s64 %rd44, %rd42, %rd43;
+.loc	4 129 21	// global_to_register.cuh:129:21  dst_ptr[w*32 + laneid] = base_types::convertor<U, T>::convert(src[w][0]);
+cvt.u64.u32 %rd45, %r8;
+add.s64 %rd46, %rd44, %rd45;
+shl.b64 %rd47, %rd46, 2;
+add.s64 %rd48, %rd2, %rd47;
+st.global.f32 [%rd48], %f64;
+st.global.f32 [%rd48+128], %f65;
+st.global.f32 [%rd48+256], %f66;
+st.global.f32 [%rd48+384], %f67;
+st.global.f32 [%rd48+512], %f68;
+st.global.f32 [%rd48+640], %f69;
+st.global.f32 [%rd48+768], %f70;
+st.global.f32 [%rd48+896], %f71;
+bra.uni $L__BB8_57;
+
+$L__BB8_40:
+.loc	1 16 5	// thunderkittens_rmsnorm.cu:16:5  if (input.cols() - tile * Tile >= Tile) {
+prmt.b32 %r12, %r3, %r8, 8452;
+.loc	1 70 5	// thunderkittens_rmsnorm.cu:70:5  const int row = Cooperative ? blockIdx.x : blockIdx.x * Warps + warpid();
+cvt.s64.s32 %rd34, %r1;
+cvt.s64.s32 %rd35, %rd16;
+mul.lo.s64 %rd36, %rd35, %rd34;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p28, %r12, %r11;
+cvt.s64.s32 %rd37, %r12;
+add.s64 %rd38, %rd36, %rd37;
+shl.b64 %rd39, %rd38, 2;
+add.s64 %rd7, %rd2, %rd39;
+@%p28 bra $L__BB8_42;
+
+st.global.f32 [%rd7], %f64;
+
+$L__BB8_42:
+.loc	1 35 9	// thunderkittens_rmsnorm.cu:35:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r71, %r12, 32;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p29, %r71, %r11;
+@%p29 bra $L__BB8_44;
+
+st.global.f32 [%rd7+128], %f65;
+
+$L__BB8_44:
+.loc	1 35 9	// thunderkittens_rmsnorm.cu:35:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r72, %r12, 64;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p30, %r72, %r11;
+@%p30 bra $L__BB8_46;
+
+st.global.f32 [%rd7+256], %f66;
+
+$L__BB8_46:
+.loc	1 35 9	// thunderkittens_rmsnorm.cu:35:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r73, %r12, 96;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p31, %r73, %r11;
+@%p31 bra $L__BB8_48;
+
+st.global.f32 [%rd7+384], %f67;
+
+$L__BB8_48:
+.loc	1 35 9	// thunderkittens_rmsnorm.cu:35:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r74, %r12, 128;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p32, %r74, %r11;
+@%p32 bra $L__BB8_50;
+
+st.global.f32 [%rd7+512], %f68;
+
+$L__BB8_50:
+.loc	1 35 9	// thunderkittens_rmsnorm.cu:35:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r75, %r12, 160;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p33, %r75, %r11;
+@%p33 bra $L__BB8_52;
+
+st.global.f32 [%rd7+640], %f69;
+
+$L__BB8_52:
+.loc	1 35 9	// thunderkittens_rmsnorm.cu:35:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r76, %r12, 192;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p34, %r76, %r11;
+@%p34 bra $L__BB8_54;
+
+st.global.f32 [%rd7+768], %f70;
+
+$L__BB8_54:
+.loc	1 35 9	// thunderkittens_rmsnorm.cu:35:9  const int col = tile * Tile + j * WARP_THREADS + laneid();
+add.s32 %r77, %r12, 224;
+.loc	1 36 9	// thunderkittens_rmsnorm.cu:36:9  if (col < out.cols()) out.raw_ptr[size_t(row) * out.cols() + col] = values[j][0];
+setp.ge.s32 %p35, %r77, %r11;
+@%p35 bra $L__BB8_57;
+
+st.global.f32 [%rd7+896], %f71;
+
+$L__BB8_57:
+.loc	1 91 1	// thunderkittens_rmsnorm.cu:91:1  }
+ret;
+
+}
+//
+.file	1 "02-rmsnorm/sinfillo/thunderkittens_rmsnorm.cu"
+.file	2 "third_party/ThunderKittens/include/common/util.cuh"
+.file	3 "third_party/ThunderKittens/include/types/global/gl.cuh"
+.file	4 "third_party/ThunderKittens/include/ops/group/memory/vec/global_to_register.cuh"
+.file	5 "third_party/ThunderKittens/include/common/base_types.cuh"
+.file	6 "third_party/ThunderKittens/include/ops/group/register/vec/maps.cuh"
+.file	7 "third_party/ThunderKittens/include/common/base_ops.cuh"
+.file	8 "third_party/ThunderKittens/include/ops/group/register/vec/reductions.cuh"
+.file	9 "/usr/local/cuda-12.9/include/sm_30_intrinsics.hpp"

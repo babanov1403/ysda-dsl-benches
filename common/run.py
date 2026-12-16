@@ -133,12 +133,12 @@ def autotunable(configs, key=None):
     return decorate
 
 
-def _triton(kernel, grid, extra_args=lambda *tensors: (), **constants):
+def _triton(kernel, grid, extra_args=lambda *tensors: (), *, allocate_output=None, **constants):
     last = None
 
     def call(*inputs):
         nonlocal last
-        out = torch.empty_like(inputs[0])
+        out = torch.empty_like(inputs[0]) if allocate_output is None else allocate_output(*inputs)
         last = kernel[grid](*inputs, out, *extra_args(*inputs, out), **constants)
         return out
 
@@ -192,14 +192,14 @@ def _cute(selected, **options):
     return selected(**options)
 
 
-def _tilelang(kernel, specialize=None, name="tilelang", *, prepare=None):
+def _tilelang(kernel, specialize=None, name="tilelang", *, allocate_output=None):
     # With no separate specializer, kernel itself maps inputs to a JITKernel.
     last = None
 
     def call(*inputs):
         nonlocal last
+        out = torch.empty_like(inputs[0]) if allocate_output is None else allocate_output(*inputs)
         compiled = kernel(*inputs) if specialize is None else specialize(kernel, *inputs)
-        out = torch.empty_like(inputs[0]) if prepare is None else prepare(*inputs)
         compiled(*inputs, out)
         last = compiled
         return out
@@ -246,7 +246,10 @@ BACKENDS = {"torch": _torch, "torch_compile": _torch_compile, "triton": _triton,
 
 
 def make_runner(backend, kernel, **options):
-    """Returns fn(*inputs) -> output, with fn.asm() -> {name: {"ptx", "sass"}} after a call."""
+    """Returns fn(*inputs) -> output, with fn.asm() -> {name: {"ptx", "sass"}} after a call.
+
+    Triton and TileLang accept an allocate_output(*inputs) callback for custom output shapes or layouts.
+    """
     call, asm = BACKENDS[backend](kernel, **options)
 
     def runner(*inputs):
