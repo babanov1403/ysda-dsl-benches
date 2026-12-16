@@ -2,6 +2,7 @@
 
 import cutlass
 import cutlass.cute as cute
+from cuda.bindings import driver as cuda
 from quack.autotuner import AutotuneConfig
 
 from common.run import autotunable
@@ -106,10 +107,11 @@ def softmax_wide(
     x: cute.Tensor,
     out: cute.Tensor,
     threads_per_block: cutlass.Constexpr = 256,
+    stream: cuda.CUstream = cuda.CUstream(0),
 ):
     """Обычный softmax в три прохода по входу: max, sum(exp), затем output."""
     _softmax_wide_kernel(x, out, threads_per_block).launch(
-        grid=(x.shape[0], 1, 1), block=(threads_per_block, 1, 1)
+        grid=(x.shape[0], 1, 1), block=(threads_per_block, 1, 1), stream=stream
     )
 
 
@@ -119,8 +121,9 @@ def softmax_online(
     x: cute.Tensor,
     out: cute.Tensor,
     threads_per_block: cutlass.Constexpr = 256,
+    stream: cuda.CUstream = cuda.CUstream(0),
 ):
     """Потоковый softmax со стабильными текущими максимумом и знаменателем."""
     _softmax_online_kernel(x, out, threads_per_block).launch(
-        grid=(x.shape[0], 1, 1), block=(threads_per_block, 1, 1)
+        grid=(x.shape[0], 1, 1), block=(threads_per_block, 1, 1), stream=stream
     )

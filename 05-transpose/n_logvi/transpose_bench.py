@@ -9,8 +9,9 @@ import triton
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for directory in (ROOT, ROOT / "06-matmul" / "n_logvi"):
+    if str(directory) not in sys.path:
+        sys.path.insert(0, str(directory))
 
 from common.asm import dump_asm
 from common.inputs import make_inputs
@@ -46,11 +47,9 @@ def _checked(runner, *, cute_backend=False):
         if x.numel() == 0:
             return x.new_empty((x.shape[1], x.shape[0]))
         with torch.cuda.device(x.device):
-            # Общий CuTe adapter не передаёт stream аргумент в JIT wrapper.
-            # Не позволяем ему молча работать в другой очереди.
+            # Личный CuTeRunner передаёт current stream явно; проверяем
+            # обещанное from_dlpack выравнивание базового адреса.
             if cute_backend:
-                if torch.cuda.current_stream() != torch.cuda.default_stream():
-                    raise ValueError("Эти CuTe-примеры запускаются только в default stream")
                 if x.data_ptr() % 16:
                     raise ValueError("CuTe adapter требует выравнивание входа на 16 байт")
             # common выделяет storage формы входа: kernel пишет туда flat transpose,
@@ -68,33 +67,62 @@ def build_implementations(backends=("torch", "torch_compile", "cuda", "triton", 
         if backend in ("torch", "torch_compile"):
             impls[backend] = _checked(make_runner(backend, reference))
         elif backend == "cuda":
-            for variant in ("naive", "shared", "swizzled"):
-                impls[f"cuda_{variant}"] = _checked(make_runner(
-                    "cuda", HERE / "cuda_transpose.cu", entry=f"transpose_{variant}"))
+            for variant in ("naive", "shared_conflicting", "padding", "swizzled"):
+                impls[f"cuda_{variant}"] = _checked(
+                    make_runner("cuda", HERE / "cuda_transpose.cu", entry=f"transpose_{variant}")
+                )
         elif backend == "triton":
             kernels = _module("triton_transpose")
             extra = lambda x, out: (x.shape[0], x.shape[1])
-            impls["triton_naive"] = _checked(make_runner(
-                "triton", kernels.transpose_naive_kernel,
-                grid=lambda meta: (triton.cdiv(meta["rows"] * meta["cols"], meta["BLOCK_SIZE"]),),
-                extra_args=extra, BLOCK_SIZE=THREADS_PER_BLOCK, num_warps=4))
-            impls["triton_tiled"] = _checked(make_runner(
-                "triton", kernels.transpose_tiled_kernel,
-                grid=lambda meta: (triton.cdiv(meta["rows"], meta["TILE"]),
-                                   triton.cdiv(meta["cols"], meta["TILE"])),
-                extra_args=extra, TILE=TILE_SIDE, num_warps=4))
-            for label, swizzled in (("plain", False), ("swizzled", True)):
-                impls[f"triton_shared_{label}_gluon"] = _checked(make_runner(
-                    "triton", kernels.transpose_shared_kernel,
-                    grid=lambda meta: (triton.cdiv(meta["rows"], meta["TILE"]),
-                                       triton.cdiv(meta["cols"], meta["TILE"])),
-                    extra_args=extra, TILE=TILE_SIDE, SWIZZLED=swizzled, num_warps=4))
+            impls["triton_naive"] = _checked(
+                make_runner(
+                    "triton",
+                    kernels.transpose_naive_kernel,
+                    grid=lambda meta: (
+                        triton.cdiv(meta["rows"] * meta["cols"], meta["BLOCK_SIZE"]),
+                    ),
+                    extra_args=extra,
+                    BLOCK_SIZE=THREADS_PER_BLOCK,
+                    num_warps=4,
+                )
+            )
+            impls["triton_tiled"] = _checked(
+                make_runner(
+                    "triton",
+                    kernels.transpose_tiled_kernel,
+                    grid=lambda meta: (
+                        triton.cdiv(meta["rows"], meta["TILE"]),
+                        triton.cdiv(meta["cols"], meta["TILE"]),
+                    ),
+                    extra_args=extra,
+                    TILE=TILE_SIDE,
+                    num_warps=4,
+                )
+            )
+            for label, shared_kind in (("plain", 0), ("padding", 1), ("swizzled", 2)):
+                impls[f"triton_shared_{label}_gluon"] = _checked(
+                    make_runner(
+                        "triton",
+                        kernels.transpose_shared_kernel,
+                        grid=lambda meta: (
+                            triton.cdiv(meta["rows"], meta["TILE"]),
+                            triton.cdiv(meta["cols"], meta["TILE"]),
+                        ),
+                        extra_args=extra,
+                        TILE=TILE_SIDE,
+                        SHARED_KIND=shared_kind,
+                        num_warps=4,
+                    )
+                )
         elif backend == "cute":
             kernels = _module("cute_transpose")
-            for variant in ("naive", "shared", "swizzled"):
-                impls[f"cute_{variant}"] = _checked(make_runner(
-                    "cute", getattr(kernels, f"transpose_{variant}")(autotune=False)),
-                    cute_backend=True)
+            from h100_tools import CuTeRunner
+
+            for variant in ("naive", "shared", "padding", "swizzled"):
+                impls[f"cute_{variant}"] = _checked(
+                    CuTeRunner(getattr(kernels, f"transpose_{variant}")(autotune=False)),
+                    cute_backend=True,
+                )
         else:
             raise ValueError(f"Неизвестный backend: {backend}")
     return impls
@@ -119,9 +147,28 @@ def check_implementations(impls, device="cuda"):
 
 def export_asm(impls, shape=(512, 512), device="cuda", directory=None):
     (x,) = make_inputs(shape, device=device)
-    directory = Path(directory) if directory is not None else HERE / "asm"
+    directory = Path(directory) if directory is not None else HERE / ".artifacts" / "asm"
     for name, run in impls.items():
         run(x)  # .asm() у JIT runners относится к последнему запуску.
         torch.cuda.synchronize(device)
         dump_asm(run.asm(), directory / name)
+    # common._triton exposes PTX/SASS via runner.asm(), but not the compiled
+    # object. Compile this ordinary-Triton specialization once more to retain
+    # TTIR/TTGIR/LLIR alongside its final PTX/SASS for the swizzle study.
+    if "triton_tiled" in impls:
+        from h100_tools import dump_compiled
+
+        kernels = _module("triton_transpose")
+        out = torch.empty_like(x)
+        compiled = kernels.transpose_tiled_kernel.run(
+            x,
+            out,
+            x.shape[0],
+            x.shape[1],
+            grid=(triton.cdiv(x.shape[0], TILE_SIDE), triton.cdiv(x.shape[1], TILE_SIDE)),
+            warmup=True,
+            TILE=TILE_SIDE,
+            num_warps=4,
+        )
+        dump_compiled(compiled, directory / "triton_tiled_ir")
     print(f"PTX/SASS: {directory}; выбранная форма: {shape}")

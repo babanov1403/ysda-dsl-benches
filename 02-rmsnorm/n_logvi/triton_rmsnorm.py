@@ -23,7 +23,7 @@ def rmsnorm_kernel(x_ptr, w_ptr, out_ptr, n, eps, BLOCK_SIZE: tl.constexpr = 256
 
     sum_of_squares = tl.zeros([BLOCK_SIZE], dtype=tl.float32)
     for slice_start in tl.range(0, n, BLOCK_SIZE):
-        offsets = slice_start + tl.arange(BLOCK_SIZE)
+        offsets = slice_start + tl.arange(0, BLOCK_SIZE)
         mask = offsets < n
         x = tl.load(x_ptr + offsets, mask, other=0)
         sum_of_squares += x * x
@@ -32,7 +32,7 @@ def rmsnorm_kernel(x_ptr, w_ptr, out_ptr, n, eps, BLOCK_SIZE: tl.constexpr = 256
     inv_rms = tl.rsqrt(total_sum / n + eps)
 
     for slice_start in tl.range(0, n, BLOCK_SIZE):
-        offsets = slice_start + tl.arange(BLOCK_SIZE)
+        offsets = slice_start + tl.arange(0, BLOCK_SIZE)
         mask = offsets < n
         x = tl.load(x_ptr + offsets, mask)
         w = tl.load(w_ptr + offsets, mask)

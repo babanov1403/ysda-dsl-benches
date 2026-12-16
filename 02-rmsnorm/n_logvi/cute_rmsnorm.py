@@ -1,5 +1,6 @@
 import cutlass
 import cutlass.cute as cute
+from cuda.bindings import driver as cuda
 from cutlass.memory import SmemAllocator
 from quack.autotuner import AutotuneConfig
 
@@ -76,6 +77,7 @@ def rmsnorm(
     out: cute.Tensor,
     threads_per_block: cutlass.Constexpr = 256,
     eps: cutlass.Constexpr = EPS,
+    stream: cuda.CUstream = cuda.CUstream(0),
 ):
 
     assert len(x.shape) == 2 and len(out.shape) == 2, "x/out must be matrices"
@@ -101,4 +103,5 @@ def rmsnorm(
         grid=(x.shape[0], 1, 1),
         block=(threads_per_block, 1, 1),
         smem=shared_bytes,
+        stream=stream,
     )

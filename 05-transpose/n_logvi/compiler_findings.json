@@ -1,0 +1,33 @@
+{
+  "subject": "ordinary Triton tl.trans automatic shared-memory swizzle",
+  "compiler": {
+    "project": "triton-lang/triton",
+    "tag": "v3.8.0",
+    "commit": "c01b6774b1865984607d89d89d3a10833de92037",
+    "target": "cuda:90"
+  },
+  "observed_specialization": {
+    "kernel": "transpose_tiled_kernel",
+    "shape": [512, 512],
+    "tile": 32,
+    "dtype": "fp32",
+    "artifact": ".artifacts/asm/triton_tiled_ir/",
+    "ttgir_evidence": "tt.trans followed by ttg.convert_layout",
+    "ptx_evidence": "extern shared memory; st.shared/ld.shared; xor.b32 address calculations"
+  },
+  "lowering": {
+    "decision": "cvtNeedsSharedMemory(srcTy, dstTy) is true when the conversion is neither a register reorder nor a supported warp-shuffle conversion.",
+    "nvidia_path": "third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ConvertLayoutOpToLLVM.cpp: ConvertLayoutOpConversion calls transferWithinBlockSwizzling when !cvtAlwaysUseWarpShuffle(op) && cvtNeedsSharedMemory(...).",
+    "scratch_allocation": "third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/Allocation.cpp says 'In cuda we always swizzle' and sizes the ConvertLayout scratch with getNumScratchElemsSwizzledCvt.",
+    "layout_builder": "lib/Tools/GenericSwizzling.cpp: optimalSwizzlingLdSt computes a vector basis via getVecBasisLdSt, gets target shared ld/st tiles, then calls optimalSwizzling.",
+    "selection_rule": "getVecBasisLdSt starts from register bases common to source and destination, caps them at log2(128/bitwidth), then tries to fill one 32-bit bank with compatible warp bases without conflicts. optimalSwizzling constructs vector, bank, segment and block bases; bank-basis count is min(log2((numBanks*32)/(vector_width_bits)), remaining non-block tensor bits).",
+    "important_limit": "This is an algorithmic layout construction, not a fixed user-visible max_phase/per_phase rule. Exact XOR constants depend on source/destination linear layouts, element bitwidth, bank count, target ld/st tiles, and vectorization basis."
+  },
+  "sources": [
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Analysis/Utility.cpp#L1324-L1327",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/ConvertLayoutOpToLLVM.cpp#L43-L59",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/third_party/nvidia/lib/TritonNVIDIAGPUToLLVM/Allocation.cpp#L72-L79",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Tools/GenericSwizzling.cpp#L424-L600",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Conversion/TritonGPUToLLVM/ConvertLayoutOpToLLVM.cpp#L170-L192"
+  ]
+}

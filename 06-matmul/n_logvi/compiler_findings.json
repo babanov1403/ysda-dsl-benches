@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-16",
+  "triton_version": "3.8.0",
+  "triton_commit": "c01b6774b1865984607d89d89d3a10833de92037",
+  "target": "H100 SM90",
+  "mma_selection": {
+    "pass": "tritongpu-accelerate-matmul / AccelerateMatmul.cpp",
+    "hardware_preference": "computeCapability 90..99 -> versionsSupported={3,2}; first supportMMA true wins",
+    "mma_v3_checks": "not disabled; K >=256/input_bitwidth; rank2; numWarps multiple4; CTA M multiple64; CTA N multiple8; supported operand types; additional precision/type checks",
+    "rewrite": "MMA v3 -> shared MMA operands + WarpGroupDotOp; lower NVIDIA MMA to WGMMA PTX",
+    "evidence": "FP16 dot emits wgmma.mma_async even with ordinary tl.load, not only TMA. FP32 ieee case emits no mma/wgmma."
+  },
+  "pipeline": {
+    "driver": "make_ttgir: assign_latencies -> schedule_loops -> pipeline",
+    "load_selection": "AssignLatencies loadOpsToIndirectionLevel walks backwards from dot operands A/B, filters whether pipelining beneficial; explicit loop num_stages may include other loads",
+    "stage_distance": "loadLatency=(numStages-1)/(maxIndirectionLevel+1); loads with indirection>=numStages-1 removed",
+    "lowering": "SoftwarePipeliner lowers/expands loops, pipelineWgmma and updateWaits; final instructions depend on legal copy patterns and schedule",
+    "evidence": "Same FP16 GEMM64x64x32: stages1 cp_async0/shared16384, stages2 cp_async14/shared16384, stages3 cp_async20/shared24576; stages not a promise of exactly N independent prefetched tiles."
+  },
+  "warp_specialization": {
+    "pointer_kernel": "warp_specialize=True in tested pointer tl.range failed NVGPUWarpSpecialization in this release",
+    "descriptor_kernel": "same option on host TensorDescriptor TMA path passed correctness and emits ttg.warp_specialize plus WGMMA",
+    "resource_effect": "requested4 -> metadata12warps; n_regs59->168; shared24600->57504; tested sizes slower despite legal specialization",
+    "warning": "Per-thread n_regs for warp-specialized kernels does not by itself determine occupancy: register redistribution and separate partition budgets may apply."
+  },
+  "sources": [
+    "https://github.com/triton-lang/triton/blob/v3.8.0/third_party/nvidia/backend/compiler.py#L261-L330",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Dialect/TritonGPU/Transforms/AccelerateMatmul.cpp#L42-L83",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Analysis/Utility.cpp#L1209-L1242",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Dialect/TritonGPU/Transforms/Pipeliner/AssignLatencies.cpp#L60-L85",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Dialect/TritonGPU/Transforms/Pipeliner/AssignLatencies.cpp#L280-L358",
+    "https://github.com/triton-lang/triton/blob/v3.8.0/lib/Dialect/TritonGPU/Transforms/Pipeliner/SoftwarePipeliner.cpp#L168-L224"
+  ]
+}

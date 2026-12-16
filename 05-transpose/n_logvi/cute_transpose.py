@@ -7,6 +7,7 @@
 
 import cutlass
 import cutlass.cute as cute
+from cuda.bindings import driver as cuda
 from quack.autotuner import AutotuneConfig
 
 from common.run import autotunable
@@ -37,6 +38,7 @@ def _transpose_shared_kernel(
     out: cute.Tensor,
     tile_dim: cutlass.Constexpr,
     block_rows: cutlass.Constexpr,
+    padded: cutlass.Constexpr,
     swizzled: cutlass.Constexpr,
 ):
     tx, ty, _ = cute.arch.thread_idx()
@@ -48,9 +50,11 @@ def _transpose_shared_kernel(
 
     # Физическая XOR-раскладка колонок убирает типичный bank conflict 32x32
     # при транспонировании. Логические координаты не меняются.
-    tile = cutlass.Array(
-        cutlass.Float32, (tile_dim * tile_dim,), space=cutlass.AddressSpace.smem
-    )
+    # ``padded`` selects physical row stride 33 while logical coordinates stay
+    # 32x32.  Keep it separate from the XOR case so generated addresses can be
+    # inspected as distinct padding vs bit-xor mechanisms.
+    stride = tile_dim + 1 if cutlass.const_expr(padded) else tile_dim
+    tile = cutlass.Array(cutlass.Float32, (tile_dim * stride,), space=cutlass.AddressSpace.smem)
     for local_row in cutlass.range(ty, tile_dim, block_rows):
         row = row0 + local_row
         col = col0 + tx
@@ -58,7 +62,7 @@ def _transpose_shared_kernel(
             physical_col = tx
             if cutlass.const_expr(swizzled):
                 physical_col = tx ^ (local_row & (tile_dim - 1))
-            tile[local_row * tile_dim + physical_col] = x[row, col]
+            tile[local_row * stride + physical_col] = x[row, col]
 
     cute.arch.sync_threads()
 
@@ -71,7 +75,7 @@ def _transpose_shared_kernel(
             if cutlass.const_expr(swizzled):
                 physical_col = local_col ^ (tx & (tile_dim - 1))
             cutlass.make_array_view(out)[col * rows + row] = (
-                tile[tx * tile_dim + physical_col]
+                tile[tx * stride + physical_col]
             )
 
 
@@ -80,12 +84,14 @@ def _transpose_shared_kernel(
 def transpose_naive(
     x: cute.Tensor,
     out: cute.Tensor,
+    stream: cuda.CUstream = cuda.CUstream(0),
     threads_per_block: cutlass.Constexpr = 256,
 ):
     """Одно coalesced-чтение на элемент; записи имеют шаг M."""
     _transpose_naive_kernel(x, out, threads_per_block).launch(
         grid=(cute.ceil_div(x.shape[0] * x.shape[1], threads_per_block), 1, 1),
         block=(threads_per_block, 1, 1),
+        stream=stream,
     )
 
 
@@ -94,13 +100,15 @@ def transpose_naive(
 def transpose_shared(
     x: cute.Tensor,
     out: cute.Tensor,
+    stream: cuda.CUstream = cuda.CUstream(0),
     tile_dim: cutlass.Constexpr = 32,
     block_rows: cutlass.Constexpr = 8,
 ):
     """Блочный transpose через shared memory, включая хвосты нечётных форм."""
-    _transpose_shared_kernel(x, out, tile_dim, block_rows, False).launch(
+    _transpose_shared_kernel(x, out, tile_dim, block_rows, False, False).launch(
         grid=(cute.ceil_div(x.shape[1], tile_dim), cute.ceil_div(x.shape[0], tile_dim), 1),
         block=(tile_dim, block_rows, 1),
+        stream=stream,
     )
 
 
@@ -109,11 +117,30 @@ def transpose_shared(
 def transpose_swizzled(
     x: cute.Tensor,
     out: cute.Tensor,
+    stream: cuda.CUstream = cuda.CUstream(0),
     tile_dim: cutlass.Constexpr = 32,
     block_rows: cutlass.Constexpr = 8,
 ):
     """Блочный transpose с XOR-раскладкой банков shared memory."""
-    _transpose_shared_kernel(x, out, tile_dim, block_rows, True).launch(
+    _transpose_shared_kernel(x, out, tile_dim, block_rows, False, True).launch(
         grid=(cute.ceil_div(x.shape[1], tile_dim), cute.ceil_div(x.shape[0], tile_dim), 1),
         block=(tile_dim, block_rows, 1),
+        stream=stream,
+    )
+
+
+@autotunable(configs=[AutotuneConfig()])
+@cute.jit
+def transpose_padding(
+    x: cute.Tensor,
+    out: cute.Tensor,
+    stream: cuda.CUstream = cuda.CUstream(0),
+    tile_dim: cutlass.Constexpr = 32,
+    block_rows: cutlass.Constexpr = 8,
+):
+    """Plain logical tile with physical shared-memory stride 33."""
+    _transpose_shared_kernel(x, out, tile_dim, block_rows, True, False).launch(
+        grid=(cute.ceil_div(x.shape[1], tile_dim), cute.ceil_div(x.shape[0], tile_dim), 1),
+        block=(tile_dim, block_rows, 1),
+        stream=stream,
     )

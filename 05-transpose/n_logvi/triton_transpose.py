@@ -26,6 +26,12 @@ _SHARED_SWIZZLED_LAYOUT = gl.SwizzledSharedLayout(vec=1, per_phase=1, max_phase=
 # max_phase=1: XOR-маска всегда нулевая. Получается обычный row-major
 # shared tile 32x32: без padding и без перестановки физических адресов.
 _SHARED_PLAIN_LAYOUT = gl.SwizzledSharedLayout(vec=1, per_phase=1, max_phase=1, order=[1, 0])
+# Identity mapping in row-major order, plus one element after each logical row:
+# offset = row * 33 + col.  PaddedSharedLayout makes this address transform
+# explicit in Gluon IR, unlike an implicit physical shape change.
+_SHARED_PADDING_LAYOUT = gl.PaddedSharedLayout.with_identity_for(
+    [[32, 1]], [32, 32], [1, 0]
+)
 
 
 @triton.jit
@@ -89,15 +95,16 @@ def transpose_shared_kernel(
     rows,
     cols,
     TILE: gl.constexpr = 32,
-    SWIZZLED: gl.constexpr = True,
+    SHARED_KIND: gl.constexpr = 2,
 ):
     """Transpose через явно выделенную plain или swizzled shared memory.
 
     Входной layout даёт каждому warp непрерывные столбцы при чтении. После
     перестановки shared descriptor имеет оси ``(col, row)``; такой же blocked
     layout даёт warp непрерывные элементы по ``row`` при глобальной записи.
-    SWIZZLED=False задаёт обычный row-major tile без padding; True включает
-    XOR-swizzle. После CTA barrier descriptor читается с переставленными осями;
+    SHARED_KIND=0 задаёт обычный row-major tile без padding; 1 задаёт
+    PaddedSharedLayout (physical stride 33); 2 включает XOR-swizzle. После CTA
+    barrier descriptor читается с переставленными осями;
     в отличие от ``transpose_tiled_kernel`` shared-memory стратегия задана явно.
 
     Grid: ``(triton.cdiv(rows, TILE), triton.cdiv(cols, TILE))``; launch with
@@ -110,7 +117,10 @@ def transpose_shared_kernel(
     x_offsets = gl.expand_dims(row, 1) * cols + gl.expand_dims(col, 0)
     values = gl.load(x_ptr + x_offsets, mask=load_mask, other=0.0)
 
-    layout: gl.constexpr = _SHARED_SWIZZLED_LAYOUT if SWIZZLED else _SHARED_PLAIN_LAYOUT
+    layout: gl.constexpr = (
+        _SHARED_PADDING_LAYOUT if SHARED_KIND == 1 else
+        (_SHARED_SWIZZLED_LAYOUT if SHARED_KIND == 2 else _SHARED_PLAIN_LAYOUT)
+    )
     shared = gl.allocate_shared_memory(gl.float32, [TILE, TILE], layout)
     shared.store(values)
     gl.barrier()

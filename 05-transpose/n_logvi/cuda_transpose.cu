@@ -30,7 +30,31 @@ __global__ void transpose_naive_kernel(const float *__restrict__ input,
 }
 
 template <int TileSide>
-__global__ void transpose_shared_kernel(const float *__restrict__ input,
+__global__ void transpose_shared_conflicting_kernel(const float *__restrict__ input,
+                                                    float *__restrict__ output,
+                                                    int64_t rows, int64_t cols) {
+  // Deliberately plain 32x32 row-major shared tile.  The transpose read has a
+  // stride of 32 floats, so a warp maps all lanes to one 4-byte bank.
+  __shared__ float tile[TileSide][TileSide];
+  const int tx = threadIdx.x;
+  const int ty = threadIdx.y;
+  const int64_t input_col = static_cast<int64_t>(blockIdx.x) * TileSide + tx;
+  for (int local_row = ty; local_row < TileSide; local_row += blockDim.y) {
+    const int64_t row = static_cast<int64_t>(blockIdx.y) * TileSide + local_row;
+    if (row < rows && input_col < cols)
+      tile[local_row][tx] = input[row * cols + input_col];
+  }
+  __syncthreads();
+  for (int local_col = ty; local_col < TileSide; local_col += blockDim.y) {
+    const int64_t output_row = static_cast<int64_t>(blockIdx.x) * TileSide + local_col;
+    const int64_t output_col = static_cast<int64_t>(blockIdx.y) * TileSide + tx;
+    if (output_row < cols && output_col < rows)
+      output[output_row * rows + output_col] = tile[tx][local_col];
+  }
+}
+
+template <int TileSide>
+__global__ void transpose_padding_kernel(const float *__restrict__ input,
                                         float *__restrict__ output,
                                         int64_t rows, int64_t cols) {
   // Дополнительный столбец меняет шаг строк shared memory и убирает bank
@@ -111,7 +135,7 @@ torch::Tensor transpose_naive(torch::Tensor x) {
   return output;
 }
 
-torch::Tensor transpose_shared(torch::Tensor x) {
+torch::Tensor transpose_shared_conflicting(torch::Tensor x) {
   check_input(x);
   c10::cuda::CUDAGuard guard(x.device());
   auto output = torch::empty({x.size(1), x.size(0)}, x.options());
@@ -124,7 +148,27 @@ torch::Tensor transpose_shared(torch::Tensor x) {
   const dim3 blocks(
       static_cast<unsigned int>((cols + kTileSide - 1) / kTileSide),
       static_cast<unsigned int>((rows + kTileSide - 1) / kTileSide));
-  transpose_shared_kernel<kTileSide>
+  transpose_shared_conflicting_kernel<kTileSide>
+      <<<blocks, threads, 0, c10::cuda::getCurrentCUDAStream()>>>(
+          x.data_ptr<float>(), output.data_ptr<float>(), rows, cols);
+  C10_CUDA_KERNEL_LAUNCH_CHECK();
+  return output;
+}
+
+torch::Tensor transpose_padding(torch::Tensor x) {
+  check_input(x);
+  c10::cuda::CUDAGuard guard(x.device());
+  auto output = torch::empty({x.size(1), x.size(0)}, x.options());
+  const int64_t rows = x.size(0);
+  const int64_t cols = x.size(1);
+  if (rows == 0 || cols == 0)
+    return output;
+
+  const dim3 threads(kTileSide, kBlockRows);
+  const dim3 blocks(
+      static_cast<unsigned int>((cols + kTileSide - 1) / kTileSide),
+      static_cast<unsigned int>((rows + kTileSide - 1) / kTileSide));
+  transpose_padding_kernel<kTileSide>
       <<<blocks, threads, 0, c10::cuda::getCurrentCUDAStream()>>>(
           x.data_ptr<float>(), output.data_ptr<float>(), rows, cols);
   C10_CUDA_KERNEL_LAUNCH_CHECK();
@@ -153,6 +197,7 @@ torch::Tensor transpose_swizzled(torch::Tensor x) {
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
   m.def("transpose_naive", &transpose_naive);
-  m.def("transpose_shared", &transpose_shared);
+  m.def("transpose_shared_conflicting", &transpose_shared_conflicting);
+  m.def("transpose_padding", &transpose_padding);
   m.def("transpose_swizzled", &transpose_swizzled);
 }
