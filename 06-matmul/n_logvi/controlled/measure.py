@@ -30,6 +30,9 @@ class Protocol:
     idle_threshold_percent: int = 5
     idle_samples: int = 3
     idle_sample_interval: float = 1.0
+    # Two full NVML one-second windows avoid reading the preceding kernel's
+    # stale pmon bin at a resident-context boundary.  This is outside events.
+    resident_boundary_seconds: float = 2.2
 
 
 def timestamp():
@@ -44,6 +47,7 @@ def telemetry(physical_gpu):
         'memory.used',
         'memory.total',
         'utilization.gpu',
+        'utilization.memory',
         'clocks.sm',
         'clocks.mem',
         'power.draw',
@@ -65,6 +69,7 @@ def telemetry(physical_gpu):
         'memory.used',
         'memory.total',
         'utilization.gpu',
+        'utilization.memory',
         'clocks.sm',
         'clocks.mem',
         'temperature.gpu',
@@ -91,28 +96,193 @@ def telemetry(physical_gpu):
     return {'timestamp': timestamp(), 'gpu': gpu, 'compute_processes': processes}
 
 
-def idle_preflight(physical_gpu, protocol, allow_contended=False):
+def pmon(physical_gpu):
+    """Return the one-sample per-process SM/memory utilisation view.
+
+    ``nvidia-smi pmon`` legitimately emits ``-`` when it has no fresh sample
+    for an idle resident context.  Keep that distinction (``None``) instead
+    of silently treating it as zero; the gate decides when it is safe to
+    accept such an unknown value.
+    """
+    result = subprocess.run(
+        ['nvidia-smi', 'pmon', '-s', 'um', '-c', '1', '-i', str(physical_gpu)],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=15,
+    )
+    rows = {}
+    for line in result.stdout.splitlines():
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        fields = line.split()
+        # pmon columns begin: gpu pid type sm mem ... .  Do not guess at a
+        # malformed/stale line: callers will treat a missing row as unknown.
+        if len(fields) < 5:
+            continue
+        try:
+            gpu = int(fields[0])
+            pid = int(fields[1])
+        except ValueError:
+            continue
+        if gpu != physical_gpu:
+            continue
+
+        def percent(value):
+            try:
+                return int(value)
+            except ValueError:
+                return None
+
+        rows[pid] = {
+            'gpu': gpu,
+            'sm_percent': percent(fields[3]),
+            'memory_percent': percent(fields[4]),
+            'raw': line,
+        }
+    return rows
+
+
+def foreign_compute_pids(snapshot, own_pid=None):
+    own_pid = os.getpid() if own_pid is None else own_pid
+    return sorted({p['pid'] for p in snapshot['compute_processes'] if p['pid'] != own_pid})
+
+
+def resident_activity_snapshot(
+    physical_gpu,
+    idle_resident_pids=(),
+    own_pid=None,
+    idle_threshold_percent=2,
+):
+    """Observe whether a timing round may begin without disturbing others.
+
+    A nonempty ``idle_resident_pids`` is an observed baseline, not a general
+    permission to share a GPU.  It only permits those exact existing contexts
+    while device-wide telemetry is quiet and their *known* pmon samples are
+    zero.  ``pmon`` often has no fresh row for a genuinely idle context; that
+    unknown is accepted only with the device-wide quiet boundary check.
+    """
+    snapshot = telemetry(physical_gpu)
+    baseline = tuple(sorted(set(idle_resident_pids)))
+    foreign = foreign_compute_pids(snapshot, own_pid)
+    snapshot['foreign_compute_pids'] = foreign
+    snapshot['idle_resident_baseline_pids'] = list(baseline)
+
+    # Preserve the old strict behaviour exactly: any foreign CUDA context
+    # invalidates a normal benchmark.  pmon is intentionally not queried here.
+    if not baseline:
+        snapshot['idle_resident_check'] = {
+            'eligible': not foreign,
+            'reason': 'strict_unoccupied' if not foreign else 'foreign_context',
+            'unexpected_pids': foreign,
+            'active_pids': [],
+            'unknown_pids': [],
+        }
+        return snapshot
+
+    samples = pmon(physical_gpu)
+    unexpected = sorted(set(foreign) - set(baseline))
+    active = []
+    unknown = []
+    for pid in foreign:
+        sample = samples.get(pid)
+        if sample is None:
+            unknown.append(pid)
+        elif any(
+            value is not None and value > 0
+            for value in (sample['sm_percent'], sample['memory_percent'])
+        ):
+            active.append(pid)
+        elif sample['sm_percent'] is None or sample['memory_percent'] is None:
+            unknown.append(pid)
+    global_quiet = (
+        isinstance(snapshot['gpu']['utilization.gpu'], int)
+        and snapshot['gpu']['utilization.gpu'] <= idle_threshold_percent
+        and isinstance(snapshot['gpu']['utilization.memory'], int)
+        and snapshot['gpu']['utilization.memory'] <= idle_threshold_percent
+    )
+    eligible = not unexpected and not active and global_quiet
+    if unexpected:
+        reason = 'new_foreign_context'
+    elif active:
+        reason = 'resident_pmon_active'
+    elif not global_quiet:
+        reason = 'device_not_quiet'
+    elif unknown:
+        reason = 'resident_pmon_unknown_but_global_quiet'
+    else:
+        reason = 'resident_contexts_quiet'
+    snapshot['pmon'] = samples
+    snapshot['idle_resident_check'] = {
+        'eligible': eligible,
+        'reason': reason,
+        'global_quiet': global_quiet,
+        'unexpected_pids': unexpected,
+        'active_pids': active,
+        'unknown_pids': unknown,
+    }
+    return snapshot
+
+
+def idle_preflight(physical_gpu, protocol, allow_contended=False, idle_resident_pids=None):
+    """Require a stable quiet interval before timing.
+
+    The default remains an unoccupied-GPU requirement.  An explicit resident
+    baseline supports a long-lived *idle* foreign CUDA context: after our
+    stream has drained, wait long enough for a pmon interval and require the
+    global GPU and every known resident pmon sample to be quiet.
+    """
+    baseline = tuple(idle_resident_pids or ())
+    if baseline:
+        # Our prior prepare/correctness work must not be mistaken for foreign
+        # activity.  This synchronizes only this process before observing the
+        # resident boundary; it is outside all timed work.
+        import torch
+
+        torch.cuda.current_stream().synchronize()
+        time.sleep(protocol.resident_boundary_seconds)
     snapshots = []
     for i in range(protocol.idle_samples):
-        snapshots.append(telemetry(physical_gpu))
+        snapshots.append(
+            resident_activity_snapshot(
+                physical_gpu,
+                baseline,
+                idle_threshold_percent=(
+                    min(2, protocol.idle_threshold_percent)
+                    if baseline
+                    else protocol.idle_threshold_percent
+                ),
+            )
+        )
         if i + 1 < protocol.idle_samples:
             time.sleep(protocol.idle_sample_interval)
-    unoccupied = all(not s['compute_processes'] for s in snapshots)
+    threshold = (
+        min(2, protocol.idle_threshold_percent) if baseline else protocol.idle_threshold_percent
+    )
     quiet = all(
         isinstance(s['gpu']['utilization.gpu'], int)
-        and s['gpu']['utilization.gpu'] <= protocol.idle_threshold_percent
+        and s['gpu']['utilization.gpu'] <= threshold
+        and isinstance(s['gpu']['utilization.memory'], int)
+        and s['gpu']['utilization.memory'] <= threshold
         for s in snapshots
     )
-    if (not quiet or not unoccupied) and not allow_contended:
+    eligible = all(s['idle_resident_check']['eligible'] for s in snapshots)
+    if (not quiet or not eligible) and not allow_contended:
         raise RuntimeError(
             'GPU is active. Benchmark not started. Use a quiet window; '
             '--allow-contended is diagnostic only.'
         )
     return {
-        'classification': 'unoccupied_quiet_window'
-        if quiet and unoccupied
-        else 'contended_diagnostic',
+        'classification': (
+            'quiet_window_with_idle_residents'
+            if baseline and quiet and eligible
+            else 'unoccupied_quiet_window'
+            if not baseline and quiet and eligible
+            else 'contended_diagnostic'
+        ),
         'snapshots': snapshots,
+        'idle_resident_baseline_pids': list(baseline),
         'exclusive_access_guaranteed': False,
     }
 
@@ -187,7 +357,13 @@ def capture(fn, protocol, expected_kernel_calls=1):
     }
 
 
-def interleaved(targets, protocol, physical_gpu, timing_method='cuda_events'):
+def interleaved(
+    targets,
+    protocol,
+    physical_gpu,
+    timing_method='cuda_events',
+    idle_resident_pids=None,
+):
     """Randomized cyclic blocks: each round contains every implementation.
 
     Compare round medians as paired observations. Individual replay samples
@@ -196,6 +372,7 @@ def interleaved(targets, protocol, physical_gpu, timing_method='cuda_events'):
     import torch
 
     rng = random.Random(protocol.seed)
+    baseline = tuple(idle_resident_pids or ())
     if timing_method not in ('cuda_events', 'cuda_graph'):
         raise ValueError(timing_method)
     calls = (
@@ -213,11 +390,31 @@ def interleaved(targets, protocol, physical_gpu, timing_method='cuda_events'):
         order = base[round_id % len(base) :] + base[: round_id % len(base)]
         if (round_id // len(base)) % 2:
             order = list(reversed(order))
-        before = {'round': round_id, 'phase': 'before', **telemetry(physical_gpu)}
-        before['foreign_compute_pids'] = [
-            p['pid'] for p in before['compute_processes'] if p['pid'] != os.getpid()
-        ]
+        if baseline:
+            # A previous warmup/replay from this process must drain before
+            # pmon is interpreted as foreign work.  Two full NVML windows
+            # avoid a stale one-second pmon bin.  This is outside timed events.
+            torch.cuda.current_stream().synchronize()
+            time.sleep(protocol.resident_boundary_seconds)
+        before = {
+            'round': round_id,
+            'phase': 'before',
+            **resident_activity_snapshot(
+                physical_gpu,
+                baseline,
+                idle_threshold_percent=(
+                    min(2, protocol.idle_threshold_percent)
+                    if baseline
+                    else protocol.idle_threshold_percent
+                ),
+            ),
+        }
         snapshots.append(before)
+        # This check is deliberately before *any* target launch in a round.
+        # A new context or an active resident must not receive another timed
+        # kernel merely because the previous round happened to be clean.
+        if not before['idle_resident_check']['eligible']:
+            break
         for position, name in enumerate(order):
             samples = []
             for trial in range(protocol.trials_per_round):
@@ -240,12 +437,24 @@ def interleaved(targets, protocol, physical_gpu, timing_method='cuda_events'):
                     'samples_us': samples,
                 }
             )
-        after = {'round': round_id, 'phase': 'after', **telemetry(physical_gpu)}
-        after['foreign_compute_pids'] = [
-            p['pid'] for p in after['compute_processes'] if p['pid'] != os.getpid()
-        ]
+        if baseline:
+            torch.cuda.current_stream().synchronize()
+            time.sleep(protocol.resident_boundary_seconds)
+        after = {
+            'round': round_id,
+            'phase': 'after',
+            **resident_activity_snapshot(
+                physical_gpu,
+                baseline,
+                idle_threshold_percent=(
+                    min(2, protocol.idle_threshold_percent)
+                    if baseline
+                    else protocol.idle_threshold_percent
+                ),
+            ),
+        }
         snapshots.append(after)
-        if before['foreign_compute_pids'] or after['foreign_compute_pids']:
+        if not after['idle_resident_check']['eligible']:
             # Retain this partial series as contaminated, then let the caller
             # stop the session. A startup check cannot ensure an idle window.
             break

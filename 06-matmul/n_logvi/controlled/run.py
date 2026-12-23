@@ -59,6 +59,152 @@ def atomic_json(path, payload):
     temp.replace(path)
 
 
+# These are the generated-kernel sources whose identity matters when a
+# correctness/capture preparation is reused.  Harness edits must not force a
+# costly re-preparation, but a kernel edit must always do so.
+KERNEL_SOURCE_FILES = frozenset(
+    {
+        'cuda.cu',
+        'cuda_smoke.py',
+        'cute.py',
+        'gluon.py',
+        'auto_triton.py',
+        'config.py',
+        'runners.py',
+        'tensor_cuda.cu',
+        'tensor_cuda_smoke.py',
+        'tensor_cute.py',
+        'tensor_gluon.py',
+    }
+)
+
+
+def kernel_source_hashes():
+    hashes = source_hashes(HERE)
+    return {name: digest for name, digest in hashes.items() if name in KERNEL_SOURCE_FILES}
+
+
+def read_json(path, label):
+    try:
+        with Path(path).open() as handle:
+            return json.load(handle)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f'Cannot read {label} JSON {path}: {exc}') from exc
+
+
+def payload_device_name(payload):
+    """Read both current and pre-``device_name`` prepare schemas."""
+    return payload.get('device_name') or payload.get('telemetry_initial', {}).get('gpu', {}).get(
+        'name'
+    )
+
+
+def validate_prepared_checks(path, current):
+    """Validate provenance for a reused prepare-only artifact.
+
+    Preparation is reusable only across unchanged generated-kernel sources and
+    an identical CUDA/Python/device environment.  It deliberately excludes
+    harness hashes: benchmark protocol and resume validation cover those later.
+    """
+    prepared = read_json(path, 'prepared-checks')
+    if prepared.get('status') != 'prepared':
+        raise RuntimeError('--prepared-checks requires a JSON payload with status="prepared"')
+    if payload_device_name(prepared) != payload_device_name(current):
+        raise RuntimeError(
+            '--prepared-checks incompatible device name: '
+            f'{payload_device_name(prepared)!r} != {payload_device_name(current)!r}'
+        )
+    for key in (
+        'torch',
+        'triton',
+        'cuda_runtime_build',
+        'compute_capability',
+        'cute_distribution',
+    ):
+        if prepared.get(key) != current.get(key):
+            raise RuntimeError(
+                f'--prepared-checks incompatible {key}: '
+                f'{prepared.get(key)!r} != {current.get(key)!r}'
+            )
+    expected = kernel_source_hashes()
+    actual_all = prepared.get('source_sha256', {})
+    actual = {name: actual_all.get(name) for name in expected}
+    if actual != expected:
+        changed = [name for name in expected if actual.get(name) != expected[name]]
+        raise RuntimeError(
+            '--prepared-checks kernel source mismatch: ' + ', '.join(sorted(changed))
+        )
+    return {
+        'path': str(Path(path).resolve()),
+        'run_id': prepared.get('run_id'),
+        'status': prepared['status'],
+        'kernel_source_sha256': expected,
+    }
+
+
+def measurement_key(block):
+    return (
+        tuple(block['shape']),
+        block['config']['stage'],
+        block['timing_method'],
+    )
+
+
+def is_complete_eligible_block(block):
+    return bool(block.get('complete_block')) and block.get('classification') in {
+        'unoccupied_quiet_window',
+        'quiet_window_with_idle_residents',
+    }
+
+
+def validate_resume(path, current):
+    """Load only complete, quiet blocks from a strictly compatible run."""
+    previous = read_json(path, 'resume-from')
+    if previous.get('mode') != 'benchmark':
+        raise RuntimeError('--resume-from requires a benchmark JSON payload')
+    for key in (
+        'source_sha256',
+        'protocol',
+        'contracts',
+        'benchmark_shapes',
+        'timing_methods',
+        'device_physical',
+        'torch',
+        'triton',
+        'cuda_runtime_build',
+        'compute_capability',
+        'cute_distribution',
+        'benchmark_options',
+        'memory_fraction',
+    ):
+        if previous.get(key) != current.get(key):
+            raise RuntimeError(
+                f'--resume-from incompatible {key}: {previous.get(key)!r} != {current.get(key)!r}'
+            )
+    reusable = [
+        block for block in previous.get('measurements', []) if is_complete_eligible_block(block)
+    ]
+    copied = []
+    for block in reusable:
+        copied.append(
+            {
+                **block,
+                'provenance': {
+                    **block.get('provenance', {}),
+                    'reused_from': str(Path(path).resolve()),
+                    'reused_from_run_id': previous.get('run_id'),
+                },
+            }
+        )
+    return {
+        'path': str(Path(path).resolve()),
+        'run_id': previous.get('run_id'),
+        'reused_blocks': copied,
+        'skipped_incomplete_or_contaminated_blocks': len(previous.get('measurements', []))
+        - len(reusable),
+    }
+
+
 def correctness(runner, a, b, out, storage, guard):
     import torch
 
@@ -101,6 +247,16 @@ def inputs(shape, seed, dtype_name="float32"):
     return a, b, out, storage, guard
 
 
+def cuda_memory_snapshot(torch):
+    """Byte counters from the process allocator; queried outside timed events."""
+    return {
+        'allocated': torch.cuda.memory_allocated(),
+        'reserved': torch.cuda.memory_reserved(),
+        'max_allocated_process': torch.cuda.max_memory_allocated(),
+        'max_reserved_process': torch.cuda.max_memory_reserved(),
+    }
+
+
 def run(args):
     configs = tuple(c for c in CONFIGS if c.stage in args.stages)
 
@@ -120,9 +276,16 @@ def run(args):
         calls_per_graph=args.calls,
         trials_per_round=args.trials,
         event_calls_per_sample=args.event_calls,
+        idle_threshold_percent=args.idle_threshold_percent,
+        resident_boundary_seconds=args.resident_boundary_seconds,
     )
     gate = (
-        idle_preflight(args.physical_gpu, protocol, args.allow_contended)
+        idle_preflight(
+            args.physical_gpu,
+            protocol,
+            args.allow_contended,
+            idle_resident_pids=args.idle_resident_pids,
+        )
         if args.mode == 'benchmark'
         else None
     )
@@ -134,17 +297,11 @@ def run(args):
     if not torch.cuda.is_available():
         raise RuntimeError('A CUDA GPU is required')
     torch.set_num_threads(1)
-    torch.cuda.set_per_process_memory_fraction(0.05)
+    torch.cuda.set_per_process_memory_fraction(args.memory_fraction)
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cuda.matmul.allow_fp16_reduced_precision_reduction = False
     torch.set_float32_matmul_precision('highest')
     torch._inductor.config.compile_threads = 1
-    protocol = Protocol(
-        rounds=args.rounds,
-        calls_per_graph=args.calls,
-        trials_per_round=args.trials,
-        event_calls_per_sample=args.event_calls,
-    )
     run_id = args.run_id or timestamp().replace(':', '').replace('+', '_')
     artifacts = PARENT / '.artifacts/controlled' / run_id
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -166,13 +323,16 @@ def run(args):
         'started': timestamp(),
         'git_base': git,
         'source_sha256': source_hashes(HERE),
+        'kernel_source_sha256': kernel_source_hashes(),
         'protocol': asdict(protocol),
         'device_physical': args.physical_gpu,
+        'device_name': torch.cuda.get_device_name(),
         'cuda_visible_devices': os.environ['CUDA_VISIBLE_DEVICES'],
+        'memory_fraction': args.memory_fraction,
         'torch': torch.__version__,
         'triton': triton.__version__,
         'cuda_runtime_build': torch.version.cuda,
-        'compute_capability': torch.cuda.get_device_capability(),
+        'compute_capability': list(torch.cuda.get_device_capability()),
         'cute_distribution': __import__('importlib.metadata', fromlist=['version']).version(
             'nvidia-cutlass-dsl'
         ),
@@ -180,105 +340,136 @@ def run(args):
             [str(Path(os.environ['CUDA_HOME']) / 'bin/nvcc'), '--version'], text=True
         ),
         'contracts': [asdict(c) for c in configs],
-        'benchmark_shapes': args.shapes or SHAPES,
+        'benchmark_shapes': [list(shape) for shape in (args.shapes or SHAPES)],
         'large_shape_policy': 'default direct/shared limited to1024; explicit --shapes overrides',
+        'benchmark_options': {
+            'backends': list(args.backends),
+            'library_reference': args.library_reference,
+            'idle_resident_baseline_pids': list(args.idle_resident_pids or ()),
+            'allow_contended': args.allow_contended,
+        },
         'correctness': [],
         'assembly': [],
         'library_preparation': [],
         'measurements': [],
+        'provenance': {
+            'idle_resident_baseline_pids': list(args.idle_resident_pids or ()),
+            'prepared_checks': None,
+            'resume_from': None,
+        },
         'telemetry_initial': telemetry(args.physical_gpu),
         'status': 'running',
     }
+    prepared_provenance = (
+        validate_prepared_checks(args.prepared_checks, payload) if args.prepared_checks else None
+    )
+    if prepared_provenance:
+        payload['provenance']['prepared_checks'] = prepared_provenance
+    resume = validate_resume(args.resume_from, payload) if args.resume_from else None
+    if resume:
+        payload['provenance']['resume_from'] = {
+            key: value for key, value in resume.items() if key != 'reused_blocks'
+        }
+        payload['measurements'].extend(resume['reused_blocks'])
+    completed_measurement_keys = {
+        measurement_key(block) for block in (resume['reused_blocks'] if resume else ())
+    }
     atomic_json(output, payload)
     try:
-        # One shared A/B/C allocation per case across all implementations.
-        for case_id, shape in enumerate(SMOKE_SHAPES):
-            by_dtype = {}
-            for cfg in configs:
-                if cfg.input_dtype not in by_dtype:
-                    by_dtype[cfg.input_dtype] = inputs(
-                        shape, protocol.seed + case_id, cfg.input_dtype
-                    )
-                a, b, out, storage, guard = by_dtype[cfg.input_dtype]
-                baseline = None
-                for backend in backends_for(cfg):
-                    runner = Bound(
-                        backend,
-                        cfg,
-                        a,
-                        b,
-                        out,
-                        artifacts / 'correctness' / f'{shape}' / f'{backend}_{cfg.stage}',
-                    )
-                    result = correctness(runner, a, b, out, storage, guard)
-                    current = out.cpu()
-                    if baseline is None:
-                        baseline = current.clone()
-                    result['exact_numeric_match_first_backend'] = bool(
-                        torch.equal(current, baseline)
-                    )
-                    if cfg.family == 'simt' and not result['exact_numeric_match_first_backend']:
-                        raise AssertionError(f'Backend FMA results differ: {runner.name}, {shape}')
-                    payload['correctness'].append(
-                        {'implementation': runner.name, 'shape': shape, **result}
-                    )
-                    print('correct', runner.name, shape, flush=True)
-            atomic_json(output, payload)
-        # Capture inspection and exact assembly for a regular and a tail case.
-        for shape in ((128, 128, 128), (65, 67, 35)):
-            by_dtype = {}
-            for cfg in configs:
-                if cfg.input_dtype not in by_dtype:
-                    by_dtype[cfg.input_dtype] = inputs(shape, protocol.seed, cfg.input_dtype)
-                a, b, out, storage, guard = by_dtype[cfg.input_dtype]
-                for backend in backends_for(cfg):
-                    folder = (
-                        artifacts
-                        / 'assembly'
-                        / ('x'.join(map(str, shape)))
-                        / f'{backend}_{cfg.stage}'
-                    )
-                    runner = Bound(backend, cfg, a, b, out, folder)
-                    runner()
-                    torch.cuda.current_stream().synchronize()
-                    metadata = runner.validate_contract(runner.assembly())
-                    graph, graph_info = capture(runner, protocol)
-                    runner.validate_capture(graph_info)
-                    del graph
-                    payload['assembly'].append(
-                        {
-                            'implementation': runner.name,
-                            'shape': shape,
-                            'artifact_path': str(folder.relative_to(ROOT)),
-                            'resources': metadata,
-                            'capture': graph_info,
-                        }
-                    )
-                    print('assembly/capture', runner.name, shape, flush=True)
-            atomic_json(output, payload)
-        if args.library_reference:
-            # Compile and verify both library paths before reserving a quiet
-            # timing window. These calls are correctness/capture checks only.
+        # A validated prepare artifact lets a later quiet-window run skip this
+        # expensive compilation/correctness phase.  Per-case benchmark
+        # correctness and graph capture below still run before any timing.
+        if not (args.mode == 'benchmark' and prepared_provenance):
+            # One shared A/B/C allocation per case across all implementations.
+            for case_id, shape in enumerate(SMOKE_SHAPES):
+                by_dtype = {}
+                for cfg in configs:
+                    if cfg.input_dtype not in by_dtype:
+                        by_dtype[cfg.input_dtype] = inputs(
+                            shape, protocol.seed + case_id, cfg.input_dtype
+                        )
+                    a, b, out, storage, guard = by_dtype[cfg.input_dtype]
+                    baseline = None
+                    for backend in backends_for(cfg):
+                        runner = Bound(
+                            backend,
+                            cfg,
+                            a,
+                            b,
+                            out,
+                            artifacts / 'correctness' / f'{shape}' / f'{backend}_{cfg.stage}',
+                        )
+                        result = correctness(runner, a, b, out, storage, guard)
+                        current = out.cpu()
+                        if baseline is None:
+                            baseline = current.clone()
+                        result['exact_numeric_match_first_backend'] = bool(
+                            torch.equal(current, baseline)
+                        )
+                        if cfg.family == 'simt' and not result['exact_numeric_match_first_backend']:
+                            raise AssertionError(
+                                f'Backend FMA results differ: {runner.name}, {shape}'
+                            )
+                        payload['correctness'].append(
+                            {'implementation': runner.name, 'shape': shape, **result}
+                        )
+                        print('correct', runner.name, shape, flush=True)
+                atomic_json(output, payload)
+            # Capture inspection and exact assembly for a regular and a tail case.
             for shape in ((128, 128, 128), (65, 67, 35)):
-                for dtype_name in ('float32', 'float16'):
-                    a, b, out, storage, guard = inputs(shape, protocol.seed, dtype_name)
-                    for compiled in (False, True):
-                        runner = LibraryBound(a, b, out, compiled=compiled)
-                        check = correctness(runner, a, b, out, storage, guard)
-                        graph, info = capture(runner, protocol, expected_kernel_calls=None)
+                by_dtype = {}
+                for cfg in configs:
+                    if cfg.input_dtype not in by_dtype:
+                        by_dtype[cfg.input_dtype] = inputs(shape, protocol.seed, cfg.input_dtype)
+                    a, b, out, storage, guard = by_dtype[cfg.input_dtype]
+                    for backend in backends_for(cfg):
+                        folder = (
+                            artifacts
+                            / 'assembly'
+                            / ('x'.join(map(str, shape)))
+                            / f'{backend}_{cfg.stage}'
+                        )
+                        runner = Bound(backend, cfg, a, b, out, folder)
+                        runner()
+                        torch.cuda.current_stream().synchronize()
+                        metadata = runner.validate_contract(runner.assembly())
+                        graph, graph_info = capture(runner, protocol)
+                        runner.validate_capture(graph_info)
                         del graph
-                        payload['library_preparation'].append(
+                        payload['assembly'].append(
                             {
                                 'implementation': runner.name,
                                 'shape': shape,
-                                'input_dtype': dtype_name,
-                                'correctness': check,
-                                'capture': info,
-                                'comparison_family': 'library_reference',
+                                'artifact_path': str(folder.relative_to(ROOT)),
+                                'resources': metadata,
+                                'capture': graph_info,
                             }
                         )
-                        atomic_json(output, payload)
-                        print('library prepared', runner.name, dtype_name, shape, flush=True)
+                        print('assembly/capture', runner.name, shape, flush=True)
+                atomic_json(output, payload)
+            if args.library_reference:
+                # Compile and verify both library paths before reserving a quiet
+                # timing window. These calls are correctness/capture checks only.
+                for shape in ((128, 128, 128), (65, 67, 35)):
+                    for dtype_name in ('float32', 'float16'):
+                        a, b, out, storage, guard = inputs(shape, protocol.seed, dtype_name)
+                        for compiled in (False, True):
+                            runner = LibraryBound(a, b, out, compiled=compiled)
+                            check = correctness(runner, a, b, out, storage, guard)
+                            graph, info = capture(runner, protocol, expected_kernel_calls=None)
+                            del graph
+                            payload['library_preparation'].append(
+                                {
+                                    'implementation': runner.name,
+                                    'shape': shape,
+                                    'input_dtype': dtype_name,
+                                    'correctness': check,
+                                    'capture': info,
+                                    'comparison_family': 'library_reference',
+                                }
+                            )
+                            atomic_json(output, payload)
+                            print('library prepared', runner.name, dtype_name, shape, flush=True)
         if args.mode == 'prepare':
             payload['status'] = 'prepared'
             payload['finished'] = timestamp()
@@ -293,6 +484,15 @@ def run(args):
             by_dtype = {}
             for cfg in configs:
                 if args.shapes is None and max(shape) > 1024 and cfg.stage in ('direct', 'shared'):
+                    continue
+                pending_timing_methods = [
+                    method
+                    for method in args.timing_methods
+                    if (tuple(shape), cfg.stage, method) not in completed_measurement_keys
+                ]
+                if not pending_timing_methods:
+                    # The exact complete, quiet block was copied from
+                    # --resume-from above; do not capture or launch it again.
                     continue
                 if cfg.input_dtype not in by_dtype:
                     by_dtype[cfg.input_dtype] = inputs(
@@ -340,12 +540,19 @@ def run(args):
                 reference_name = (
                     f'cuda_{cfg.stage}' if 'cuda' in backends_for(cfg) else next(iter(runners))
                 )
-                for timing_method in args.timing_methods:
+                for timing_method in pending_timing_methods:
                     targets = graphs if timing_method == 'cuda_graph' else runners
                     observations, snapshots = interleaved(
-                        targets, protocol, args.physical_gpu, timing_method
+                        targets,
+                        protocol,
+                        args.physical_gpu,
+                        timing_method,
+                        idle_resident_pids=args.idle_resident_pids,
                     )
-                    contaminated = any(s.get('foreign_compute_pids') for s in snapshots)
+                    contaminated = any(
+                        not s.get('idle_resident_check', {}).get('eligible', False)
+                        for s in snapshots
+                    )
                     classification = (
                         'contended_diagnostic' if contaminated else gate['classification']
                     )
@@ -377,6 +584,15 @@ def run(args):
                             'capture': captures,
                             'resources': resources,
                             'snapshots': snapshots,
+                            'allocator_memory_bytes': cuda_memory_snapshot(torch),
+                            'complete_block': not contaminated
+                            and len({observation['round'] for observation in observations})
+                            == protocol.rounds,
+                            'provenance': {
+                                'reused_from': None,
+                                'prepared_checks': prepared_provenance,
+                                'idle_resident_baseline_pids': list(args.idle_resident_pids or ()),
+                            },
                         }
                     )
                     atomic_json(output, payload)
@@ -384,7 +600,9 @@ def run(args):
                         payload['status'] = 'stopped_gpu_became_occupied'
                         payload['finished'] = timestamp()
                         atomic_json(output, payload)
-                        print('STOPPED: other GPU process appeared; partial block is diagnostic')
+                        print(
+                            'STOPPED: resident/activity validation failed; partial block is diagnostic'
+                        )
                         return output
                 del graphs, runners
         payload['status'] = 'completed'
@@ -429,12 +647,62 @@ def main():
     )
     parser.add_argument('--trials', type=int, default=3)
     parser.add_argument('--library-reference', action=argparse.BooleanOptionalAction, default=True)
+    parser.add_argument(
+        '--memory-fraction',
+        type=float,
+        default=0.05,
+        help='Per-process PyTorch allocator fraction (default: 0.05)',
+    )
     parser.add_argument('--allow-contended', action='store_true')
+    parser.add_argument(
+        '--idle-threshold-percent',
+        type=int,
+        default=5,
+        help='Maximum GPU and memory utilization for a quiet sample (default: 5)',
+    )
+    parser.add_argument(
+        '--resident-boundary-seconds',
+        type=float,
+        default=2.2,
+        help='Quiescent NVML/pmon boundary outside timed events (default: 2.2)',
+    )
+    parser.add_argument(
+        '--idle-resident-pids',
+        nargs='+',
+        type=int,
+        default=None,
+        help=(
+            'Observed idle foreign CUDA-context PIDs. This is a baseline, not a '
+            'sharing allowlist: each known sample must stay idle and new PIDs stop timing.'
+        ),
+    )
+    parser.add_argument(
+        '--prepared-checks',
+        type=Path,
+        help='Prepared JSON to reuse after kernel-source and environment validation',
+    )
+    parser.add_argument(
+        '--resume-from',
+        type=Path,
+        help='Strictly compatible benchmark JSON; reuse only complete quiet blocks',
+    )
     parser.add_argument('--run-id')
     parser.add_argument('--shapes', nargs='+', type=shape_argument, help='Timing cases MxNxK')
     args = parser.parse_args()
     if min(args.rounds, args.calls, args.trials, args.event_calls) < 1:
         parser.error('rounds/calls/trials must be positive')
+    if not 0 < args.memory_fraction <= 1:
+        parser.error('memory-fraction must be in (0, 1]')
+    if not 0 <= args.idle_threshold_percent <= 100:
+        parser.error('idle-threshold-percent must be in [0, 100]')
+    if args.resident_boundary_seconds < 0:
+        parser.error('resident-boundary-seconds must be nonnegative')
+    if args.idle_resident_pids and min(args.idle_resident_pids) <= 0:
+        parser.error('idle-resident-pids must be positive PIDs')
+    if args.prepared_checks and args.mode != 'benchmark':
+        parser.error('--prepared-checks is only meaningful with --mode benchmark')
+    if args.resume_from and args.mode != 'benchmark':
+        parser.error('--resume-from is only meaningful with --mode benchmark')
     with open('/tmp/nlogvi-h100-experiments.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         run(args)
