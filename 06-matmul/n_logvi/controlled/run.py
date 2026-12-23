@@ -233,6 +233,33 @@ def correctness(runner, a, b, out, storage, guard):
     }
 
 
+def verify_benchmark_output(runner, out, reference, storage, guard):
+    """Verify fresh writes, including tails, without entering the timed region.
+
+    All implementations share C. Poisoning it prevents a preceding correct
+    implementation from masking missing writes in the next implementation.
+    This also works for a captured graph's replay callable.
+    """
+    import torch
+
+    out.fill_(float('nan'))
+    runner()
+    if out.is_cuda:
+        torch.cuda.current_stream(out.device).synchronize()
+    torch.testing.assert_close(out, reference, rtol=2e-4, atol=2e-4)
+    if not bool((storage[:guard] == 12345.0).all()):
+        raise AssertionError('Output prefix canary was overwritten')
+    if not bool((storage[-guard:] == 12345.0).all()):
+        raise AssertionError('Output suffix canary was overwritten')
+    return {
+        'status': 'passed',
+        'output_initialized_nan': True,
+        'output_canaries_intact': True,
+        'rtol': 2e-4,
+        'atol': 2e-4,
+    }
+
+
 def inputs(shape, seed, dtype_name="float32"):
     import torch
 
@@ -503,6 +530,7 @@ def run(args):
                 runners = {}
                 captures = {}
                 resources = {}
+                output_checks = {}
                 for backend in backends_for(cfg):
                     runner = Bound(
                         backend,
@@ -515,17 +543,17 @@ def run(args):
                         / ('x'.join(map(str, shape)))
                         / f'{backend}_{cfg.stage}',
                     )
-                    runner()
-                    torch.cuda.current_stream().synchronize()
-                    torch.testing.assert_close(out, reference, rtol=2e-4, atol=2e-4)
+                    output_checks[runner.name] = verify_benchmark_output(
+                        runner, out, reference, storage, guard
+                    )
                     resources[runner.name] = runner.validate_contract(runner.assembly())
                     runners[runner.name] = runner
                 if args.library_reference:
                     for compiled in (False, True):
                         control = LibraryBound(a, b, out, compiled=compiled)
-                        control()
-                        torch.cuda.current_stream().synchronize()
-                        torch.testing.assert_close(out, reference, rtol=2e-4, atol=2e-4)
+                        output_checks[control.name] = verify_benchmark_output(
+                            control, out, reference, storage, guard
+                        )
                         runners[control.name] = control
                 graphs = {}
                 for name, runner in runners.items():
@@ -533,6 +561,9 @@ def run(args):
                         runner,
                         protocol,
                         expected_kernel_calls=None if name.startswith('torch') else 1,
+                    )
+                    output_checks[name]['graph_replay'] = verify_benchmark_output(
+                        graphs[name].replay, out, reference, storage, guard
                     )
                 for name, runner in runners.items():
                     if not name.startswith('torch'):
@@ -583,6 +614,7 @@ def run(args):
                             'paired_comparisons': comparisons,
                             'capture': captures,
                             'resources': resources,
+                            'correctness': output_checks,
                             'snapshots': snapshots,
                             'allocator_memory_bytes': cuda_memory_snapshot(torch),
                             'complete_block': not contaminated
