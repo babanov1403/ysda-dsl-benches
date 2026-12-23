@@ -54,9 +54,14 @@ def _tensor_kernel(
     )
 
     mma_op = cute.nvgpu.warp.MmaF16BF16Op(cutlass.Float16, cutlass.Float32, (16, 8, 16))
-    # warp=ty, wm=warp//2, wn=warp%2: four native 16x8 subtiles.
+    # CuTe's native (2, 2, 1) atom layout is M-fast.  Preserve its standard
+    # ldmatrix fragment layout, but map physical warp ty to the corresponding
+    # logical id so physical ownership is N-fast: wm=ty//2, wn=ty%2.
+    # Cooperative staging deliberately continues to use the original tid.
     tiled_mma = cute.make_tiled_mma(mma_op, (2, 2, 1), permutation_mnk=(_BM, _BN, _BK))
-    thr_mma = tiled_mma.get_slice(tid)
+    mma_warp = (ty & 1) * 2 + ty // 2
+    mma_tid = mma_warp * _TX + tx
+    thr_mma = tiled_mma.get_slice(mma_tid)
     t_cs_a, t_cs_b = thr_mma.partition_A(s_a), thr_mma.partition_B(s_b)
     t_cg_c = thr_mma.partition_C(c_tile)
     # Identity coordinates have the same per-lane layout as the C fragment.
@@ -82,10 +87,10 @@ def _tensor_kernel(
         ),
         tiled_mma,
     )
-    t_cs_a_ld = ldmatrix_a.get_slice(tid).partition_S(s_a)
-    t_cs_b_ld = ldmatrix_b.get_slice(tid).partition_S(s_b)
-    t_cr_a_ld = ldmatrix_a.get_slice(tid).retile(t_cr_a)
-    t_cr_b_ld = ldmatrix_b.get_slice(tid).retile(t_cr_b)
+    t_cs_a_ld = ldmatrix_a.get_slice(mma_tid).partition_S(s_a)
+    t_cs_b_ld = ldmatrix_b.get_slice(mma_tid).partition_S(s_b)
+    t_cr_a_ld = ldmatrix_a.get_slice(mma_tid).retile(t_cr_a)
+    t_cr_b_ld = ldmatrix_b.get_slice(mma_tid).retile(t_cr_b)
 
     for k0 in cutlass.range(cutlass.Int32(0), k, cutlass.Int32(_BK)):
         # Flat cooperative p=tid+q*128 loading, identical to CUDA contract.

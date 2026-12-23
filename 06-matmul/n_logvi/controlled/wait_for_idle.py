@@ -213,8 +213,6 @@ def launch_and_watch(gpu, baseline, args, state, resume_path):
         str(gpu),
         '--run-id',
         run_id,
-        '--prepared-checks',
-        str(args.prepared_checks),
         '--idle-threshold-percent',
         str(args.threshold),
         '--memory-fraction',
@@ -222,6 +220,8 @@ def launch_and_watch(gpu, baseline, args, state, resume_path):
         '--timing-methods',
         *args.timing_methods,
     ]
+    if not args.refresh_preparation:
+        command += ['--prepared-checks', str(args.prepared_checks)]
     if baseline:
         command += ['--idle-resident-pids', *map(str, baseline)]
     if resume_path:
@@ -369,6 +369,11 @@ def main():
     parser.add_argument('--max-hours', type=float, default=24.0)
     parser.add_argument('--prepared-checks', type=Path, required=True)
     parser.add_argument(
+        '--refresh-preparation',
+        action='store_true',
+        help='Run full correctness/codegen checks in the idle window before timing',
+    )
+    parser.add_argument(
         '--timing-methods',
         nargs='+',
         choices=('cuda_events', 'cuda_graph'),
@@ -407,6 +412,9 @@ def main():
             'launch_enabled': args.launch,
             'attempts': [],
             'completed_result': None,
+            'preparation_mode': (
+                'fresh_before_timing' if args.refresh_preparation else 'reuse_validated_snapshot'
+            ),
         }
         windows = {g: None for g in args.gpus}
         resume = {g: None for g in args.gpus}
