@@ -16,6 +16,8 @@ import cuda.bindings.driver as cuda
 import cutlass
 import torch
 from cutlass import cute
+from triton.experimental import gluon
+from triton.experimental.gluon import language as gl
 
 HERE = Path(__file__).resolve().parent
 NLOGVI = HERE.parent
@@ -130,30 +132,27 @@ def _cute_launch(unroll: int):
 
 @lru_cache(maxsize=3)
 def _gluon_kernel(unroll: int):
-    from triton.experimental import gluon
-    from triton.experimental.gluon import language as gl
-
     layout = gl.BlockedLayout(
         size_per_thread=[1], threads_per_warp=[32], warps_per_cta=[8], order=[0]
     )
 
     @gluon.jit(do_not_specialize=['m', 'n', 'k'], do_not_specialize_on_alignment=['m', 'n', 'k'])
-    def kernel(a, b, c, m, n, k):
-        p = gl.arange(0, 256, layout)
-        rows = gl.program_id(1) * TILE_M + p // TILE_N
-        cols = gl.program_id(0) * TILE_N + p - (p // TILE_N) * TILE_N
+    def kernel(a, b, c, m, n, k, u: gl.constexpr, tm: gl.constexpr, tn: gl.constexpr):
+        p = gl.arange(0, tm * tn, layout)
+        rows = gl.program_id(1) * tm + p // tn
+        cols = gl.program_id(0) * tn + p - (p // tn) * tn
         valid = (rows < m) & (cols < n)
         acc = gl.full([256], 0.0, gl.float32, layout)
         kk = 0
-        while kk + unroll <= k:
+        while kk + u <= k:
             # ``static_range`` is essential: a normal ``range`` would make q
             # a dynamic loop variable and no longer request this source-level
             # unroll control.
-            for q in gl.static_range(0, unroll):
+            for q in gl.static_range(0, u):
                 av = gl.load(a + rows * k + kk + q, mask=valid, other=0.0)
                 bv = gl.load(b + (kk + q) * n + cols, mask=valid, other=0.0)
                 acc = gl.fma(av, bv, acc)
-            kk += unroll
+            kk += u
         while kk < k:
             av = gl.load(a + rows * k + kk, mask=valid, other=0.0)
             bv = gl.load(b + kk * n + cols, mask=valid, other=0.0)
@@ -215,7 +214,16 @@ class Bound:
             import triton
 
             self.compiled = self.kernel[(triton.cdiv(self.n, TILE_N), triton.cdiv(self.m, TILE_M))](
-                self.a, self.b, self.out, self.m, self.n, self.k, num_warps=8
+                self.a,
+                self.b,
+                self.out,
+                self.m,
+                self.n,
+                self.k,
+                self.unroll,
+                TILE_M,
+                TILE_N,
+                num_warps=8,
             )
         return self.out
 

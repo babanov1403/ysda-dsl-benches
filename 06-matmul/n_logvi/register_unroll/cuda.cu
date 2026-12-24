@@ -30,43 +30,71 @@ void check(const torch::Tensor &a, const torch::Tensor &b,
 template <int U>
 __global__ void kernel(const float *__restrict__ a, const float *__restrict__ b,
                        float *__restrict__ c, int m, int n, int k) {
-  __shared__ float at[BM][BK];
-  __shared__ float bt[BK][BN];
-  const int tx = threadIdx.x, ty = threadIdx.y, tid = ty * TX + tx,
-            row0 = (int)blockIdx.y * BM, col0 = (int)blockIdx.x * BN;
+  static_assert(TY * TM == BM);
+  static_assert(TX * TN == BN);
+  static_assert(BK % U == 0, "U must divide BK");
+  constexpr int kThreads = TX * TY;
+  constexpr int kACopies = (BM * BK + kThreads - 1) / kThreads;
+  constexpr int kBCopies = (BK * BN + kThreads - 1) / kThreads;
+
+  __shared__ float a_tile[BM][BK];
+  __shared__ float b_tile[BK][BN];
+
+  const int tx = threadIdx.x;
+  const int ty = threadIdx.y;
+  const int tid = ty * TX + tx;
+  const int row0 = static_cast<int>(blockIdx.y) * BM;
+  const int col0 = static_cast<int>(blockIdx.x) * BN;
   float acc[TM][TN] = {};
   for (int k0 = 0; k0 < k; k0 += BK) {
+    // All threads use the identical flat p = tid + q*threads assignment.
 #pragma unroll
-    for (int q = 0; q < (BM * BK) / (TX * TY); ++q) {
-      int p = tid + q * TX * TY, ar = p / BK, ak = p - ar * BK, gr = row0 + ar,
-          gk = k0 + ak;
-      at[ar][ak] = (gr < m && gk < k) ? a[gr * k + gk] : 0.f;
+    for (int q = 0; q < kACopies; ++q) {
+      const int p = tid + q * kThreads;
+      if (p < BM * BK) {
+        const int ar = p / BK;
+        const int ak = p - ar * BK;
+        const int global_row = row0 + ar;
+        const int global_k = k0 + ak;
+        a_tile[ar][ak] = (global_row < m && global_k < k)
+                             ? a[global_row * k + global_k]
+                             : 0.0f;
+      }
     }
 #pragma unroll
-    for (int q = 0; q < (BK * BN) / (TX * TY); ++q) {
-      int p = tid + q * TX * TY, br = p / BN, bc = p - br * BN, gk = k0 + br,
-          gc = col0 + bc;
-      bt[br][bc] = (gk < k && gc < n) ? b[gk * n + gc] : 0.f;
+    for (int q = 0; q < kBCopies; ++q) {
+      const int p = tid + q * kThreads;
+      if (p < BK * BN) {
+        const int bk = p / BN;
+        const int bc = p - bk * BN;
+        const int global_k = k0 + bk;
+        const int global_col = col0 + bc;
+        b_tile[bk][bc] = (global_k < k && global_col < n)
+                             ? b[global_k * n + global_col]
+                             : 0.0f;
+      }
     }
     __syncthreads();
-    // Deliberately inhibit outer-loop unrolling; U is the only requested
-    // factor.
+    // The U-group wrapper is the sole intentional difference from
+    // controlled/cuda.cu's register_kernel inner-K loop.
 #pragma unroll 1
     for (int kk0 = 0; kk0 < BK; kk0 += U) {
 #pragma unroll
       for (int q = 0; q < U; ++q) {
-        float ar[TM], br[TN];
+        const int kk = kk0 + q;
+        float a_reg[TM];
+        float b_reg[TN];
 #pragma unroll
         for (int i = 0; i < TM; ++i)
-          ar[i] = at[ty + i * TY][kk0 + q];
+          a_reg[i] = a_tile[ty + i * TY][kk];
 #pragma unroll
         for (int j = 0; j < TN; ++j)
-          br[j] = bt[kk0 + q][tx + j * TX];
+          b_reg[j] = b_tile[kk][tx + j * TX];
 #pragma unroll
         for (int i = 0; i < TM; ++i) {
 #pragma unroll
           for (int j = 0; j < TN; ++j)
-            acc[i][j] = fmaf(ar[i], br[j], acc[i][j]);
+            acc[i][j] = fmaf(a_reg[i], b_reg[j], acc[i][j]);
         }
       }
     }
@@ -74,10 +102,10 @@ __global__ void kernel(const float *__restrict__ a, const float *__restrict__ b,
   }
 #pragma unroll
   for (int i = 0; i < TM; ++i) {
-    int row = row0 + ty + i * TY;
+    const int row = row0 + ty + i * TY;
 #pragma unroll
     for (int j = 0; j < TN; ++j) {
-      int col = col0 + tx + j * TX;
+      const int col = col0 + tx + j * TX;
       if (row < m && col < n)
         c[row * n + col] = acc[i][j];
     }
