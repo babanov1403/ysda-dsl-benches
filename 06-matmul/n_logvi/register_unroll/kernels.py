@@ -39,21 +39,24 @@ def _module():
 
 
 class CudaVariant:
-    def __init__(self, u, a, b, out, folder):
+    def __init__(self, u, a, b, out, folder, *, known_threads=False):
         if u not in UNROLLS:
             raise ValueError(f'U must be {UNROLLS}')
-        self.u, self.a, self.b, self.out, self.name, self.folder = (
+        if known_threads and u != 32:
+            raise ValueError('known_threads control is defined only for U=32')
+        self.u, self.a, self.b, self.out, self.known_threads, self.name, self.folder = (
             u,
             a,
             b,
             out,
-            f'cuda_register_u{u}',
+            known_threads,
+            f'cuda_register_u{u}' + ('_known_threads' if known_threads else ''),
             Path(folder),
         )
         self.module = _module()
 
     def __call__(self):
-        self.module.launch(self.a, self.b, self.out, self.u)
+        self.module.launch(self.a, self.b, self.out, self.u, self.known_threads)
         return self.out
 
     def assembly(self):
@@ -61,14 +64,19 @@ class CudaVariant:
 
         self.folder.mkdir(parents=True, exist_ok=True)
         all_ = so_asm(self.module.__file__)
-        entry, ptx = ptx_entry(all_['ptx'], f'kernelILi{self.u}E')
+        entry, ptx = ptx_entry(all_['ptx'], f'kernelILi{self.u}ELb{int(self.known_threads)}E')
         (self.folder / 'kernel.ptx').write_text(ptx)
         (self.folder / 'kernel.sass').write_text(sass_entry(all_['sass'], entry))
         r = {
-            **dict(self.module.resources(self.u)),
+            **dict(self.module.resources(self.u, self.known_threads)),
             'entry': entry,
             'features': static_features(ptx),
             'requested_unroll_honored': None,
+            'proven_fact': (
+                'tid < 128 from this variant\'s fixed dim3(32,4,1) launch'
+                if self.known_threads
+                else 'none'
+            ),
         }
         (self.folder / 'resources.json').write_text(json.dumps(r, indent=2))
         return r

@@ -27,7 +27,7 @@ void check(const torch::Tensor &a, const torch::Tensor &b,
   TORCH_CHECK(!c.is_alias_of(a) && !c.is_alias_of(b),
               "C must not overlap A or B");
 }
-template <int U>
+template <int U, bool KnownThreads>
 __global__ void kernel(const float *__restrict__ a, const float *__restrict__ b,
                        float *__restrict__ c, int m, int n, int k) {
   static_assert(TY * TM == BM);
@@ -43,6 +43,8 @@ __global__ void kernel(const float *__restrict__ a, const float *__restrict__ b,
   const int tx = threadIdx.x;
   const int ty = threadIdx.y;
   const int tid = ty * TX + tx;
+  if constexpr (KnownThreads)
+    __builtin_assume(tid < kThreads);
   const int row0 = static_cast<int>(blockIdx.y) * BM;
   const int col0 = static_cast<int>(blockIdx.x) * BN;
   float acc[TM][TN] = {};
@@ -111,49 +113,55 @@ __global__ void kernel(const float *__restrict__ a, const float *__restrict__ b,
     }
   }
 }
-template <int U>
+template <int U, bool KnownThreads>
 void launch_u(const torch::Tensor &a, const torch::Tensor &b,
               const torch::Tensor &c) {
   int m = a.size(0), k = a.size(1), n = b.size(1);
   if (!m || !n)
     return;
   auto s = c10::cuda::getCurrentCUDAStream(a.get_device());
-  kernel<U><<<dim3((n + BN - 1) / BN, (m + BM - 1) / BM), dim3(TX, TY), 0, s>>>(
-      a.data_ptr<float>(), b.data_ptr<float>(), c.data_ptr<float>(), m, n, k);
+  kernel<U, KnownThreads>
+      <<<dim3((n + BN - 1) / BN, (m + BM - 1) / BM), dim3(TX, TY), 0, s>>>(
+          a.data_ptr<float>(), b.data_ptr<float>(), c.data_ptr<float>(), m, n,
+          k);
   C10_CUDA_KERNEL_LAUNCH_CHECK();
 }
-template <int U> void attr(cudaFuncAttributes *x) {
-  C10_CUDA_CHECK(cudaFuncGetAttributes(x, kernel<U>));
+template <int U, bool KnownThreads> void attr(cudaFuncAttributes *x) {
+  C10_CUDA_CHECK(cudaFuncGetAttributes(x, kernel<U, KnownThreads>));
 }
 } // namespace
-void launch(torch::Tensor a, torch::Tensor b, torch::Tensor c, int u) {
+void launch(torch::Tensor a, torch::Tensor b, torch::Tensor c, int u,
+            bool known_threads) {
   check(a, b, c);
   c10::cuda::CUDAGuard g(a.device());
   if (u == 1)
-    launch_u<1>(a, b, c);
+    known_threads ? launch_u<1, true>(a, b, c) : launch_u<1, false>(a, b, c);
   else if (u == 4)
-    launch_u<4>(a, b, c);
+    known_threads ? launch_u<4, true>(a, b, c) : launch_u<4, false>(a, b, c);
   else if (u == 8)
-    launch_u<8>(a, b, c);
+    known_threads ? launch_u<8, true>(a, b, c) : launch_u<8, false>(a, b, c);
   else if (u == 32)
-    launch_u<32>(a, b, c);
+    known_threads ? launch_u<32, true>(a, b, c) : launch_u<32, false>(a, b, c);
   else
     TORCH_CHECK(false, "U must be 1,4,8,32");
 }
-pybind11::dict resources(int u) {
+pybind11::dict resources(int u, bool known_threads) {
   cudaFuncAttributes x{};
   if (u == 1)
-    attr<1>(&x);
+    known_threads ? attr<1, true>(&x) : attr<1, false>(&x);
   else if (u == 4)
-    attr<4>(&x);
+    known_threads ? attr<4, true>(&x) : attr<4, false>(&x);
   else if (u == 8)
-    attr<8>(&x);
+    known_threads ? attr<8, true>(&x) : attr<8, false>(&x);
   else if (u == 32)
-    attr<32>(&x);
+    known_threads ? attr<32, true>(&x) : attr<32, false>(&x);
   else
     TORCH_CHECK(false, "U must be 1,4,8,32");
   pybind11::dict r;
   r["requested_unroll"] = u;
+  r["known_threads"] = known_threads;
+  r["proven_fact"] =
+      known_threads ? "tid < 128 from fixed dim3(32,4,1) launch" : "none";
   r["num_regs"] = x.numRegs;
   r["shared_bytes"] = x.sharedSizeBytes;
   r["local_bytes"] = x.localSizeBytes;

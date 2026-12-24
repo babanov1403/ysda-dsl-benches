@@ -165,6 +165,14 @@ def main():
                     )
                     for u in US
                 }
+                rs['cuda_register_u32_known_threads'] = CudaVariant(
+                    32,
+                    a,
+                    b,
+                    o,
+                    art / 'kernels' / 'x'.join(map(str, s)) / 'cuda_u32_known_threads',
+                    known_threads=True,
+                )
                 rs.update(
                     {
                         v.name: v
