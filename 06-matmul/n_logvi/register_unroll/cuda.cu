@@ -1,5 +1,6 @@
-// Only U changes: this is controlled/cuda.cu's 64x64x32 register kernel
-// mapping, cooperative scalar copies, cache choice, and C ownership.
+// Match controlled/cuda.cu's tile, copies, cache policy and C ownership.
+// U controls inner-K grouping. The separate KnownThreads variant supplies
+// the valid linear-thread bound guaranteed by the fixed 32x4 launch.
 #include <c10/cuda/CUDAException.h>
 #include <c10/cuda/CUDAGuard.h>
 #include <c10/cuda/CUDAStream.h>
@@ -43,6 +44,7 @@ __global__ void kernel(const float *__restrict__ a, const float *__restrict__ b,
   const int tx = threadIdx.x;
   const int ty = threadIdx.y;
   const int tid = ty * TX + tx;
+  // launch_u always uses dim3(TX, TY), so 0 <= tid < TX*TY.
   if constexpr (KnownThreads)
     __builtin_assume(tid < kThreads);
   const int row0 = static_cast<int>(blockIdx.y) * BM;
