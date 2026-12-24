@@ -12,7 +12,10 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
+import cuda.bindings.driver as cuda
+import cutlass
 import torch
+from cutlass import cute
 
 HERE = Path(__file__).resolve().parent
 NLOGVI = HERE.parent
@@ -79,10 +82,6 @@ def _cuda_module():
 
 @lru_cache(maxsize=3)
 def _cute_launch(unroll: int):
-    import cuda.bindings.driver as cuda
-    import cutlass
-    from cutlass import cute
-
     @cute.kernel
     def kernel(
         a: cute.Tensor,
@@ -187,8 +186,6 @@ class Bound:
         if backend == 'cuda':
             self.module = _cuda_module()
         elif backend == 'cute':
-            from cuda.bindings import driver as cuda
-            from cutlass import cute
             from cutlass.base_dsl.compiler import DumpDir
             from cutlass.cute.runtime import from_dlpack
 
@@ -212,8 +209,6 @@ class Bound:
         if self.backend == 'cuda':
             self.module.launch(self.a, self.b, self.out, self.unroll)
         elif self.backend == 'cute':
-            from cuda.bindings import driver as cuda
-
             stream = cuda.CUstream(torch.cuda.current_stream(self.a.device).cuda_stream)
             self.compiled(*self.wrapped, self.m, self.n, self.k, stream)
         else:
