@@ -1,0 +1,5598 @@
+{
+  "allow_contended": true,
+  "cases": [
+    {
+      "backends": {
+        "torch_compile_reference": {
+          "capture": {
+            "calls_per_graph": 8,
+            "kernel_launches": [
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 0,
+                "grid": [
+                  16384,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 18,
+                "static_shared_bytes": 0
+              }
+            ],
+            "node_types": [
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "nodes": 24
+          },
+          "correctness": {
+            "atol": 0.002,
+            "c_canaries_intact": true,
+            "graph_replay": {
+              "atol": 0.002,
+              "c_canaries_intact": true,
+              "logical_c_poisoned_nan_before_run": true,
+              "max_abs_error": 0.0008087158203125,
+              "reference": "CPU FP64 small or GPU FP32 large",
+              "rtol": 0.002,
+              "status": "passed"
+            },
+            "logical_c_poisoned_nan_before_run": true,
+            "max_abs_error": 0.0008087158203125,
+            "preallocated_padded_fp32_c": true,
+            "reference": "CPU FP64 small or GPU FP32 large",
+            "rtol": 0.002,
+            "status": "passed"
+          },
+          "family": "library_control",
+          "status": "prepared"
+        },
+        "torch_reference": {
+          "capture": {
+            "calls_per_graph": 8,
+            "kernel_launches": [
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  384,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 213156,
+                "grid": [
+                  2,
+                  66,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 384,
+                "num_regs": 168,
+                "static_shared_bytes": 0
+              }
+            ],
+            "node_types": [
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0,
+              2,
+              0
+            ],
+            "nodes": 16
+          },
+          "correctness": {
+            "atol": 0.002,
+            "c_canaries_intact": true,
+            "graph_replay": {
+              "atol": 0.002,
+              "c_canaries_intact": true,
+              "logical_c_poisoned_nan_before_run": true,
+              "max_abs_error": 0.0008087158203125,
+              "reference": "CPU FP64 small or GPU FP32 large",
+              "rtol": 0.002,
+              "status": "passed"
+            },
+            "logical_c_poisoned_nan_before_run": true,
+            "max_abs_error": 0.0008087158203125,
+            "preallocated_padded_fp32_c": true,
+            "reference": "CPU FP64 small or GPU FP32 large",
+            "rtol": 0.002,
+            "status": "passed"
+          },
+          "family": "library_control",
+          "status": "prepared"
+        },
+        "triton_tma_s3_g1_ws0_a0": {
+          "assembly": {
+            "artifacts": {
+              "cubin": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g1_ws0_a0/kernel.cubin",
+              "llir": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g1_ws0_a0/kernel.llir",
+              "ptx": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g1_ws0_a0/kernel.ptx",
+              "sass": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g1_ws0_a0/kernel.sass",
+              "ttgir": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g1_ws0_a0/kernel.ttgir",
+              "ttir": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g1_ws0_a0/kernel.ttir"
+            },
+            "compiler_resource_metadata": {
+              "arch": "sm90",
+              "num_stages": 3,
+              "num_warps": 4,
+              "shared": 49176
+            },
+            "entry": "_tma_dot_gemm",
+            "features": {
+              "barrier": 12,
+              "cp_async_cache_policy_by_width": {},
+              "cp_async_commit": 0,
+              "cp_async_copy": 0,
+              "cp_async_copy_widths_bytes": [],
+              "cp_async_wait": 0,
+              "fma_fp32": 0,
+              "global_load": 0,
+              "global_store": 32,
+              "global_vector2": 0,
+              "global_vector4": 0,
+              "int_div": 2,
+              "ldmatrix": 0,
+              "local_load": 0,
+              "local_store": 0,
+              "meaning": "static instructions in this entry; not dynamic work or memory traffic",
+              "mma": 0,
+              "shared_load": 16,
+              "shared_store": 16,
+              "shuffle": 0,
+              "stmatrix": 0,
+              "tma_copy": 6,
+              "wgmma": 4,
+              "xor": 6
+            },
+            "num_regs": 58,
+            "num_warps": 4,
+            "shared_bytes": 49176,
+            "spills": 0
+          },
+          "capture": {
+            "calls_per_graph": 8,
+            "kernel_launches": [
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              }
+            ],
+            "node_types": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "nodes": 8
+          },
+          "correctness": {
+            "atol": 0.002,
+            "c_canaries_intact": true,
+            "graph_replay": {
+              "atol": 0.002,
+              "c_canaries_intact": true,
+              "logical_c_poisoned_nan_before_run": true,
+              "max_abs_error": 0.0008087158203125,
+              "reference": "CPU FP64 small or GPU FP32 large",
+              "rtol": 0.002,
+              "status": "passed"
+            },
+            "logical_c_poisoned_nan_before_run": true,
+            "max_abs_error": 0.0008087158203125,
+            "reference": "CPU FP64 small or GPU FP32 large",
+            "rtol": 0.002,
+            "status": "passed"
+          },
+          "emitted_resources": null,
+          "execution_contract": {},
+          "family": "automatic_layout",
+          "guard_checks": {
+            "checks": {
+              "tma": true,
+              "wgmma": true
+            },
+            "features": {
+              "barrier": 12,
+              "cp_async_cache_policy_by_width": {},
+              "cp_async_commit": 0,
+              "cp_async_copy": 0,
+              "cp_async_copy_widths_bytes": [],
+              "cp_async_wait": 0,
+              "fma_fp32": 0,
+              "global_load": 0,
+              "global_store": 32,
+              "global_vector2": 0,
+              "global_vector4": 0,
+              "int_div": 2,
+              "ldmatrix": 0,
+              "local_load": 0,
+              "local_store": 0,
+              "meaning": "static instructions in this entry; not dynamic work or memory traffic",
+              "mma": 0,
+              "shared_load": 16,
+              "shared_store": 16,
+              "shuffle": 0,
+              "stmatrix": 0,
+              "tma_copy": 6,
+              "wgmma": 4,
+              "xor": 6
+            },
+            "status": "observed"
+          },
+          "requests": {
+            "alignment_proof": false,
+            "bk": 64,
+            "bm": 64,
+            "bn": 64,
+            "group_m": 1,
+            "num_stages": 3,
+            "num_warps": 4,
+            "warp_specialize": false
+          },
+          "status": "prepared"
+        },
+        "triton_tma_s3_g4_ws0_a0": {
+          "assembly": {
+            "artifacts": {
+              "cubin": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g4_ws0_a0/kernel.cubin",
+              "llir": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g4_ws0_a0/kernel.llir",
+              "ptx": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g4_ws0_a0/kernel.ptx",
+              "sass": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g4_ws0_a0/kernel.sass",
+              "ttgir": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g4_ws0_a0/kernel.ttgir",
+              "ttir": "/home/nlogvinenko/ysda-dsl-benches/06-matmul/n_logvi/.artifacts/advanced/contended_groupm4096_20261224T122038Z/4096x4096x4096/triton_tma_s3_g4_ws0_a0/kernel.ttir"
+            },
+            "compiler_resource_metadata": {
+              "arch": "sm90",
+              "num_stages": 3,
+              "num_warps": 4,
+              "shared": 49176
+            },
+            "entry": "_tma_dot_gemm",
+            "features": {
+              "barrier": 12,
+              "cp_async_cache_policy_by_width": {},
+              "cp_async_commit": 0,
+              "cp_async_copy": 0,
+              "cp_async_copy_widths_bytes": [],
+              "cp_async_wait": 0,
+              "fma_fp32": 0,
+              "global_load": 0,
+              "global_store": 32,
+              "global_vector2": 0,
+              "global_vector4": 0,
+              "int_div": 2,
+              "ldmatrix": 0,
+              "local_load": 0,
+              "local_store": 0,
+              "meaning": "static instructions in this entry; not dynamic work or memory traffic",
+              "mma": 0,
+              "shared_load": 16,
+              "shared_store": 16,
+              "shuffle": 0,
+              "stmatrix": 0,
+              "tma_copy": 6,
+              "wgmma": 4,
+              "xor": 6
+            },
+            "num_regs": 58,
+            "num_warps": 4,
+            "shared_bytes": 49176,
+            "spills": 0
+          },
+          "capture": {
+            "calls_per_graph": 8,
+            "kernel_launches": [
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              },
+              {
+                "block": [
+                  128,
+                  1,
+                  1
+                ],
+                "dynamic_shared_bytes": 49176,
+                "grid": [
+                  4096,
+                  1,
+                  1
+                ],
+                "local_bytes": 0,
+                "max_threads_per_block": 1024,
+                "num_regs": 58,
+                "static_shared_bytes": 0
+              }
+            ],
+            "node_types": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "nodes": 8
+          },
+          "correctness": {
+            "atol": 0.002,
+            "c_canaries_intact": true,
+            "graph_replay": {
+              "atol": 0.002,
+              "c_canaries_intact": true,
+              "logical_c_poisoned_nan_before_run": true,
+              "max_abs_error": 0.0008087158203125,
+              "reference": "CPU FP64 small or GPU FP32 large",
+              "rtol": 0.002,
+              "status": "passed"
+            },
+            "logical_c_poisoned_nan_before_run": true,
+            "max_abs_error": 0.0008087158203125,
+            "reference": "CPU FP64 small or GPU FP32 large",
+            "rtol": 0.002,
+            "status": "passed"
+          },
+          "emitted_resources": null,
+          "execution_contract": {},
+          "family": "automatic_layout",
+          "guard_checks": {
+            "checks": {
+              "tma": true,
+              "wgmma": true
+            },
+            "features": {
+              "barrier": 12,
+              "cp_async_cache_policy_by_width": {},
+              "cp_async_commit": 0,
+              "cp_async_copy": 0,
+              "cp_async_copy_widths_bytes": [],
+              "cp_async_wait": 0,
+              "fma_fp32": 0,
+              "global_load": 0,
+              "global_store": 32,
+              "global_vector2": 0,
+              "global_vector4": 0,
+              "int_div": 2,
+              "ldmatrix": 0,
+              "local_load": 0,
+              "local_store": 0,
+              "meaning": "static instructions in this entry; not dynamic work or memory traffic",
+              "mma": 0,
+              "shared_load": 16,
+              "shared_store": 16,
+              "shuffle": 0,
+              "stmatrix": 0,
+              "tma_copy": 6,
+              "wgmma": 4,
+              "xor": 6
+            },
+            "status": "observed"
+          },
+          "requests": {
+            "alignment_proof": false,
+            "bk": 64,
+            "bm": 64,
+            "bn": 64,
+            "group_m": 4,
+            "num_stages": 3,
+            "num_warps": 4,
+            "warp_specialize": false
+          },
+          "status": "prepared"
+        }
+      },
+      "measurements": {
+        "cuda_graph": {
+          "complete_block": true,
+          "observations": [
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1020.9120512008667,
+              "position": 0,
+              "round": 0,
+              "samples_us": [
+                1293.444037437439,
+                946.3440179824829,
+                1020.9120512008667
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.07199370861053,
+              "position": 1,
+              "round": 0,
+              "samples_us": [
+                231.07199370861053,
+                231.25599324703217,
+                230.94800114631653
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.5840039253235,
+              "position": 2,
+              "round": 0,
+              "samples_us": [
+                190.5840039253235,
+                190.76000154018402,
+                190.45600295066833
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 767.4679756164551,
+              "position": 3,
+              "round": 0,
+              "samples_us": [
+                764.3920183181763,
+                768.6880230903625,
+                767.4679756164551
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.11599683761597,
+              "position": 0,
+              "round": 1,
+              "samples_us": [
+                231.11599683761597,
+                230.85999488830566,
+                231.3240021467209
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.73599576950073,
+              "position": 1,
+              "round": 1,
+              "samples_us": [
+                190.91199338436127,
+                190.73599576950073,
+                190.18800556659698
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1031.1800241470337,
+              "position": 2,
+              "round": 1,
+              "samples_us": [
+                1031.1800241470337,
+                1026.7720222473145,
+                1035.588026046753
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 756.663978099823,
+              "position": 3,
+              "round": 1,
+              "samples_us": [
+                758.6079835891724,
+                744.6280121803284,
+                756.663978099823
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.41599333286285,
+              "position": 0,
+              "round": 2,
+              "samples_us": [
+                190.21999835968018,
+                190.82799553871155,
+                190.41599333286285
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 766.5960192680359,
+              "position": 1,
+              "round": 2,
+              "samples_us": [
+                765.9119963645935,
+                766.5960192680359,
+                1028.8920402526855
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1025.6439447402954,
+              "position": 2,
+              "round": 2,
+              "samples_us": [
+                1025.6439447402954,
+                1014.5440101623535,
+                1029.1880369186401
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.3919961452484,
+              "position": 3,
+              "round": 2,
+              "samples_us": [
+                231.3919961452484,
+                231.47200047969818,
+                231.24000430107117
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1031.6519737243652,
+              "position": 0,
+              "round": 3,
+              "samples_us": [
+                1031.6519737243652,
+                1036.2880229949951,
+                887.287974357605
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 610.2359890937805,
+              "position": 1,
+              "round": 3,
+              "samples_us": [
+                751.7920136451721,
+                520.0960040092468,
+                610.2359890937805
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.09200596809387,
+              "position": 2,
+              "round": 3,
+              "samples_us": [
+                231.42799735069275,
+                231.09200596809387,
+                230.87599873542786
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.88800251483917,
+              "position": 3,
+              "round": 3,
+              "samples_us": [
+                190.88800251483917,
+                190.95200300216675,
+                190.45600295066833
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1036.3479852676392,
+              "position": 0,
+              "round": 4,
+              "samples_us": [
+                1038.8760566711426,
+                1036.3479852676392,
+                1027.4200439453125
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.46400487422943,
+              "position": 1,
+              "round": 4,
+              "samples_us": [
+                190.8320039510727,
+                190.46400487422943,
+                190.17599523067474
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 230.71999847888947,
+              "position": 2,
+              "round": 4,
+              "samples_us": [
+                230.71999847888947,
+                230.32799363136292,
+                230.92800378799438
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 760.9440088272095,
+              "position": 3,
+              "round": 4,
+              "samples_us": [
+                1016.4159536361694,
+                760.9440088272095,
+                743.3599829673767
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1021.3680267333984,
+              "position": 0,
+              "round": 5,
+              "samples_us": [
+                863.5920286178589,
+                1021.3680267333984,
+                1029.6560525894165
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1035.8279943466187,
+              "position": 1,
+              "round": 5,
+              "samples_us": [
+                1040.2719974517822,
+                1035.8279943466187,
+                1032.2999954223633
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.49599766731262,
+              "position": 2,
+              "round": 5,
+              "samples_us": [
+                190.49599766731262,
+                190.528005361557,
+                190.40000438690186
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.0120016336441,
+              "position": 3,
+              "round": 5,
+              "samples_us": [
+                230.97999393939972,
+                231.22400045394897,
+                231.0120016336441
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 230.97999393939972,
+              "position": 0,
+              "round": 6,
+              "samples_us": [
+                230.68800568580627,
+                230.97999393939972,
+                231.12399876117706
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 753.2399892807007,
+              "position": 1,
+              "round": 6,
+              "samples_us": [
+                478.1799912452698,
+                753.2399892807007,
+                759.2999935150146
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 871.6560006141663,
+              "position": 2,
+              "round": 6,
+              "samples_us": [
+                768.3719992637634,
+                871.6560006141663,
+                1032.0080518722534
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.88800251483917,
+              "position": 3,
+              "round": 6,
+              "samples_us": [
+                190.37599861621857,
+                190.88800251483917,
+                190.9240037202835
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.86000323295593,
+              "position": 0,
+              "round": 7,
+              "samples_us": [
+                190.9240037202835,
+                190.86000323295593,
+                190.51599502563477
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.27199709415436,
+              "position": 1,
+              "round": 7,
+              "samples_us": [
+                231.1519980430603,
+                231.28800094127655,
+                231.27199709415436
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 758.0440044403076,
+              "position": 2,
+              "round": 7,
+              "samples_us": [
+                763.2359862327576,
+                758.0440044403076,
+                749.8360276222229
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 768.5480117797852,
+              "position": 3,
+              "round": 7,
+              "samples_us": [
+                766.0920023918152,
+                842.9319858551025,
+                768.5480117797852
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1019.8639631271362,
+              "position": 0,
+              "round": 8,
+              "samples_us": [
+                1019.8639631271362,
+                1025.9920358657837,
+                1015.023946762085
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 230.9200018644333,
+              "position": 1,
+              "round": 8,
+              "samples_us": [
+                230.89599609375,
+                230.93199729919434,
+                230.9200018644333
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.4519945383072,
+              "position": 2,
+              "round": 8,
+              "samples_us": [
+                190.50799310207367,
+                190.4439926147461,
+                190.4519945383072
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 769.9559926986694,
+              "position": 3,
+              "round": 8,
+              "samples_us": [
+                872.8560209274292,
+                764.9279832839966,
+                769.9559926986694
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.12399876117706,
+              "position": 0,
+              "round": 9,
+              "samples_us": [
+                230.93999922275543,
+                231.12399876117706,
+                231.21200501918793
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.62800705432892,
+              "position": 1,
+              "round": 9,
+              "samples_us": [
+                190.62800705432892,
+                190.36400318145752,
+                190.8079981803894
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1295.9959506988525,
+              "position": 2,
+              "round": 9,
+              "samples_us": [
+                1295.9959506988525,
+                1077.3279666900635,
+                1296.5960502624512
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1139.404058456421,
+              "position": 3,
+              "round": 9,
+              "samples_us": [
+                1289.631962776184,
+                1139.404058456421,
+                1011.9800567626953
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.1959925889969,
+              "position": 0,
+              "round": 10,
+              "samples_us": [
+                190.1959925889969,
+                189.98000025749207,
+                190.35600125789642
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1034.8559617996216,
+              "position": 1,
+              "round": 10,
+              "samples_us": [
+                1030.1799774169922,
+                1034.8559617996216,
+                1037.768006324768
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1020.0079679489136,
+              "position": 2,
+              "round": 10,
+              "samples_us": [
+                929.4559955596924,
+                1020.0079679489136,
+                1023.9360332489014
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.01599514484406,
+              "position": 3,
+              "round": 10,
+              "samples_us": [
+                231.67599737644196,
+                231.01599514484406,
+                231.00000619888306
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1029.5759439468384,
+              "position": 0,
+              "round": 11,
+              "samples_us": [
+                1030.3000211715698,
+                1027.451992034912,
+                1029.5759439468384
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1021.4439630508423,
+              "position": 1,
+              "round": 11,
+              "samples_us": [
+                1023.7840414047241,
+                1019.7479724884033,
+                1021.4439630508423
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.33599758148193,
+              "position": 2,
+              "round": 11,
+              "samples_us": [
+                231.38000071048737,
+                231.33599758148193,
+                231.0439944267273
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.64399600028992,
+              "position": 3,
+              "round": 11,
+              "samples_us": [
+                190.64399600028992,
+                190.52399694919586,
+                190.86399674415588
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1024.399995803833,
+              "position": 0,
+              "round": 12,
+              "samples_us": [
+                829.3160200119019,
+                1024.399995803833,
+                1031.4559936523438
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.67199528217316,
+              "position": 1,
+              "round": 12,
+              "samples_us": [
+                190.59200584888458,
+                191.03999435901642,
+                190.67199528217316
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 230.80000281333923,
+              "position": 2,
+              "round": 12,
+              "samples_us": [
+                230.82399368286133,
+                230.80000281333923,
+                230.75999319553375
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1021.3320255279541,
+              "position": 3,
+              "round": 12,
+              "samples_us": [
+                1021.0200548171997,
+                1021.3320255279541,
+                1024.459958076477
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 803.924024105072,
+              "position": 0,
+              "round": 13,
+              "samples_us": [
+                1029.9439430236816,
+                803.924024105072,
+                756.8920254707336
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1033.1480503082275,
+              "position": 1,
+              "round": 13,
+              "samples_us": [
+                1028.39195728302,
+                1034.9080562591553,
+                1033.1480503082275
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.35600125789642,
+              "position": 2,
+              "round": 13,
+              "samples_us": [
+                190.30800461769104,
+                190.35600125789642,
+                190.68799912929535
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.06800019741058,
+              "position": 3,
+              "round": 13,
+              "samples_us": [
+                231.2680035829544,
+                230.95600306987762,
+                231.06800019741058
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 230.8879941701889,
+              "position": 0,
+              "round": 14,
+              "samples_us": [
+                231.00799322128296,
+                230.7319939136505,
+                230.8879941701889
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 807.6599836349487,
+              "position": 1,
+              "round": 14,
+              "samples_us": [
+                1020.5279588699341,
+                781.0479998588562,
+                807.6599836349487
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1030.3759574890137,
+              "position": 2,
+              "round": 14,
+              "samples_us": [
+                1029.6239852905273,
+                1033.0359935760498,
+                1030.3759574890137
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.5599981546402,
+              "position": 3,
+              "round": 14,
+              "samples_us": [
+                190.5599981546402,
+                190.61599671840668,
+                190.41599333286285
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.35199284553528,
+              "position": 0,
+              "round": 15,
+              "samples_us": [
+                190.33600389957428,
+                190.45600295066833,
+                190.35199284553528
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.0360074043274,
+              "position": 1,
+              "round": 15,
+              "samples_us": [
+                231.2680035829544,
+                231.0360074043274,
+                230.7959944009781
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1021.9199657440186,
+              "position": 2,
+              "round": 15,
+              "samples_us": [
+                1021.9199657440186,
+                1025.215983390808,
+                1019.5519924163818
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 794.8319911956787,
+              "position": 3,
+              "round": 15,
+              "samples_us": [
+                1031.6200256347656,
+                794.8319911956787,
+                771.5160250663757
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 756.6440105438232,
+              "position": 0,
+              "round": 16,
+              "samples_us": [
+                756.6440105438232,
+                618.8759803771973,
+                758.6320042610168
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 230.92800378799438,
+              "position": 1,
+              "round": 16,
+              "samples_us": [
+                230.92800378799438,
+                231.22799396514893,
+                230.880007147789
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.59200584888458,
+              "position": 2,
+              "round": 16,
+              "samples_us": [
+                190.8160001039505,
+                190.57199358940125,
+                190.59200584888458
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1032.1760177612305,
+              "position": 3,
+              "round": 16,
+              "samples_us": [
+                1031.4279794692993,
+                1033.57994556427,
+                1032.1760177612305
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.10400140285492,
+              "position": 0,
+              "round": 17,
+              "samples_us": [
+                230.85999488830566,
+                231.31200671195984,
+                231.10400140285492
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.37599861621857,
+              "position": 1,
+              "round": 17,
+              "samples_us": [
+                190.37599861621857,
+                190.37599861621857,
+                190.83599746227264
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1033.8040590286255,
+              "position": 2,
+              "round": 17,
+              "samples_us": [
+                1036.5760326385498,
+                1032.7359437942505,
+                1033.8040590286255
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1021.0479497909546,
+              "position": 3,
+              "round": 17,
+              "samples_us": [
+                1022.4360227584839,
+                1021.0479497909546,
+                1010.7200145721436
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.4039978981018,
+              "position": 0,
+              "round": 18,
+              "samples_us": [
+                190.56400656700134,
+                190.3800070285797,
+                190.4039978981018
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1031.615972518921,
+              "position": 1,
+              "round": 18,
+              "samples_us": [
+                1027.3280143737793,
+                1031.7360162734985,
+                1031.615972518921
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1027.567982673645,
+              "position": 2,
+              "round": 18,
+              "samples_us": [
+                1016.4159536361694,
+                1028.3039808273315,
+                1027.567982673645
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 231.24000430107117,
+              "position": 3,
+              "round": 18,
+              "samples_us": [
+                231.24000430107117,
+                231.24000430107117,
+                231.4320057630539
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "median_us": 1032.3959589004517,
+              "position": 0,
+              "round": 19,
+              "samples_us": [
+                1030.9120416641235,
+                1032.4840545654297,
+                1032.3959589004517
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "median_us": 1008.9160203933716,
+              "position": 1,
+              "round": 19,
+              "samples_us": [
+                1008.9160203933716,
+                927.9159903526306,
+                1015.7159566879272
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "median_us": 230.80000281333923,
+              "position": 2,
+              "round": 19,
+              "samples_us": [
+                230.80000281333923,
+                230.77599704265594,
+                230.84799945354462
+              ],
+              "timing_method": "cuda_graph"
+            },
+            {
+              "implementation": "torch_reference",
+              "median_us": 190.45600295066833,
+              "position": 3,
+              "round": 19,
+              "samples_us": [
+                190.3200000524521,
+                190.47600030899048,
+                190.45600295066833
+              ],
+              "timing_method": "cuda_graph"
+            }
+          ],
+          "paired_ratios": {
+            "torch_compile_reference": {
+              "candidate": "torch_compile_reference",
+              "ci95_high": 4.472152768292901,
+              "ci95_low": 4.106102113312239,
+              "median_ratio": 4.46220406541939,
+              "paired_ratios": [
+                3.3213370573339915,
+                4.461742320985031,
+                3.3129755222252,
+                4.464247776129487,
+                4.491799549671302,
+                4.483870911561172,
+                3.773729428890951,
+                3.3231347566341873,
+                3.3342975337003904,
+                5.607362098463947,
+                4.479585758340154,
+                4.450565215576524,
+                4.438474797733526,
+                4.47118618512978,
+                4.462665809853749,
+                3.440294870594233,
+                4.469687525246307,
+                4.473328253743747,
+                4.461234878614566,
+                4.47311935145602
+              ],
+              "paired_rounds": 20,
+              "reference": "triton_tma_s3_g1_ws0_a0",
+              "resampling_unit": "round"
+            },
+            "torch_reference": {
+              "candidate": "torch_reference",
+              "ci95_high": 5.424052619980475,
+              "ci95_low": 4.969449328756412,
+              "median_ratio": 5.406707866249803,
+              "paired_ratios": [
+                4.026927548007502,
+                5.406321024968914,
+                4.025901426924591,
+                5.404488287021429,
+                5.441175018618236,
+                5.437531533631572,
+                4.566321555732167,
+                4.026763065919719,
+                4.0427825109691975,
+                6.798560037033248,
+                5.44099771878942,
+                5.400515964558741,
+                5.372577101780657,
+                5.427451950456278,
+                5.407094707530693,
+                4.175590595684807,
+                5.415631223166915,
+                5.43032770172192,
+                5.418037351668472,
+                5.4206532895046715
+              ],
+              "paired_rounds": 20,
+              "reference": "triton_tma_s3_g1_ws0_a0",
+              "resampling_unit": "round"
+            },
+            "triton_tma_s3_g4_ws0_a0": {
+              "candidate": "triton_tma_s3_g4_ws0_a0",
+              "ci95_high": 1.2164817487333304,
+              "ci95_low": 1.0059503243870545,
+              "median_ratio": 1.0143570969143811,
+              "paired_ratios": [
+                0.7517473955897638,
+                1.3627978257093603,
+                0.7474289915123973,
+                1.6905787140748625,
+                1.3619241011764989,
+                1.014157450825504,
+                1.1572088750181013,
+                1.0138567250422792,
+                0.7549595049302539,
+                1.1374331529541597,
+                1.0145567430032583,
+                1.0079612599321723,
+                1.003003891192282,
+                1.2851314543788235,
+                1.2757546224485594,
+                0.7777830141688187,
+                1.3641501199743509,
+                1.012493153960382,
+                1.0039393888419366,
+                1.0232724409489755
+              ],
+              "paired_rounds": 20,
+              "reference": "triton_tma_s3_g1_ws0_a0",
+              "resampling_unit": "round"
+            }
+          },
+          "quiet_block": false,
+          "snapshots": [
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "508.83",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 55,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 0,
+              "timestamp": "2026-12-24T12:20:47.327016+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "520.56",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 55,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 0,
+              "timestamp": "2026-12-24T12:20:47.498362+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "522.26",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 55,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 1,
+              "timestamp": "2026-12-24T12:20:47.674163+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "529.72",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 57,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 1,
+              "timestamp": "2026-12-24T12:20:47.854215+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "528.00",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 58,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 2,
+              "timestamp": "2026-12-24T12:20:48.024861+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "538.94",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 55,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 2,
+              "timestamp": "2026-12-24T12:20:48.189527+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "540.66",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 63,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 3,
+              "timestamp": "2026-12-24T12:20:48.360738+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "540.19",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 54,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 3,
+              "timestamp": "2026-12-24T12:20:48.515664+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "537.72",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 64,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 4,
+              "timestamp": "2026-12-24T12:20:48.685814+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "533.78",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 64,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 4,
+              "timestamp": "2026-12-24T12:20:48.868958+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "537.66",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 49,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 5,
+              "timestamp": "2026-12-24T12:20:49.044685+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "539.36",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 63,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 5,
+              "timestamp": "2026-12-24T12:20:49.221423+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "538.56",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 54,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 6,
+              "timestamp": "2026-12-24T12:20:49.392361+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "534.23",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 58,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 6,
+              "timestamp": "2026-12-24T12:20:49.543761+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "533.37",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 58,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 7,
+              "timestamp": "2026-12-24T12:20:49.718284+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "540.40",
+                "temperature.gpu": 54,
+                "utilization.gpu": 100,
+                "utilization.memory": 58,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 7,
+              "timestamp": "2026-12-24T12:20:49.879105+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "540.01",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 52,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 8,
+              "timestamp": "2026-12-24T12:20:50.051676+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "542.64",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 59,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 8,
+              "timestamp": "2026-12-24T12:20:50.223246+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "546.21",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 54,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 9,
+              "timestamp": "2026-12-24T12:20:50.399913+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "539.93",
+                "temperature.gpu": 54,
+                "utilization.gpu": 100,
+                "utilization.memory": 53,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 9,
+              "timestamp": "2026-12-24T12:20:50.608044+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "536.72",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 59,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 10,
+              "timestamp": "2026-12-24T12:20:50.784353+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "528.05",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 52,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 10,
+              "timestamp": "2026-12-24T12:20:50.969944+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "533.74",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 63,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 11,
+              "timestamp": "2026-12-24T12:20:51.142939+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "525.59",
+                "temperature.gpu": 52,
+                "utilization.gpu": 100,
+                "utilization.memory": 51,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 11,
+              "timestamp": "2026-12-24T12:20:51.326769+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "527.75",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 58,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 12,
+              "timestamp": "2026-12-24T12:20:51.499957+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "530.41",
+                "temperature.gpu": 54,
+                "utilization.gpu": 100,
+                "utilization.memory": 56,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 12,
+              "timestamp": "2026-12-24T12:20:51.685234+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "534.05",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 56,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 13,
+              "timestamp": "2026-12-24T12:20:51.854692+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "532.19",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 56,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 13,
+              "timestamp": "2026-12-24T12:20:52.039904+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "539.81",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 61,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 14,
+              "timestamp": "2026-12-24T12:20:52.211325+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "539.73",
+                "temperature.gpu": 54,
+                "utilization.gpu": 100,
+                "utilization.memory": 54,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 14,
+              "timestamp": "2026-12-24T12:20:52.397114+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "544.55",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 63,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 15,
+              "timestamp": "2026-12-24T12:20:52.569248+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "537.70",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 50,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 15,
+              "timestamp": "2026-12-24T12:20:52.740196+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "539.17",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 63,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 16,
+              "timestamp": "2026-12-24T12:20:52.908948+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "538.55",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 63,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 16,
+              "timestamp": "2026-12-24T12:20:53.071421+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "536.41",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 51,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 17,
+              "timestamp": "2026-12-24T12:20:53.242158+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "535.99",
+                "temperature.gpu": 54,
+                "utilization.gpu": 100,
+                "utilization.memory": 56,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 17,
+              "timestamp": "2026-12-24T12:20:53.424188+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "532.87",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 50,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 18,
+              "timestamp": "2026-12-24T12:20:53.600041+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "542.60",
+                "temperature.gpu": 54,
+                "utilization.gpu": 100,
+                "utilization.memory": 62,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 18,
+              "timestamp": "2026-12-24T12:20:53.784124+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "542.01",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 54,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "before",
+              "round": 19,
+              "timestamp": "2026-12-24T12:20:53.954606+00:00"
+            },
+            {
+              "compute_processes": [
+                {
+                  "memory_mib": "6974",
+                  "pid": 1253956
+                },
+                {
+                  "memory_mib": "9012",
+                  "pid": 1397805
+                },
+                {
+                  "memory_mib": "8630",
+                  "pid": 1398578
+                },
+                {
+                  "memory_mib": "1328",
+                  "pid": 1474268
+                }
+              ],
+              "foreign_compute_pids": [
+                1253956,
+                1397805,
+                1398578
+              ],
+              "gpu": {
+                "clocks.mem": 2619,
+                "clocks.sm": 1980,
+                "driver_version": "580.95.05",
+                "index": 1,
+                "memory.total": 81559,
+                "memory.used": 25990,
+                "name": "NVIDIA H100 80GB HBM3",
+                "power.draw": "533.21",
+                "temperature.gpu": 53,
+                "utilization.gpu": 100,
+                "utilization.memory": 59,
+                "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+              },
+              "idle_resident_baseline_pids": [],
+              "idle_resident_check": {
+                "active_pids": [],
+                "eligible": false,
+                "reason": "foreign_context",
+                "unexpected_pids": [
+                  1253956,
+                  1397805,
+                  1398578
+                ],
+                "unknown_pids": []
+              },
+              "phase": "after",
+              "round": 19,
+              "timestamp": "2026-12-24T12:20:54.136944+00:00"
+            }
+          ],
+          "status": "complete",
+          "summary": [
+            {
+              "implementation": "triton_tma_s3_g4_ws0_a0",
+              "max_round_us": 1139.404058456421,
+              "median_us": 1019.9359655380249,
+              "min_round_us": 610.2359890937805,
+              "rounds": 20
+            },
+            {
+              "implementation": "torch_compile_reference",
+              "max_round_us": 231.3919961452484,
+              "median_us": 231.052003800869,
+              "min_round_us": 230.71999847888947,
+              "rounds": 20
+            },
+            {
+              "implementation": "torch_reference",
+              "max_round_us": 190.88800251483917,
+              "median_us": 190.5279979109764,
+              "min_round_us": 190.1959925889969,
+              "rounds": 20
+            },
+            {
+              "implementation": "triton_tma_s3_g1_ws0_a0",
+              "max_round_us": 1295.9959506988525,
+              "median_us": 1031.3979983329773,
+              "min_round_us": 766.5960192680359,
+              "rounds": 20
+            }
+          ]
+        }
+      },
+      "shape": [
+        4096,
+        4096,
+        4096
+      ],
+      "strides": {
+        "lda": 4096,
+        "ldb": 4096,
+        "ldc": 4096
+      }
+    }
+  ],
+  "git_revision": "577cc69a2a9148de14dc624bfe32c7cf47d6de0b",
+  "measurements": [
+    {
+      "classification": "contended_diagnostic",
+      "complete_block": true,
+      "config": "triton_tma_s3_g4_ws0_a0",
+      "family": "automatic_layout",
+      "precision": "fp16_inputs_fp32_accumulator_output",
+      "quiet_block": false,
+      "quiet_validations": [
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 19
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 19
+        }
+      ],
+      "shape": [
+        4096,
+        4096,
+        4096
+      ],
+      "summary": {
+        "implementation": "triton_tma_s3_g4_ws0_a0",
+        "max_round_us": 1139.404058456421,
+        "median_us": 1019.9359655380249,
+        "min_round_us": 610.2359890937805,
+        "rounds": 20
+      },
+      "timing_method": "cuda_graph",
+      "validity": "diagnostic"
+    },
+    {
+      "classification": "contended_diagnostic",
+      "complete_block": true,
+      "config": "torch_compile_reference",
+      "family": "library_control",
+      "precision": "fp16_inputs_fp32_accumulator_output",
+      "quiet_block": false,
+      "quiet_validations": [
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 19
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 19
+        }
+      ],
+      "shape": [
+        4096,
+        4096,
+        4096
+      ],
+      "summary": {
+        "implementation": "torch_compile_reference",
+        "max_round_us": 231.3919961452484,
+        "median_us": 231.052003800869,
+        "min_round_us": 230.71999847888947,
+        "rounds": 20
+      },
+      "timing_method": "cuda_graph",
+      "validity": "diagnostic"
+    },
+    {
+      "classification": "contended_diagnostic",
+      "complete_block": true,
+      "config": "torch_reference",
+      "family": "library_control",
+      "precision": "fp16_inputs_fp32_accumulator_output",
+      "quiet_block": false,
+      "quiet_validations": [
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 19
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 19
+        }
+      ],
+      "shape": [
+        4096,
+        4096,
+        4096
+      ],
+      "summary": {
+        "implementation": "torch_reference",
+        "max_round_us": 190.88800251483917,
+        "median_us": 190.5279979109764,
+        "min_round_us": 190.1959925889969,
+        "rounds": 20
+      },
+      "timing_method": "cuda_graph",
+      "validity": "diagnostic"
+    },
+    {
+      "classification": "contended_diagnostic",
+      "complete_block": true,
+      "config": "triton_tma_s3_g1_ws0_a0",
+      "family": "automatic_layout",
+      "precision": "fp16_inputs_fp32_accumulator_output",
+      "quiet_block": false,
+      "quiet_validations": [
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 0
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 1
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 2
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 3
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 4
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 5
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 6
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 7
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 8
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 9
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 10
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 11
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 12
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 13
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 14
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 15
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 16
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 17
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 18
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "before",
+          "round": 19
+        },
+        {
+          "classification": "contended_diagnostic",
+          "complete_block": false,
+          "phase": "after",
+          "round": 19
+        }
+      ],
+      "shape": [
+        4096,
+        4096,
+        4096
+      ],
+      "summary": {
+        "implementation": "triton_tma_s3_g1_ws0_a0",
+        "max_round_us": 1295.9959506988525,
+        "median_us": 1031.3979983329773,
+        "min_round_us": 766.5960192680359,
+        "rounds": 20
+      },
+      "timing_method": "cuda_graph",
+      "validity": "diagnostic"
+    }
+  ],
+  "memory_fraction": 0.025,
+  "mode": "benchmark",
+  "physical_gpu": 1,
+  "preflight": {
+    "classification": "contended_diagnostic",
+    "exclusive_access_guaranteed": false,
+    "idle_resident_baseline_pids": [],
+    "snapshots": [
+      {
+        "compute_processes": [
+          {
+            "memory_mib": "6974",
+            "pid": 1253956
+          },
+          {
+            "memory_mib": "9012",
+            "pid": 1397805
+          },
+          {
+            "memory_mib": "8630",
+            "pid": 1398578
+          }
+        ],
+        "foreign_compute_pids": [
+          1253956,
+          1397805,
+          1398578
+        ],
+        "gpu": {
+          "clocks.mem": 2619,
+          "clocks.sm": 1980,
+          "driver_version": "580.95.05",
+          "index": 1,
+          "memory.total": 81559,
+          "memory.used": 24656,
+          "name": "NVIDIA H100 80GB HBM3",
+          "power.draw": "500.43",
+          "temperature.gpu": 51,
+          "utilization.gpu": 100,
+          "utilization.memory": 53,
+          "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+        },
+        "idle_resident_baseline_pids": [],
+        "idle_resident_check": {
+          "active_pids": [],
+          "eligible": false,
+          "reason": "foreign_context",
+          "unexpected_pids": [
+            1253956,
+            1397805,
+            1398578
+          ],
+          "unknown_pids": []
+        },
+        "timestamp": "2026-12-24T12:20:38.752488+00:00"
+      },
+      {
+        "compute_processes": [
+          {
+            "memory_mib": "6974",
+            "pid": 1253956
+          },
+          {
+            "memory_mib": "9012",
+            "pid": 1397805
+          },
+          {
+            "memory_mib": "8630",
+            "pid": 1398578
+          }
+        ],
+        "foreign_compute_pids": [
+          1253956,
+          1397805,
+          1398578
+        ],
+        "gpu": {
+          "clocks.mem": 2619,
+          "clocks.sm": 1980,
+          "driver_version": "580.95.05",
+          "index": 1,
+          "memory.total": 81559,
+          "memory.used": 24656,
+          "name": "NVIDIA H100 80GB HBM3",
+          "power.draw": "496.26",
+          "temperature.gpu": 52,
+          "utilization.gpu": 99,
+          "utilization.memory": 55,
+          "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+        },
+        "idle_resident_baseline_pids": [],
+        "idle_resident_check": {
+          "active_pids": [],
+          "eligible": false,
+          "reason": "foreign_context",
+          "unexpected_pids": [
+            1253956,
+            1397805,
+            1398578
+          ],
+          "unknown_pids": []
+        },
+        "timestamp": "2026-12-24T12:20:39.827432+00:00"
+      },
+      {
+        "compute_processes": [
+          {
+            "memory_mib": "6974",
+            "pid": 1253956
+          },
+          {
+            "memory_mib": "9012",
+            "pid": 1397805
+          },
+          {
+            "memory_mib": "8630",
+            "pid": 1398578
+          }
+        ],
+        "foreign_compute_pids": [
+          1253956,
+          1397805,
+          1398578
+        ],
+        "gpu": {
+          "clocks.mem": 2619,
+          "clocks.sm": 1980,
+          "driver_version": "580.95.05",
+          "index": 1,
+          "memory.total": 81559,
+          "memory.used": 24656,
+          "name": "NVIDIA H100 80GB HBM3",
+          "power.draw": "508.87",
+          "temperature.gpu": 51,
+          "utilization.gpu": 100,
+          "utilization.memory": 52,
+          "uuid": "GPU-217bd8f1-3f36-8e20-497e-05a1ea1f4666"
+        },
+        "idle_resident_baseline_pids": [],
+        "idle_resident_check": {
+          "active_pids": [],
+          "eligible": false,
+          "reason": "foreign_context",
+          "unexpected_pids": [
+            1253956,
+            1397805,
+            1398578
+          ],
+          "unknown_pids": []
+        },
+        "timestamp": "2026-12-24T12:20:40.905699+00:00"
+      }
+    ]
+  },
+  "protocol": {
+    "cache_policy": "warm_reuse",
+    "calls_per_graph": 8,
+    "cooldown_seconds": 0.1,
+    "event_calls_per_sample": 1,
+    "idle_sample_interval": 1.0,
+    "idle_samples": 3,
+    "idle_threshold_percent": 5,
+    "resident_boundary_seconds": 2.2,
+    "rounds": 20,
+    "seed": 20261223,
+    "trials_per_round": 3,
+    "warmup_calls": 5
+  },
+  "requests": {
+    "raw": {
+      "bk": 64,
+      "bm": 64,
+      "bn": 64,
+      "c_store": "scalar",
+      "shared_bytes": 32784,
+      "stages": 2,
+      "swizzle_bytes": 128,
+      "threads": 128,
+      "tma_loads_per_stage": 2,
+      "wait_group": 0,
+      "warps": 4,
+      "wgmma": "4xm64n64k16"
+    }
+  },
+  "run_id": "contended_groupm4096_20261224T122038Z",
+  "source_sha256": {
+    "advanced/__init__.py": "3372bf0ca9cdcb4a3f3cdecbb0f9713a5241ee1a7379aff49c2d2b73f79efa7c",
+    "advanced/cuda_binding.cu": "9a4d703d6e1288e5d1a31d7c47299002f4575e25081b6eac7d17e4c445187a72",
+    "advanced/cuda_gemm.cu": "6c3713bff26a0ad90638decba0247036caa89b67ab4f9f548685792c90a11b95",
+    "advanced/cuda_gemm.py": "db0e796c21aac8368665847c594d62b7dce8441932db70a861652a79f921e610",
+    "advanced/cute_gemm.py": "e8e8917aa2096124ebc21e083aaddc5c49da775c3b6acf82a8a132771aa19863",
+    "advanced/cute_vendor.py": "bb1b2793268b3766a7decbf76f45a715ef006f5da7dd49fcdf2be47926706e7a",
+    "advanced/gluon_gemm.py": "5c8085f3c2f971a1575b527e66748b61b4727f53b88fee28af993e0770eb711b",
+    "advanced/run.py": "7c02f5ae4a4c160c21d9d1501dd78ad23d4aa3dab6e74433ca6d7494f6320f37",
+    "advanced/triton_gemm.py": "cf527fb7805fcde8cfc7d33b1c5c8e872e1f709699d74ba616901baef4c3328b",
+    "controlled/assembly.py": "644af913bfe45db0f856b58d91eb64ae5a710e7197c0b8c8c2a4e4e374580cb2",
+    "controlled/config.py": "8110900e2869bff568c1cb8679b364d4ee2d5138f87abedca40a5140bfef0e21",
+    "controlled/measure.py": "2d9852811afc01fc5c0733e87101a007867169e9f62d22eefcdbc7ab4fc74e9a",
+    "controlled/runners.py": "d93c9633bf500a070abd8fb7ca493263a80cd183b7b514d4f1481185103b169b",
+    "vendor/hopper_dense_gemm.py": "cdd10869be9cecd344e27d818be0c6820e988fe2a11de56ea9e6132649ef02f4"
+  },
+  "status": "completed",
+  "timing_scope": {
+    "cuda_events": "ordinary dispatch interval; may include CPU launch gaps and tensor-map encoding in CuTe/Gluon/Triton TMA",
+    "cuda_graph": "captured kernel replay / calls_per_graph; excludes per-call host tensor-map encoding",
+    "primary_kernel_comparison": "cuda_graph"
+  },
+  "versions": {
+    "compute_capability": [
+      9,
+      0
+    ],
+    "cuda_runtime_build": "13.0",
+    "cutlass_dsl": "4.8.1",
+    "device_name": "NVIDIA H100 80GB HBM3",
+    "platform": "Linux-6.8.0-124-ycgpu-x86_64-with-glibc2.39",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "tilelang": "0.1.15",
+    "torch": "2.14.1+cu130",
+    "triton": "3.8.0"
+  },
+  "visible_devices": "1"
+}
