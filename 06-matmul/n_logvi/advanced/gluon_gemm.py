@@ -81,20 +81,6 @@ OBSERVED_FAILURE: dict[str, str] | None = None
 
 
 @gluon.jit
-def _schedule_cta(pid, m, n, bm: gl.constexpr, bn: gl.constexpr, group_m: gl.constexpr):
-    """The same GROUP_M CTA order used by the advanced Triton experiment."""
-    tiles_m = gl.cdiv(m, bm)
-    tiles_n = gl.cdiv(n, bn)
-    group_width = group_m * tiles_n
-    group_id = pid // group_width
-    first_m = group_id * group_m
-    group_size = gl.minimum(tiles_m - first_m, group_m)
-    pid_m = first_m + (pid % group_width) % group_size
-    pid_n = (pid % group_width) // group_size
-    return pid_m, pid_n
-
-
-@gluon.jit
 def _tma_load_stage(
     a_desc,
     b_desc,
@@ -154,7 +140,10 @@ def hopper_tma_wgmma_kernel(
     group_m: gl.constexpr,
 ):
     """Two-stage TMA/WGMMA GEMM; one warpgroup per CTA and no WS."""
-    pid_m, pid_n = _schedule_cta(gl.program_id(0), m, n, bm, bn, group_m)
+    # Match CUDA/CuTe's physical (N-tiles, M-tiles, 1) grid directly.  A
+    # flattened program ID would add division/remainder absent in the peers.
+    pid_n = gl.program_id(0)
+    pid_m = gl.program_id(1)
     a_stages = gl.allocate_shared_memory(gl.float16, [stages, bm, bk], _A_SHARED)
     b_stages = gl.allocate_shared_memory(gl.float16, [stages, bk, bn], _B_SHARED)
     barriers = hopper.mbarrier.allocate_mbarrier(batch=stages)
@@ -305,8 +294,8 @@ def _descriptors(a: torch.Tensor, b: torch.Tensor) -> tuple[TensorDescriptor, Te
     return a_desc, b_desc
 
 
-def _grid(m: int, n: int) -> tuple[int]:
-    return (triton.cdiv(m, BM) * triton.cdiv(n, BN),)
+def _grid(m: int, n: int) -> tuple[int, int, int]:
+    return (triton.cdiv(n, BN), triton.cdiv(m, BM), 1)
 
 
 def prepare_runner(

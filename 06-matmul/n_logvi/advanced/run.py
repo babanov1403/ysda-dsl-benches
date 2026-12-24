@@ -206,6 +206,24 @@ def canary(torch, c):
 
 def cpu_fixtures():
     """Exercise padded storage/canary and stale-output regressions without CUDA."""
+    # Four CTAs may be flattened or arranged 2x2. Only the latter matches
+    # the common raw launch contract for this rectangular-tail fixture.
+    launch = {
+        'grid': [2, 2, 1],
+        'block': [128, 1, 1],
+        'static_shared_bytes': 32784,
+        'dynamic_shared_bytes': 0,
+    }
+    for backend in ('cuda', 'cute', 'gluon'):
+        validate_raw_launches([launch], backend=backend, shape=(65, 67, 35))
+        try:
+            validate_raw_launches(
+                [{**launch, 'grid': [4, 1, 1]}], backend=backend, shape=(65, 67, 35)
+            )
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError(f'{backend} fixture must reject a flattened grid')
     try:
         import torch
     except ModuleNotFoundError:
@@ -265,7 +283,7 @@ def validate_raw_launches(kernel_launches, *, backend=None, shape=None):
     if shape is not None:
         m, n, _ = shape
         gm, gn = (m + 63) // 64, (n + 63) // 64
-        expected_grid = [gm * gn, 1, 1] if backend == 'gluon' else [gn, gm, 1]
+        expected_grid = [gn, gm, 1]
     for k in kernel_launches:
         actual = {
             'grid': list(k['grid']),
@@ -284,7 +302,9 @@ def validate_raw_launches(kernel_launches, *, backend=None, shape=None):
             or actual['grid'][2] != 1
             or (expected_grid is not None and actual['grid'] != expected_grid)
         ):
-            raise RuntimeError('matched raw emitted resources/grid mismatch: ' + str(actual))
+            raise RuntimeError(
+                f'{backend or "raw"} matched emitted resources/grid mismatch: {actual}'
+            )
         launches.append(actual)
     if not launches:
         raise RuntimeError('No captured raw kernel launches')
