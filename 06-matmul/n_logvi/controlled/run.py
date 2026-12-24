@@ -591,13 +591,23 @@ def run(args):
                         args.physical_gpu,
                         timing_method,
                         idle_resident_pids=args.idle_resident_pids,
+                        allow_contended=args.allow_contended,
                     )
                     contaminated = any(
                         not s.get('idle_resident_check', {}).get('eligible', False)
                         for s in snapshots
                     )
+                    # Explicit diagnostic runs are never eligible quiet data,
+                    # even if this particular sampled interval looked quiet.
                     classification = (
-                        'contended_diagnostic' if contaminated else gate['classification']
+                        'contended_diagnostic'
+                        if args.allow_contended or contaminated
+                        else gate['classification']
+                    )
+                    complete_block = (
+                        len({observation['round'] for observation in observations})
+                        == protocol.rounds
+                        and len(observations) == protocol.rounds * len(targets)
                     )
                     comparisons = [
                         paired_ratio(observations, reference_name, name)
@@ -629,9 +639,12 @@ def run(args):
                             'correctness': output_checks,
                             'snapshots': snapshots,
                             'allocator_memory_bytes': cuda_memory_snapshot(torch),
-                            'complete_block': not contaminated
-                            and len({observation['round'] for observation in observations})
-                            == protocol.rounds,
+                            # Completeness says that every requested timing
+                            # round was sampled.  Quiet eligibility stays
+                            # separate so a full diagnostic block can never
+                            # be resumed as a quiet measurement.
+                            'complete_block': complete_block,
+                            'quiet_block': complete_block and not contaminated,
                             'provenance': {
                                 'reused_from': None,
                                 'prepared_checks': prepared_provenance,

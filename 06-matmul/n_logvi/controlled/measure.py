@@ -363,6 +363,7 @@ def interleaved(
     physical_gpu,
     timing_method='cuda_events',
     idle_resident_pids=None,
+    allow_contended=False,
 ):
     """Randomized cyclic blocks: each round contains every implementation.
 
@@ -410,10 +411,10 @@ def interleaved(
             ),
         }
         snapshots.append(before)
-        # This check is deliberately before *any* target launch in a round.
-        # A new context or an active resident must not receive another timed
-        # kernel merely because the previous round happened to be clean.
-        if not before['idle_resident_check']['eligible']:
+        # In the default strict mode, do not launch another timed round once
+        # activity is observed.  Diagnostic contended runs instead retain the
+        # same before/after telemetry while completing every requested round.
+        if not before['idle_resident_check']['eligible'] and not allow_contended:
             break
         for position, name in enumerate(order):
             samples = []
@@ -454,7 +455,7 @@ def interleaved(
             ),
         }
         snapshots.append(after)
-        if not after['idle_resident_check']['eligible']:
+        if not after['idle_resident_check']['eligible'] and not allow_contended:
             # Retain this partial series as contaminated, then let the caller
             # stop the session. A startup check cannot ensure an idle window.
             break

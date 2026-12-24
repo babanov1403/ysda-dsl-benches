@@ -538,6 +538,7 @@ def run(a):
     result = {
         'status': 'running_preparation' if a.mode == 'prepare' else 'running',
         'mode': a.mode,
+        'allow_contended': a.allow_contended,
         'run_id': runid,
         'physical_gpu': a.physical_gpu,
         'visible_devices': os.environ['CUDA_VISIBLE_DEVICES'],
@@ -689,20 +690,20 @@ def run(a):
                     a.physical_gpu,
                     timing_method=method,
                     idle_resident_pids=a.idle_resident_pids,
+                    allow_contended=a.allow_contended,
                 )
                 names = list(prepared)
-                complete = (
-                    len(snaps) == 2 * protocol.rounds
-                    and all(s['idle_resident_check']['eligible'] for s in snaps)
-                    and all(
-                        sum(x['implementation'] == name for x in obs) == protocol.rounds
-                        for name in names
-                    )
+                complete = len(snaps) == 2 * protocol.rounds and all(
+                    {x['round'] for x in obs if x['implementation'] == name}
+                    == set(range(protocol.rounds))
+                    for name in names
                 )
+                quiet = all(s['idle_resident_check']['eligible'] for s in snaps)
                 timing_status = 'complete' if complete else 'stopped_gpu_became_occupied'
                 block.setdefault('measurements', {})[method] = {
                     'status': timing_status,
                     'complete_block': complete,
+                    'quiet_block': quiet,
                     'observations': obs,
                     'snapshots': snaps,
                     'summary': summarize(obs) if complete else [],
@@ -710,7 +711,11 @@ def run(a):
                     if complete
                     else {},
                 }
-                classification = (preflight or {}).get('classification', 'not_timed')
+                classification = (
+                    'contended_diagnostic'
+                    if a.allow_contended or not quiet
+                    else (preflight or {}).get('classification', 'not_timed')
+                )
                 for item in block['measurements'][method]['summary']:
                     quiet_validations = [
                         {
@@ -735,6 +740,7 @@ def run(a):
                             if classification == 'contended_diagnostic'
                             else 'eligible',
                             'complete_block': True,
+                            'quiet_block': quiet,
                             'quiet_validations': quiet_validations,
                             'summary': item,
                         }
