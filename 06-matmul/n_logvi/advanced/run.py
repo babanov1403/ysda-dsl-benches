@@ -357,6 +357,7 @@ def prepare(name, c, triton_config=None, *, compile_dir=None):
             'requested': asdict(x.COMMON_CONFIG),
             'compiled': q.compiled,
             'module': x,
+            'execution_contract': getattr(q, 'execution_contract', {}),
         }
     if name == 'gluon':
         from advanced import gluon_gemm as x
@@ -611,7 +612,17 @@ def run(a):
                 phase = 'emission_contract'
                 if name in RAW and gd['status'] != 'passed':
                     raise RuntimeError('raw PTX contract check failed: ' + str(gd))
-                graph, cap = capture(r, protocol, expected_kernel_calls=1)
+                execution = meta.get('execution_contract', {})
+                operations = execution.get('expected_operations_per_call', 1)
+                graph, cap = capture(
+                    r, protocol, expected_kernel_calls=1 if operations == 1 else None
+                )
+                if operations != 1:
+                    expected = operations * protocol.calls_per_graph
+                    # The logical rectangle copy may lower to a copy kernel
+                    # or a device memcpy node. Preserve the actual node types.
+                    if cap['nodes'] != expected or any(t not in (0, 1) for t in cap['node_types']):
+                        raise RuntimeError(f'Unexpected staged vendor work: {cap}')
                 if name in RAW:
                     gd['actual_launches'] = validate_raw_launches(
                         cap['kernel_launches'], backend=name, shape=sh
@@ -622,7 +633,12 @@ def run(a):
                     'status': 'prepared',
                     'family': 'matched_raw'
                     if name in RAW
-                    else ('vendor_reference' if name == 'cute_vendor' else 'automatic_layout'),
+                    else (
+                        execution.get('family', 'vendor_reference')
+                        if name == 'cute_vendor'
+                        else 'automatic_layout'
+                    ),
+                    'execution_contract': execution,
                     'correctness': chk,
                     'requests': meta['requested'],
                     'emitted_resources': meta.get('resources'),

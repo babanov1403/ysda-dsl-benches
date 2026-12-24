@@ -127,14 +127,18 @@ def _dynamic_vendor_tensors(
     added L=1 mode only alter metadata: storage stays conventional row-major
     B[K,N].  ``leading_dim=1`` keeps K/N pitches runtime values rather than
     Python specializations.  Logical descriptor extents drive TMA OOB zero-fill
-    for A/B and prevent stores outside logical C.
+    for A/B. C tails require the private padded destination described below.
     """
 
     m, k = a.shape
     n = b.shape[1]
+    out_m, out_n = out.shape
     av = a.as_strided((m, k, 1), (a.stride(0), 1, m * a.stride(0)))
     bv = b.as_strided((n, k, 1), (1, b.stride(0), k * b.stride(0)))
-    cv = out.as_strided((m, n, 1), (out.stride(0), 1, m * out.stride(0)))
+    # ``out`` may be a tile-padded private staging allocation.  Unlike the
+    # logical caller C, its extent is safe for the vendor TMA-store epilogue,
+    # which emits complete 64x64 tiles and has no elementwise tail predicate.
+    cv = out.as_strided((out_m, out_n, 1), (out.stride(0), 1, out_m * out.stride(0)))
     a_vendor = from_dlpack(av, assumed_align=16).mark_layout_dynamic(leading_dim=1)
     b_vendor = from_dlpack(bv, assumed_align=16).mark_layout_dynamic(leading_dim=0)
     out_vendor = from_dlpack(cv, assumed_align=16).mark_layout_dynamic(leading_dim=1)
@@ -150,11 +154,35 @@ class PreparedRunner:
     b_vendor: cute.Tensor
     out_vendor: cute.Tensor
     references: tuple[torch.Tensor, torch.Tensor, torch.Tensor]
+    vendor_out: torch.Tensor
+    logical_out: torch.Tensor
     config: CuteWgmmaConfig
     dimensions: tuple[int, int, int, int, int, int]
 
     def __call__(self, stream: cuda.CUstream) -> None:
         self.compiled(self.a_vendor, self.b_vendor, self.out_vendor, stream)
+        # This is intentionally a second captured operation.  It copies only
+        # logical C, so caller prefix/suffix and row-padding canaries remain
+        # untouched even for M/N tails.  Benchmark records must treat this as
+        # a staged vendor family and inspect actual graph node counts.
+        if self.vendor_out is not self.logical_out:
+            copy_stream = torch.cuda.ExternalStream(int(stream), device=self.logical_out.device)
+            with torch.cuda.stream(copy_stream):
+                self.logical_out.copy_(
+                    self.vendor_out[: self.logical_out.shape[0], : self.logical_out.shape[1]]
+                )
+
+    @property
+    def execution_contract(self) -> dict[str, int | str]:
+        staged = self.vendor_out is not self.logical_out
+        return {
+            "family": "vendor_wgmma_staged_logical_copy" if staged else "vendor_reference",
+            "vendor_tile": "64x64",
+            "expected_operations_per_call": 2 if staged else 1,
+            "timing_scope": "vendor TMA/WGMMA plus logical-C copy; inspect capture"
+            if staged
+            else "vendor TMA/WGMMA directly into caller C",
+        }
 
 
 def prepare_runner(
@@ -176,7 +204,18 @@ def prepare_runner(
 
     _validate_config(config)
     dimensions = _validate_inputs(a, b, out)
-    a_vendor, b_vendor, out_vendor = _dynamic_vendor_tensors(a, b, out)
+    # The upstream TMA-store epilogue transfers whole epilogue tiles; it has
+    # no logical M/N store mask.  Give it a private tile-rounded destination,
+    # then copy the logical rectangle to the caller's preallocated C.  This is
+    # deliberately explicit rather than allowing a TMA store into C canaries.
+    padded_m = ((dimensions[0] + config.bm - 1) // config.bm) * config.bm
+    padded_n = ((dimensions[1] + config.bn - 1) // config.bn) * config.bn
+    vendor_out = (
+        out
+        if tuple(out.shape) == (padded_m, padded_n)
+        else torch.empty((padded_m, padded_n), device=out.device, dtype=out.dtype)
+    )
+    a_vendor, b_vendor, out_vendor = _dynamic_vendor_tensors(a, b, vendor_out)
     target = compile_dir or _N_LOGVI_ROOT / ".artifacts" / "advanced" / "compile" / "cute_vendor"
     target.mkdir(parents=True, exist_ok=True)
     compiled = cute.compile[
@@ -195,6 +234,8 @@ def prepare_runner(
         b_vendor=b_vendor,
         out_vendor=out_vendor,
         references=(a, b, out),
+        vendor_out=vendor_out,
+        logical_out=out,
         config=config,
         dimensions=dimensions,
     )
