@@ -209,15 +209,26 @@ class Bound:
         # Extra shared scratch is evidence of a changed lowering and must be
         # reviewed; never silently present it as an identical implementation.
         observed = metadata.get('shared_bytes')
+        static_shared = None
         if self.backend == 'cute':
             entries = metadata.get('functions', [])
-            observed = entries[0].get('shared') if len(entries) == 1 else None
+            static_shared = entries[0].get('shared') if len(entries) == 1 else None
+            # cuobjdump reports only the static part; CuTe normally supplies
+            # its algorithm buffers through dynamic launch shared memory.
+            # The complete allocation is checked in validate_capture().
+            observed = None
         metadata['contract_checks'] = {
             'comparison_family': self.cfg.family,
             'lane_matched': self.cfg.family != 'automatic_layout',
             'explicit_alignment_proof': self.cfg.alignment_proof,
             'expected_shared_bytes': expected_smem,
             'observed_shared_bytes': observed,
+            'assembly_static_shared_bytes': static_shared,
+            'shared_allocation_evidence': (
+                'assembly_static_only; total in capture.kernel_launches'
+                if self.backend == 'cute'
+                else 'compiled_kernel_metadata'
+            ),
             'shared_size_matches': observed == expected_smem if observed is not None else None,
             'requested_max_async_copy_bytes': self.cfg.copy_bytes,
             'observed_async_copy_widths_bytes': metadata['features']['cp_async_copy_widths_bytes'],
