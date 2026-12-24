@@ -305,7 +305,7 @@ def torch_current_stream(tensor):
     return cuda.CUstream(torch.cuda.current_stream(tensor.device).cuda_stream)
 
 
-def prepare(name, c, triton_config=None):
+def prepare(name, c, triton_config=None, *, compile_dir=None):
     a, b, o = c['a'], c['b'], c['out']
     if name == 'cuda':
         from advanced import cuda_gemm as x
@@ -330,7 +330,7 @@ def prepare(name, c, triton_config=None):
             'advanced.' + ('cute_gemm' if name == 'cute' else 'cute_vendor'),
             fromlist=['prepare_runner'],
         )
-        q = x.prepare_runner(a, b, o)
+        q = x.prepare_runner(a, b, o, compile_dir=compile_dir)
         # Obtain the current stream at call time: CUDA graph capture installs a
         # capture stream, so CUstream(0) is not a valid launch stream here.
         return lambda: q(torch_current_stream(a)), {
@@ -575,7 +575,12 @@ def run(a):
             a._active_backend = label
             phase = 'prepare_or_jit'
             try:
-                r, meta = prepare(name, c, triton_config)
+                r, meta = prepare(
+                    name,
+                    c,
+                    triton_config,
+                    compile_dir=ad / ('x'.join(map(str, sh))) / label / 'compile',
+                )
                 r()
                 torch.cuda.current_stream().synchronize()  # compile/warmup outside timing
                 phase = 'correctness'

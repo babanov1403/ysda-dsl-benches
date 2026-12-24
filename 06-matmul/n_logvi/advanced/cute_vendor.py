@@ -20,6 +20,7 @@ import cutlass
 import torch
 from cuda.bindings import driver as cuda
 from cutlass import cute
+from cutlass.base_dsl.compiler import DumpDir
 from cutlass.cute.runtime import from_dlpack
 
 # Support import as ``advanced.cute_gemm`` and direct notebook-file loading.
@@ -162,6 +163,7 @@ def prepare_runner(
     out: torch.Tensor,
     *,
     config: CuteWgmmaConfig = COMMON_CONFIG,
+    compile_dir: Path | None = None,
 ) -> PreparedRunner:
     """Compile and wrap tensor metadata outside timing; return the callable.
 
@@ -175,7 +177,11 @@ def prepare_runner(
     _validate_config(config)
     dimensions = _validate_inputs(a, b, out)
     a_vendor, b_vendor, out_vendor = _dynamic_vendor_tensors(a, b, out)
-    compiled = cute.compile[cute.GPUArch("sm_90a"), cute.KeepPTX, cute.KeepCUBIN](
+    target = compile_dir or _N_LOGVI_ROOT / ".artifacts" / "advanced" / "compile" / "cute_vendor"
+    target.mkdir(parents=True, exist_ok=True)
+    compiled = cute.compile[
+        cute.GPUArch("sm_90a"), cute.KeepPTX, cute.KeepCUBIN, DumpDir(str(target))
+    ](
         _TwoStageHopperGemm(config),
         a_vendor,
         b_vendor,

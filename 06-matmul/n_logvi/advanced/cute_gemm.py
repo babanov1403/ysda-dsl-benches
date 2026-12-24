@@ -3,8 +3,9 @@
 The kernel deliberately has one 128-thread CTA (one warpgroup), a 64x64x64
 tile and exactly two A/B shared-memory stages.  A and B are conventional
 row-major FP16 matrices; C is a preallocated row-major FP32 matrix.  Dynamic
-CuTe tensor layouts retain M/N/K and the three leading dimensions in the TMA
-descriptors, so descriptor creation is outside the timed launch closure.
+CuTe tensor layouts retain runtime M/N/K and the three leading dimensions.
+Its compiled host function still encodes TMA maps per call; graph replay is
+used to separate kernel time from that host-side descriptor work.
 
 This is not a wrapper around the CUTLASS dense-GEMM example: the producer,
 consumer, two-stage reuse protocol, WGMMA loop, and direct masked scalar
@@ -24,6 +25,7 @@ import cutlass.utils.hopper_helpers as sm90
 import torch
 from cuda.bindings import driver as cuda
 from cutlass import cute, utils
+from cutlass.base_dsl.compiler import DumpDir
 from cutlass.cute.runtime import from_dlpack
 
 _BM = _BN = _BK = 64
@@ -275,15 +277,23 @@ class PreparedRunner:
 
 
 def prepare_runner(
-    a: torch.Tensor, b: torch.Tensor, out: torch.Tensor, *, config: CuteWgmmaConfig = COMMON_CONFIG
+    a: torch.Tensor,
+    b: torch.Tensor,
+    out: torch.Tensor,
+    *,
+    config: CuteWgmmaConfig = COMMON_CONFIG,
+    compile_dir: Path | None = None,
 ) -> PreparedRunner:
     if config != COMMON_CONFIG:
         raise ValueError("only fixed 64x64x64, 128-thread, two-stage Hopper policy is supported")
     dims = _validate(a, b, out)
     av, bv, cv = _dynamic_views(a, b, out)
-    compiled = cute.compile[cute.GPUArch("sm_90a"), cute.KeepPTX, cute.KeepCUBIN](
-        _TwoStageKernel(), av, bv, cv, cuda.CUstream(0)
-    )
+    # KeepPTX/KeepCUBIN otherwise dump into the caller's current directory.
+    target = compile_dir or _ROOT / ".artifacts" / "advanced" / "compile" / "cute"
+    target.mkdir(parents=True, exist_ok=True)
+    compiled = cute.compile[
+        cute.GPUArch("sm_90a"), cute.KeepPTX, cute.KeepCUBIN, DumpDir(str(target))
+    ](_TwoStageKernel(), av, bv, cv, cuda.CUstream(0))
     LAST_COMPILED[config] = compiled
     return PreparedRunner(compiled, av, bv, cv, (a, b, out), config, dims)
 
