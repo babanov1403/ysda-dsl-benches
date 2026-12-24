@@ -466,7 +466,9 @@ def _async_register_kernel(
         cute.nvgpu.cpasync.CopyG2SOp(), cutlass.Float32, num_bits_per_copy=32
     )
     atom16 = cute.make_copy_atom(
-        cute.nvgpu.cpasync.CopyG2SOp(), cutlass.Float32, num_bits_per_copy=128
+        cute.nvgpu.cpasync.CopyG2SOp(cache_mode=cute.nvgpu.LoadCacheMode.GLOBAL),
+        cutlass.Float32,
+        num_bits_per_copy=128,
     )
     acc = cute.make_rmem_tensor((_REGISTER_TM, _REGISTER_TN), cutlass.Float32)
     for i in cutlass.range_constexpr(_REGISTER_TM):

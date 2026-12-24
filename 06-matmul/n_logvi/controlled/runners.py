@@ -189,6 +189,16 @@ class Bound:
                 raise AssertionError((self.name, 'thread count mismatch', dimensions, self.cfg))
         if self.backend in ('gluon', 'triton') and metadata['num_warps'] != self.cfg.warps:
             raise AssertionError('Warp count mismatch')
+        if self.cfg.copy_bytes:
+            # Match both the instruction width and its cache path, not just
+            # the Python copy request. The scalar tail uses .ca; full 16-byte
+            # vectors use .cg consistently in CUDA, CuTe and Gluon.
+            expected_policy = {'4': ['ca']}
+            if self.cfg.copy_bytes == 16:
+                expected_policy['16'] = ['cg']
+            observed_policy = metadata['features']['cp_async_cache_policy_by_width']
+            if observed_policy != expected_policy:
+                raise AssertionError((self.name, 'async width/cache mismatch', observed_policy))
         expected_smem = (
             0
             if self.stage == 'direct'
@@ -211,6 +221,9 @@ class Bound:
             'shared_size_matches': observed == expected_smem if observed is not None else None,
             'requested_max_async_copy_bytes': self.cfg.copy_bytes,
             'observed_async_copy_widths_bytes': metadata['features']['cp_async_copy_widths_bytes'],
+            'observed_async_cache_policy_by_width': metadata['features'][
+                'cp_async_cache_policy_by_width'
+            ],
         }
         if self.backend == 'cuda':
             for key, expected in (

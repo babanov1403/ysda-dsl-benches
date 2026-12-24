@@ -20,6 +20,12 @@ def source_hashes(folder):
 def static_features(ptx):
     text = re.sub(r'//[^\n]*', '', ptx)
     ops = re.findall(r'^\s*(?:@!?[\w%]+\s+)?([a-z][\w.:]*)\b[^;]*;', text, re.MULTILINE)
+    async_copies = re.findall(
+        r'cp\.async\.(ca|cg)\.shared(?:::\w+)?\.global(?:\.[\w:]+)*\s+'
+        r'\[[^\]]+\]\s*,\s*\[[^\]]+\]\s*,\s*(0x[\da-fA-F]+|\d+)',
+        text,
+    )
+    copy_widths = sorted({int(width, 0) for _, width in async_copies})
 
     def count(prefix):
         return sum(op.startswith(prefix) for op in ops)
@@ -37,15 +43,11 @@ def static_features(ptx):
         'cp_async_copy': sum(op.startswith('cp.async.') and '.shared.global' in op for op in ops),
         'cp_async_commit': count('cp.async.commit_group'),
         'cp_async_wait': count('cp.async.wait_group'),
-        'cp_async_copy_widths_bytes': sorted(
-            {
-                int(value, 0)
-                for value in re.findall(
-                    r'cp\.async\.[\w.]*shared\.global\s+\[[^\]]+\]\s*,\s*\[[^\]]+\]\s*,\s*(0x[\da-fA-F]+|\d+)',
-                    text,
-                )
-            }
-        ),
+        'cp_async_copy_widths_bytes': copy_widths,
+        'cp_async_cache_policy_by_width': {
+            str(width): sorted({cache for cache, size in async_copies if int(size, 0) == width})
+            for width in copy_widths
+        },
         'tma_copy': count('cp.async.bulk.tensor'),
         'barrier': count('bar.sync'),
         'shuffle': count('shfl.sync'),

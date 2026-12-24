@@ -4,6 +4,9 @@ FP32 inputs/accumulators/output, C=A@B, row-major contiguous tensors, runtime
 Int32 M/N/K, no TF32/fast math. Grid x walks N tiles, y walks M tiles. Threads
 are linearized with x first. Bounds: zero-fill A/B tails, mask C stores; no
 thread may return before a CTA barrier. Output is preallocated outside timing.
+Async copies use cp.async.ca for 4-byte scalars/tails and cp.async.cg for full
+16-byte vectors in every explicit backend; emitted widths/cache modes are
+checked before timing rather than inferred from the source-level request.
 """
 
 from dataclasses import dataclass

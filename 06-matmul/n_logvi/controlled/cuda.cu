@@ -247,7 +247,7 @@ __device__ __forceinline__ void cp_async_4(float *dst, const float *src,
 
 __device__ __forceinline__ void cp_async_16(float *dst, const float *src) {
   const unsigned smem = static_cast<unsigned>(__cvta_generic_to_shared(dst));
-  asm volatile("cp.async.ca.shared.global [%0], [%1], 16;"
+  asm volatile("cp.async.cg.shared.global [%0], [%1], 16;"
                :
                : "r"(smem), "l"(src)
                : "memory");

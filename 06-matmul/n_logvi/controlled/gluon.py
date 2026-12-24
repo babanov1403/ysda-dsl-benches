@@ -215,6 +215,11 @@ def _async_register_wait_impl(
     # They are not a claim about arbitrary vector offsets or a hidden shape
     # specialization: only row strides K/N are proven multiples of four.
     if aligned_row_stride:
+        # Preserve the guarded fact as an explicit SSA operation. A hint on
+        # the original scalar argument alone is lost by this compiler path.
+        # These are identities because the caller checked K%4 == N%4 == 0.
+        k = (k // 4) * 4
+        n = (n // 4) * 4
         k = gl.multiple_of(k, 4)
         n = gl.multiple_of(n, 4)
 
@@ -248,11 +253,13 @@ def _async_register_wait_impl(
             a_flat,
             a_ptr + (pid_m * 64 + a_row) * k + k0 + a_col,
             mask=((pid_m * 64 + a_row) < m) & ((k0 + a_col) < k),
+            cache_modifier=".cg" if aligned_row_stride else ".ca",
         )
         async_copy.async_copy_global_to_shared(
             b_flat,
             b_ptr + (k0 + b_row) * n + pid_n * 64 + b_col,
             mask=((k0 + b_row) < k) & ((pid_n * 64 + b_col) < n),
+            cache_modifier=".cg" if aligned_row_stride else ".ca",
         )
         async_copy.commit_group()
         async_copy.wait_group(0)
@@ -343,11 +350,13 @@ def _async_load_register_tile(
         a_shared.reshape([2048]),
         a_ptr + (pid_m * 64 + a_row) * k + k0 + a_col,
         mask=((pid_m * 64 + a_row) < m) & ((k0 + a_col) < k),
+        cache_modifier=".cg" if aligned_row_stride else ".ca",
     )
     async_copy.async_copy_global_to_shared(
         b_shared.reshape([2048]),
         b_ptr + (k0 + b_row) * n + pid_n * 64 + b_col,
         mask=((k0 + b_row) < k) & ((pid_n * 64 + b_col) < n),
+        cache_modifier=".cg" if aligned_row_stride else ".ca",
     )
 
 
@@ -372,6 +381,8 @@ def _async_register_pipeline_impl(
     aligned_row_stride: gl.constexpr,
 ):
     if aligned_row_stride:
+        k = (k // 4) * 4
+        n = (n // 4) * 4
         k = gl.multiple_of(k, 4)
         n = gl.multiple_of(n, 4)
     pid_n = gl.program_id(0)
