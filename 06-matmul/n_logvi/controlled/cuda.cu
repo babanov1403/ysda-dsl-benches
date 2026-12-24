@@ -245,11 +245,12 @@ __device__ __forceinline__ void cp_async_4(float *dst, const float *src,
                : "memory");
 }
 
-__device__ __forceinline__ void cp_async_16(float *dst, const float *src) {
+__device__ __forceinline__ void cp_async_16(float *dst, const float *src,
+                                         bool valid) {
   const unsigned smem = static_cast<unsigned>(__cvta_generic_to_shared(dst));
-  asm volatile("cp.async.cg.shared.global [%0], [%1], 16;"
+  asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;"
                :
-               : "r"(smem), "l"(src)
+               : "r"(smem), "l"(src), "r"(valid ? 16 : 0)
                : "memory");
 }
 
@@ -320,9 +321,10 @@ issue_async16(const float *a, const float *b, int m, int n, int k, int row0,
       const int ak = p - ar * BK;
       const int global_row = row0 + ar;
       const int global_k = k0 + ak;
-      const bool full = global_row < m && global_k + 3 < k && (k & 3) == 0;
-      if (full) {
-        cp_async_16(a_tile + p, a + global_row * k + global_k);
+      if ((k & 3) == 0) {
+        const bool valid = global_row < m && global_k + 3 < k;
+        cp_async_16(a_tile + p,
+                    valid ? a + global_row * k + global_k : a, valid);
       } else {
 #pragma unroll
         for (int i = 0; i < 4; ++i) {
@@ -344,9 +346,10 @@ issue_async16(const float *a, const float *b, int m, int n, int k, int row0,
       const int bc = p - bk * BN;
       const int global_k = k0 + bk;
       const int global_col = col0 + bc;
-      const bool full = global_k < k && global_col + 3 < n && (n & 3) == 0;
-      if (full) {
-        cp_async_16(b_tile + p, b + global_k * n + global_col);
+      if ((n & 3) == 0) {
+        const bool valid = global_k < k && global_col + 3 < n;
+        cp_async_16(b_tile + p,
+                    valid ? b + global_k * n + global_col : b, valid);
       } else {
 #pragma unroll
         for (int i = 0; i < 4; ++i) {

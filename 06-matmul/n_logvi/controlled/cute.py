@@ -16,6 +16,8 @@ from __future__ import annotations
 import cuda.bindings.driver as cuda
 import cutlass
 from cutlass import cute
+from cutlass._mlir.dialects import nvvm as _nvvm
+from cutlass.cutlass_dsl import dsl_user_op
 
 # Keep these constants in lockstep with controlled/config.py.  They are local
 # literals rather than importing a Python dataclass into device code.
@@ -256,22 +258,41 @@ def register(
     )
 
 
+@dsl_user_op
+def _cp_async_ca4_zfill(dst, src, src_size, *, loc=None, ip=None):
+    """Emit legal 4-B ``cp.async.ca`` with runtime ``src_size`` 4 or 0.
+
+    The installed ``CopyG2SOp`` verifier only accepts a dynamic source-size
+    operand for 128-bit copies.  This direct installed NVVM DSL primitive is
+    the equivalent legal 32-bit ISA operation; ``.cg`` is not legal at 4 B.
+    """
+    _nvvm.cp_async_shared_global(
+        dst.to_llvm_ptr(),
+        src.to_llvm_ptr(),
+        4,
+        _nvvm.LoadCacheModifierKind.CA,
+        cp_size=src_size.ir_value(),
+        loc=loc,
+        ip=ip,
+    )
+
+
 @cute.jit
 def _one_async_copy(atom, src, dst, src_index, dst_index, valid):
-    """Issue one non-bulk ``cp.async`` or synchronously zero its destination.
+    """Issue one 4-B async copy with hardware zero-fill on a false predicate.
 
-    The non-bulk instruction has no scalar ``other=0`` equivalent.  Therefore
-    an out-of-bounds element must not issue it: it writes an explicit zero to
-    shared memory instead.  ``src`` and ``dst`` are flat Array views; the
-    one-element tensors below preserve their gmem/smem address spaces for the
-    CopyG2S atom.
+    ``atom`` stays in the helper signature to preserve the staging call graph,
+    but is deliberately unused: the standard 32-bit atom cannot carry the
+    required dynamic source-size operand.  False selects source index zero as
+    a safe address and source-size zero, so it neither dereferences an OOB
+    address nor leaves the destination shared element unchanged.
     """
+    safe_src_index = cutlass.Int32(0)
+    src_size = cutlass.Int32(0)
     if valid:
-        src_one = cute.make_tensor(src.data_ptr(src_index), cute.make_layout(1))
-        dst_one = cute.make_tensor(dst.data_ptr(dst_index), cute.make_layout(1))
-        cute.copy(atom, src_one, dst_one)
-    else:
-        dst[dst_index] = cutlass.Float32(0.0)
+        safe_src_index = src_index
+        src_size = cutlass.Int32(4)
+    _cp_async_ca4_zfill(dst.data_ptr(dst_index), src.data_ptr(safe_src_index), src_size)
 
 
 @cute.jit
@@ -295,9 +316,9 @@ def _issue_async_tile(
     """Cooperatively issue one 64x32 A and 32x64 B tile transfer.
 
     ``copy_bytes`` is a constexpr specialization (4 or 16).  The 16-byte
-    path uses four-float packs only when every source row pitch is 16-byte
-    aligned and the full pack is in bounds.  Otherwise it falls back to four
-    individual 4-byte cp.async operations (or zero-fill) for that pack.
+    path uses four-float packs when the source row pitch is 16-byte aligned.
+    A tail pack remains a 16-byte instruction with hardware ``src_size=0``;
+    only an unaligned pitch falls back to four 4-byte zero-fill copies.
     """
     tile_a = _REGISTER_M * _REGISTER_K
     tile_b = _REGISTER_K * _REGISTER_N
@@ -348,17 +369,14 @@ def _issue_async_tile(
         local_col = p % _REGISTER_K
         global_row = by * _REGISTER_M + local_row
         global_col = k0 + local_col
-        full_pack = global_row < m and global_col + 3 < k and (k % 4) == 0
-        if full_pack:
-            # The predicate above establishes the alignment invariant.  The
-            # dynamic offset itself hides it from the DSL type system, so
-            # re-create equivalent pointers with an explicit 16-byte promise.
-            # ``make_ptr`` is an assumption, not address rounding; using
-            # Pointer.align() here would be wrong because it could change an
-            # address in the fallback case.
+        if (k % 4) == 0:
+            valid = global_row < m and global_col + 3 < k
+            safe_src_index = cutlass.Int32(0)
+            if valid:
+                safe_src_index = global_row * k + global_col
             src_ptr = cute.make_ptr(
                 cutlass.Float32,
-                a_view.data_ptr(global_row * k + global_col).toint(),
+                a_view.data_ptr(safe_src_index).toint(),
                 cutlass.AddressSpace.gmem,
                 assumed_align=16,
             )
@@ -370,7 +388,10 @@ def _issue_async_tile(
             )
             src_pack = cute.make_tensor(src_ptr, cute.make_layout(4))
             dst_pack = cute.make_tensor(dst_ptr, cute.make_layout(4))
-            cute.copy(atom16, src_pack, dst_pack)
+            mask = cute.make_rmem_tensor((4,), cutlass.Boolean)
+            for lane in cutlass.range_constexpr(4):
+                mask[lane] = valid
+            cute.copy(atom16, src_pack, dst_pack, pred=mask)
         else:
             for lane in cutlass.range_constexpr(4):
                 _one_async_copy(
@@ -389,11 +410,14 @@ def _issue_async_tile(
         local_col = p % _REGISTER_N
         global_row = k0 + local_row
         global_col = bx * _REGISTER_N + local_col
-        full_pack = global_row < k and global_col + 3 < n and (n % 4) == 0
-        if full_pack:
+        if (n % 4) == 0:
+            valid = global_row < k and global_col + 3 < n
+            safe_src_index = cutlass.Int32(0)
+            if valid:
+                safe_src_index = global_row * n + global_col
             src_ptr = cute.make_ptr(
                 cutlass.Float32,
-                b_view.data_ptr(global_row * n + global_col).toint(),
+                b_view.data_ptr(safe_src_index).toint(),
                 cutlass.AddressSpace.gmem,
                 assumed_align=16,
             )
@@ -405,7 +429,10 @@ def _issue_async_tile(
             )
             src_pack = cute.make_tensor(src_ptr, cute.make_layout(4))
             dst_pack = cute.make_tensor(dst_ptr, cute.make_layout(4))
-            cute.copy(atom16, src_pack, dst_pack)
+            mask = cute.make_rmem_tensor((4,), cutlass.Boolean)
+            for lane in cutlass.range_constexpr(4):
+                mask[lane] = valid
+            cute.copy(atom16, src_pack, dst_pack, pred=mask)
         else:
             for lane in cutlass.range_constexpr(4):
                 _one_async_copy(
@@ -489,11 +516,12 @@ def _async_register_kernel(
         # Prologue: make tile 0 in buffer 0 pending.  In each loop body we
         # wait only when its buffer is about to be consumed, then issue tile
         # i+1 into the other buffer before computing tile i.
-        k0 = cutlass.Int32(0)
-        _issue_async_tile(
-            atom4, atom16, a, b, smem_a, smem_b, tid, bx, by, k0, m, n, k, 0, copy_bytes
-        )
-        cute.arch.cp_async_commit_group()
+        if k > 0:
+            k0 = cutlass.Int32(0)
+            _issue_async_tile(
+                atom4, atom16, a, b, smem_a, smem_b, tid, bx, by, k0, m, n, k, 0, copy_bytes
+            )
+            cute.arch.cp_async_commit_group()
         current = cutlass.Int32(0)
         for k0 in cutlass.range(cutlass.Int32(0), k, cutlass.Int32(_REGISTER_K)):
             cute.arch.cp_async_wait_group(0)

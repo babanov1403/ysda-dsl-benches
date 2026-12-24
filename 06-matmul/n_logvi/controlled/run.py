@@ -35,7 +35,19 @@ from controlled.measure import (
     timestamp,
 )
 
-SMOKE_SHAPES = ((1, 1, 1), (3, 5, 7), (16, 16, 16), (17, 19, 23), (65, 67, 35), (19, 17, 0))
+SMOKE_SHAPES = (
+    (1, 1, 1),
+    (3, 5, 7),
+    (16, 16, 16),
+    (17, 19, 23),
+    (65, 67, 35),
+    # A and B have independent row-pitch alignment. Exercise both mixed
+    # cases, plus aligned packs on a K-tail and a partial M/N output tile.
+    (65, 68, 35),
+    (65, 67, 36),
+    (65, 68, 36),
+    (19, 17, 0),
+)
 
 
 def shape_argument(text):

@@ -291,33 +291,8 @@ def async4_wait_kernel(a_ptr, b_ptr, c_ptr, m, n, k):
 
 @gluon.jit(do_not_specialize=['m', 'n', 'k'], do_not_specialize_on_alignment=['m', 'n', 'k'])
 def async16_wait_kernel(a_ptr, b_ptr, c_ptr, m, n, k):
-    """16-byte candidate with runtime-alignment branch and 4-byte fallback."""
-    # Base pointers are guaranteed 16-byte aligned by the common contract.  K
-    # and N determine whether every row start preserves that alignment.
-    if ((k % 4) == 0) & ((n % 4) == 0):
-        _async_register_wait_impl(
-            a_ptr,
-            b_ptr,
-            c_ptr,
-            m,
-            n,
-            k,
-            _FLAT_2048_X4_LAYOUT,
-            _TILE_64_SHARED_X4,
-            True,
-        )
-    else:
-        _async_register_wait_impl(
-            a_ptr,
-            b_ptr,
-            c_ptr,
-            m,
-            n,
-            k,
-            _FLAT_2048_LAYOUT,
-            _TILE_64_SHARED,
-            False,
-        )
+    """Per-operand 16-B-or-4-B copy, with one X4 ownership map."""
+    _async16_wait_per_operand_impl(a_ptr, b_ptr, c_ptr, m, n, k)
 
 
 @gluon.jit
@@ -395,10 +370,11 @@ def _async_register_pipeline_impl(
     b1 = gl.allocate_shared_memory(gl.float32, [32, 64], shared_layout)
     acc = gl.full([64, 64], 0.0, gl.float32, _TILE_64_LAYOUT)
 
-    _async_load_register_tile(
-        a0, b0, a_ptr, b_ptr, pid_m, pid_n, m, n, k, 0, copy_layout, aligned_row_stride
-    )
-    async_copy.commit_group()
+    if k > 0:
+        _async_load_register_tile(
+            a0, b0, a_ptr, b_ptr, pid_m, pid_n, m, n, k, 0, copy_layout, aligned_row_stride
+        )
+        async_copy.commit_group()
     k0 = 0
     while k0 < k:
         async_copy.wait_group(0)
@@ -447,16 +423,134 @@ def async4_pipeline_kernel(a_ptr, b_ptr, c_ptr, m, n, k):
     )
 
 
-@gluon.jit(do_not_specialize=['m', 'n', 'k'], do_not_specialize_on_alignment=['m', 'n', 'k'])
-def async16_pipeline_kernel(a_ptr, b_ptr, c_ptr, m, n, k):
-    if ((k % 4) == 0) & ((n % 4) == 0):
-        _async_register_pipeline_impl(
-            a_ptr, b_ptr, c_ptr, m, n, k, _FLAT_2048_X4_LAYOUT, _TILE_64_SHARED_X4, True
+@gluon.jit
+def _async16_load_per_operand(a_shared, b_shared, a_ptr, b_ptr, pid_m, pid_n, m, n, k, k0):
+    """Issue one X4-owned tile pair; select width separately for A and B.
+
+    Each logical pack remains ``p = 4 * tid + q * 512`` whatever the row
+    stride.  The unaligned arm is intentionally still an X4 distributed
+    tensor: the lowering scalarizes it into four 4-B operations rather than
+    reassigning its components to four different threads.
+    """
+    p = gl.arange(0, 2048, _FLAT_2048_X4_LAYOUT)
+    a_row = p // 32
+    a_col = p - a_row * 32
+    b_row = p // 64
+    b_col = p - b_row * 64
+
+    # A rows have pitch K.  K is rounded and annotated only under the exact
+    # runtime condition that makes the transformation an identity.  k0 steps
+    # by 32, so its annotated form preserves the 16-B pack alignment.
+    if (k % 4) == 0:
+        k_a = (k // 4) * 4
+        k_a = gl.multiple_of(k_a, 4)
+        k0_a = gl.multiple_of(k0 + pid_m * 0, 32)
+        async_copy.async_copy_global_to_shared(
+            a_shared.reshape([2048]),
+            a_ptr + (pid_m * 64 + a_row) * k_a + k0_a + a_col,
+            mask=((pid_m * 64 + a_row) < m) & ((k0_a + a_col) < k_a),
+            cache_modifier=".cg",
         )
     else:
-        _async_register_pipeline_impl(
-            a_ptr, b_ptr, c_ptr, m, n, k, _FLAT_2048_LAYOUT, _TILE_64_SHARED, False
+        async_copy.async_copy_global_to_shared(
+            a_shared.reshape([2048]),
+            a_ptr + (pid_m * 64 + a_row) * k + k0 + a_col,
+            mask=((pid_m * 64 + a_row) < m) & ((k0 + a_col) < k),
+            cache_modifier=".ca",
         )
+
+    # B rows have pitch N.  Its vectorization proof is independent of K: a
+    # K-tail never shifts a B row start, whereas an odd N does.
+    if (n % 4) == 0:
+        n_b = (n // 4) * 4
+        n_b = gl.multiple_of(n_b, 4)
+        async_copy.async_copy_global_to_shared(
+            b_shared.reshape([2048]),
+            b_ptr + (k0 + b_row) * n_b + pid_n * 64 + b_col,
+            mask=((k0 + b_row) < k) & ((pid_n * 64 + b_col) < n_b),
+            cache_modifier=".cg",
+        )
+    else:
+        async_copy.async_copy_global_to_shared(
+            b_shared.reshape([2048]),
+            b_ptr + (k0 + b_row) * n + pid_n * 64 + b_col,
+            mask=((k0 + b_row) < k) & ((pid_n * 64 + b_col) < n),
+            cache_modifier=".ca",
+        )
+
+
+@gluon.jit
+def _async16_wait_per_operand_impl(a_ptr, b_ptr, c_ptr, m, n, k):
+    """One-buffer async16 policy; computation is shared with every branch."""
+    pid_n = gl.program_id(0)
+    pid_m = gl.program_id(1)
+    rows = pid_m * 64 + gl.arange(0, 64, gl.SliceLayout(1, _TILE_64_LAYOUT))
+    cols = pid_n * 64 + gl.arange(0, 64, gl.SliceLayout(0, _TILE_64_LAYOUT))
+    a_shared = gl.allocate_shared_memory(gl.float32, [64, 32], _TILE_64_SHARED_X4)
+    b_shared = gl.allocate_shared_memory(gl.float32, [32, 64], _TILE_64_SHARED_X4)
+    acc = gl.full([64, 64], 0.0, gl.float32, _TILE_64_LAYOUT)
+
+    k0 = 0
+    while k0 < k:
+        _async16_load_per_operand(a_shared, b_shared, a_ptr, b_ptr, pid_m, pid_n, m, n, k, k0)
+        async_copy.commit_group()
+        async_copy.wait_group(0)
+        gl.barrier()
+        acc = _async_compute_register_tile(acc, a_shared, b_shared)
+        gl.barrier()
+        k0 += 32
+
+    row_grid = gl.expand_dims(rows, 1)
+    col_grid = gl.expand_dims(cols, 0)
+    gl.store(c_ptr + row_grid * n + col_grid, acc, mask=(row_grid < m) & (col_grid < n))
+
+
+@gluon.jit
+def _async16_pipeline_per_operand_impl(a_ptr, b_ptr, c_ptr, m, n, k):
+    """Two-buffer form; the copy policy is shared, not four full kernels."""
+    pid_n = gl.program_id(0)
+    pid_m = gl.program_id(1)
+    rows = pid_m * 64 + gl.arange(0, 64, gl.SliceLayout(1, _TILE_64_LAYOUT))
+    cols = pid_n * 64 + gl.arange(0, 64, gl.SliceLayout(0, _TILE_64_LAYOUT))
+    a0 = gl.allocate_shared_memory(gl.float32, [64, 32], _TILE_64_SHARED_X4)
+    b0 = gl.allocate_shared_memory(gl.float32, [32, 64], _TILE_64_SHARED_X4)
+    a1 = gl.allocate_shared_memory(gl.float32, [64, 32], _TILE_64_SHARED_X4)
+    b1 = gl.allocate_shared_memory(gl.float32, [32, 64], _TILE_64_SHARED_X4)
+    acc = gl.full([64, 64], 0.0, gl.float32, _TILE_64_LAYOUT)
+
+    if k > 0:
+        _async16_load_per_operand(a0, b0, a_ptr, b_ptr, pid_m, pid_n, m, n, k, 0)
+        async_copy.commit_group()
+    k0 = 0
+    while k0 < k:
+        async_copy.wait_group(0)
+        gl.barrier()
+        next_k = k0 + 32
+        if next_k < k:
+            _async16_load_per_operand(a1, b1, a_ptr, b_ptr, pid_m, pid_n, m, n, k, next_k)
+            async_copy.commit_group()
+        acc = _async_compute_register_tile(acc, a0, b0)
+        gl.barrier()
+        k0 += 32
+        if k0 < k:
+            async_copy.wait_group(0)
+            gl.barrier()
+            next_k = k0 + 32
+            if next_k < k:
+                _async16_load_per_operand(a0, b0, a_ptr, b_ptr, pid_m, pid_n, m, n, k, next_k)
+                async_copy.commit_group()
+            acc = _async_compute_register_tile(acc, a1, b1)
+            gl.barrier()
+            k0 += 32
+
+    row_grid = gl.expand_dims(rows, 1)
+    col_grid = gl.expand_dims(cols, 0)
+    gl.store(c_ptr + row_grid * n + col_grid, acc, mask=(row_grid < m) & (col_grid < n))
+
+
+@gluon.jit(do_not_specialize=['m', 'n', 'k'], do_not_specialize_on_alignment=['m', 'n', 'k'])
+def async16_pipeline_kernel(a_ptr, b_ptr, c_ptr, m, n, k):
+    _async16_pipeline_per_operand_impl(a_ptr, b_ptr, c_ptr, m, n, k)
 
 
 KERNELS = {
