@@ -108,7 +108,9 @@ def resource_usage(cubin_path):
             k.lower(): int(v)
             for k, v in re.findall(r'\b(REG|STACK|SHARED|LOCAL)\s*:\s*(\d+)', body)
         }
-        blocks.append({'entry': name, **values})
+        # cuobjdump's "Function <symbol>:" header has a delimiter colon;
+        # it is not part of the symbol used by PTX/SASS or the CUDA driver.
+        blocks.append({'entry': name.removesuffix(':'), **values})
     return {'functions': blocks, 'raw': result.stdout}
 
 
