@@ -131,19 +131,6 @@ class _TwoStageKernel:
             cute.nvgpu.cpasync.CopyBulkTensorTileG2SOp(), b_nk, b_one, (_BN, _BK)
         )
 
-        @cute.struct
-        class Shared:
-            # Keep the two 16-KiB stage arrays contiguous: 32,768 B, then
-            # two 64-bit transaction mbarriers (32,784 B total).
-            a_smem: cute.struct.Align[
-                cute.struct.MemRange[cutlass.Float16, cute.cosize(a_layout)], 128
-            ]
-            b_smem: cute.struct.Align[
-                cute.struct.MemRange[cutlass.Float16, cute.cosize(b_layout)], 128
-            ]
-            barriers: cute.struct.MemRange[cutlass.Int64, _STAGES]
-
-        self.shared = Shared
         self.kernel(tma_a, a_desc, tma_b, b_desc, c, tiled_mma, a_layout, b_layout).launch(
             grid=(cute.ceil_div(c.shape[1], _BN), cute.ceil_div(c.shape[0], _BM), 1),
             block=(_THREADS, 1, 1),
@@ -165,9 +152,17 @@ class _TwoStageKernel:
         tid, _, _ = cute.arch.thread_idx()
         warp = cute.arch.make_warp_uniform(cute.arch.warp_idx())
         bx, by, _ = cute.arch.block_idx()
-        smem = cutlass.utils.SmemAllocator().allocate(self.shared)
-        s_a = smem.a_smem.get_tensor(a_layout.outer, swizzle=a_layout.inner)
-        s_b = smem.b_smem.get_tensor(b_layout.outer, swizzle=b_layout.inner)
+        # Separate allocations avoid a struct's trailing 128-byte alignment
+        # padding. A/B occupy 32768 bytes, followed by two 8-byte barriers;
+        # the actual launch must match CUDA/Gluon's 32784-byte allocation.
+        smem = cutlass.utils.SmemAllocator()
+        s_a = smem.allocate_tensor(
+            cutlass.Float16, a_layout.outer, byte_alignment=128, swizzle=a_layout.inner
+        )
+        s_b = smem.allocate_tensor(
+            cutlass.Float16, b_layout.outer, byte_alignment=128, swizzle=b_layout.inner
+        )
+        barriers = smem.allocate_array(cutlass.Int64, _STAGES, byte_alignment=8)
 
         # A is (M,K), B descriptor is (N,K), C is (M,N).  A/B TMA partitions
         # each issue exactly one complete 64x64 tile into the selected stage.
@@ -191,7 +186,6 @@ class _TwoStageKernel:
         bytes_per_stage = cute.size_in_bytes(
             cutlass.Float16, cute.slice_(a_layout, (None, None, 0))
         ) + cute.size_in_bytes(cutlass.Float16, cute.slice_(b_layout, (None, None, 0)))
-        barriers = smem.barriers.data_ptr()
         # Exactly two 64-bit barriers, initialized by exactly one lane in
         # warp 0 (an unguarded elect_one would elect once per warp).
         if warp == 0:
