@@ -163,10 +163,16 @@ implementation. It accepts `rtol` and `atol`, plus `validation_overrides` mappin
 individual implementations to `(reference, rtol, atol)` tuples. The
 `baseline` defaults to `torch_compile` and must identify an enabled runner.
 
-Timing uses CUDA events and clears L2 before each measured run. `warmup` and
-`rep` are iteration counts. Results include median, p20 and p80 latency in
-microseconds, TFLOP/s, and effective GB/s. Effective bandwidth uses the total
-size of the input and output tensors divided by median time.
+Timing uses `torch.profiler` with CUDA/CUPTI support and clears L2 before each
+measured run. Each sample sums GPU kernel durations for the invocation and
+excludes cache clearing, CPU dispatch (including Dynamo), idle gaps, memcpy,
+and memset activities. Concurrent kernels count separately. Run in isolation
+from other profilers and unrelated CUDA work in the process. A repetition with
+no recorded kernels raises an error.
+
+`warmup` and `rep` are iteration counts. Results include median, p20 and p80
+kernel time in microseconds, TFLOP/s, and effective GB/s. Effective bandwidth
+uses the total size of the input and output tensors divided by median time.
 
 ## PTX and SASS
 
