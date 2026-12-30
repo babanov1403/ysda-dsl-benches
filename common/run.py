@@ -1,5 +1,6 @@
 import gc
 import tempfile
+from bisect import bisect_right
 from functools import partial
 from pathlib import Path
 
@@ -14,9 +15,38 @@ _compiled = {}  # hash -> CompiledKernel, in compile order
 _triton_compile = triton.compile
 
 
+_BENCH_RANGE = "common.run.iteration"
+
+
+def _kernel_times_ms(events, rep):
+    # Match by launch, not execution time: kernels can run after the CPU range ends.
+    ranges = sorted((e.start_ns(), e.end_ns()) for e in events
+                    if e.activity_type() == "user_annotation" and e.name() == _BENCH_RANGE)
+    if len(ranges) != rep:
+        raise RuntimeError(f"Expected {rep} benchmark ranges, found {len(ranges)}")
+    starts = [start for start, _ in ranges]
+    launches = {}
+    for event in events:
+        if event.activity_type() in ("cuda_runtime", "cuda_driver"):
+            t = event.start_ns()
+            i = bisect_right(starts, t) - 1
+            if i >= 0 and t < ranges[i][1]:
+                launches[event.correlation_id()] = i
+
+    times = [0] * rep
+    for event in events:
+        if event.activity_type() == "kernel":
+            i = launches.get(event.correlation_id())
+            if i is not None:
+                times[i] += event.duration_ns()
+    if not all(times):
+        raise RuntimeError("No CUDA kernel measured for a benchmark iteration. Check CUPTI support and kernel launches.")
+    return [t / 1e6 for t in times]
+
+
 def _do_bench(fn, warmup=25, rep=100, grad_to_none=None, quantiles=None, return_mode="mean"):
     """
-    `triton.testing.do_bench` implementation BUT with warmup and repeat arguments passed as counts insterad of milliseconds
+    Sum CUDA kernel durations per invocation, excluding host dispatch and GPU idle time.
 
     Benchmark the runtime of the provided function. By default, returns the mean runtime of :code:`fn` as a single float.
 
@@ -51,31 +81,21 @@ def _do_bench(fn, warmup=25, rep=100, grad_to_none=None, quantiles=None, return_
 
     cache = runtime.driver.active.get_empty_cache_for_benchmark()
 
-    # compute number of warmup and repeat
-    n_warmup = warmup
-    n_repeat = rep
-    start_event = [di.Event(enable_timing=True) for i in range(n_repeat)]
-    end_event = [di.Event(enable_timing=True) for i in range(n_repeat)]
-    # Warm-up
-    for _ in range(n_warmup):
+    for _ in range(warmup):
         fn()
-    # Benchmark
-    for i in range(n_repeat):
-        # we don't want `fn` to accumulate gradient values
-        # if it contains a backward pass. So we clear the
-        # provided gradients
-        if grad_to_none is not None:
-            for x in grad_to_none:
-                x.grad = None
-        # we clear the L2 cache before each run
-        runtime.driver.active.clear_cache(cache)
-        # record time of `fn`
-        start_event[i].record()
-        fn()
-        end_event[i].record()
-    # Record clocks
     di.synchronize()
-    times = [s.elapsed_time(e) for s, e in zip(start_event, end_event)]
+
+    activities = [torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA]
+    with torch.profiler.profile(activities=activities) as trace:
+        for _ in range(rep):
+            if grad_to_none is not None:
+                for x in grad_to_none:
+                    x.grad = None
+            runtime.driver.active.clear_cache(cache)
+            with torch.profiler.record_function(_BENCH_RANGE):
+                fn()
+        di.synchronize()
+    times = _kernel_times_ms(trace.profiler.kineto_results.events(), rep)
     return _summarize_statistics(times, quantiles, return_mode)
 
 

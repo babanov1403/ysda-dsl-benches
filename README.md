@@ -146,6 +146,8 @@ add(autotune=False)   # no autotuner: signature and framework defaults
 
 For Triton, use `triton.Config(...)` configs and pass `key=[...]`. CuTe kernels must use `@autotunable`, even if you never tune them.
 
-## Benchmark sizes
+## Benchmark timing
 
-Use a large enough `N`. On a B300, `N = 1 << 20` is mostly fixed launch cost and CPU overhead, and autotune winners there are noise. `N = 1 << 24` gives meaningful comparisons.
+`run_benchmark` reports **GPU kernel time**, not end-to-end latency. After warmup, it clears L2 before each repetition and uses `torch.profiler` (CUDA/CUPTI required) to match kernel executions to launches inside the invocation. Each sample sums kernel durations, excluding cache clearing, CPU dispatch (including Dynamo), idle gaps, memcpy and memset activities. Concurrent kernels count separately. Run in isolation, without another profiler or unrelated CUDA work in the process. A repetition with no recorded kernels raises an error.
+
+Use a large enough `N` to measure sustained throughput. For vector addition on a B300, try `N = 1 << 24`.
