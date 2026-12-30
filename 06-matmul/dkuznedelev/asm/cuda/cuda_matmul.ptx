@@ -1,0 +1,4301 @@
+.version 9.2
+.target sm_103
+.address_size 64
+
+
+.extern .func __assertfail
+(
+.param .b64 __assertfail_param_0,
+.param .b64 __assertfail_param_1,
+.param .b32 __assertfail_param_2,
+.param .b64 __assertfail_param_3,
+.param .b64 __assertfail_param_4
+)
+;
+.global .align 1 .b8 __unnamed_1[119] = {118, 111, 105, 100, 32, 109, 97, 116, 114, 105, 120, 95, 109, 117, 108, 116, 105, 112, 108, 121, 95, 118, 105, 97, 95, 108, 111, 99, 97, 108, 95, 109, 101, 109, 111, 114, 121, 40, 99, 111, 110, 115, 116, 32, 102, 108, 111, 97, 116, 32, 42, 44, 32, 99, 111, 110, 115, 116, 32, 102, 108, 111, 97, 116, 32, 42, 44, 32, 102, 108, 111, 97, 116, 32, 42, 44, 32, 117, 110, 115, 105, 103, 110, 101, 100, 32, 105, 110, 116, 44, 32, 117, 110, 115, 105, 103, 110, 101, 100, 32, 105, 110, 116, 44, 32, 117, 110, 115, 105, 103, 110, 101, 100, 32, 105, 110, 116, 41};
+
+
+
+
+
+
+
+
+
+
+
+
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo5beginE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo3endE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo6cbeginE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo4cendE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo9iter_swapE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo6rbeginE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo4rendE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo7crbeginE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__45__cpo5crendE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__447_GLOBAL__N__f833392b_14_cuda_matmul_cu_8465a07a6ignoreE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__47nulloptE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__48in_placeE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__419piecewise_constructE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std3__420unreachable_sentinelE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo4swapE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo9iter_moveE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo5beginE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo3endE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo6cbeginE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo4cendE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo7advanceE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo9iter_swapE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo4nextE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo4prevE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo4dataE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo5cdataE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo4sizeE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo5ssizeE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo8distanceE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo5emptyE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3std6ranges3__45__cpo11min_elementE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a4cuda3__413in_place_fromE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_10306system3cpp3parE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_10308cuda_cub3parE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_10308cuda_cub10par_nosyncE[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_1E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_2E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_3E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_4E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_5E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_6E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_7E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_8E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders2_9E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_103012placeholders3_10E[1];
+.global .align 1 .b8 _ZN45_INTERNAL_f833392b_14_cuda_matmul_cu_8465a07a6thrust17_V_300200_SM_10303seqE[1];
+.global .align 1 .b8 $str[17] = {116, 105, 108, 101, 100, 65, 32, 61, 61, 32, 116, 105, 108, 101, 100, 66};
+.global .align 1 .b8 $str$1[72] = {47, 104, 111, 109, 101, 47, 100, 107, 117, 122, 110, 101, 100, 101, 108, 101, 118, 47, 121, 115, 100, 97, 45, 100, 115, 108, 45, 98, 101, 110, 99, 104, 101, 115, 47, 48, 54, 45, 109, 97, 116, 109, 117, 108, 47, 100, 107, 117, 122, 110, 101, 100, 101, 108, 101, 118, 47, 99, 117, 100, 97, 95, 109, 97, 116, 109, 117, 108, 46, 99, 117};
+
+.visible .entry _Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj(
+.param .u64 .ptr .align 1 _Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_0,
+.param .u64 .ptr .align 1 _Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_1,
+.param .u64 .ptr .align 1 _Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_2,
+.param .u32 _Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_3,
+.param .u32 _Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_4,
+.param .u32 _Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_5
+)
+{
+.reg .pred %p<40>;
+.reg .b32 %r<388>;
+.reg .b64 %rd<37>;
+.loc	1 65 0	// cuda_matmul.cu:65:0  __global__ void matrix_multiply_via_local_memory(
+
+.shared .align 4 .b8 _ZZ32matrix_multiply_via_local_memoryPKfS0_PfjjjE8shared_a[4224];
+
+.shared .align 4 .b8 _ZZ32matrix_multiply_via_local_memoryPKfS0_PfjjjE8shared_b[4224];
+
+.shared .align 4 .b8 _ZZ32matrix_multiply_via_local_memoryPKfS0_PfjjjE8shared_c[4224];
+ld.param.b64 %rd4, [_Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_0];
+ld.param.b32 %r20, [_Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_3];
+ld.param.b32 %r21, [_Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_4];
+ld.param.b32 %r22, [_Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_5];
+cvta.to.global.u64 %rd1, %rd4;
+.loc	1 73 5	// cuda_matmul.cu:73:5  const auto x = threadIdx.x + blockDim.x * blockIdx.x;
+mov.u32 %r377, %tid.x;
+mov.u32 %r1, %ntid.x;
+mov.u32 %r23, %ctaid.x;
+mul.lo.s32 %r2, %r1, %r23;
+add.s32 %r3, %r2, %r377;
+.loc	1 74 5	// cuda_matmul.cu:74:5  const auto y = threadIdx.y + blockDim.y * blockIdx.y;
+mov.u32 %r4, %tid.y;
+mov.u32 %r24, %ntid.y;
+mov.u32 %r25, %ctaid.y;
+mad.lo.s32 %r5, %r24, %r25, %r4;
+shl.b32 %r6, %r4, 2;
+mov.b32 %r26, _ZZ32matrix_multiply_via_local_memoryPKfS0_PfjjjE8shared_c;
+mad.lo.s32 %r27, %r377, 132, %r26;
+.loc	1 81 9	// cuda_matmul.cu:81:9  shared_c[threadIdx.x][WARP_ROWS * threadIdx.y + shift] = 0.0f;
+shl.b32 %r28, %r4, 4;
+add.s32 %r7, %r27, %r28;
+st.shared.b32 [%r7], 0;
+st.shared.b32 [%r7+4], 0;
+st.shared.b32 [%r7+8], 0;
+st.shared.b32 [%r7+12], 0;
+.loc	1 84 5	// cuda_matmul.cu:84:5  __syncthreads();
+bar.sync 0;
+.loc	1 92 5	// cuda_matmul.cu:92:5  const auto tiledA = (k + WARP_ROWS * blockDim.y - 1) / (WARP_ROWS * blockDim.y);
+shl.b32 %r8, %r24, 2;
+add.s32 %r29, %r8, %r22;
+add.s32 %r30, %r29, -1;
+div.u32 %r9, %r30, %r8;
+.loc	1 95 5	// cuda_matmul.cu:95:5  for (auto tileIdx = 0; tileIdx < tiledA; tileIdx++) {
+setp.gt.u32 %p1, %r8, %r30;
+@%p1 bra $L__BB0_29;
+.loc	1 0 5	// cuda_matmul.cu:0:5
+shl.b32 %r10, %r5, 2;
+mul.lo.s32 %r31, %r377, 132;
+mov.b32 %r32, _ZZ32matrix_multiply_via_local_memoryPKfS0_PfjjjE8shared_a;
+add.s32 %r33, %r32, %r31;
+mov.b32 %r34, _ZZ32matrix_multiply_via_local_memoryPKfS0_PfjjjE8shared_b;
+add.s32 %r11, %r34, %r31;
+shl.b32 %r35, %r6, 2;
+add.s32 %r12, %r33, %r35;
+mul.lo.s32 %r36, %r10, %r22;
+or.b32 %r13, %r10, 1;
+add.s32 %r14, %r11, %r35;
+max.u32 %r37, %r9, 1;
+.loc	1 96 8	// cuda_matmul.cu:96:8  assert(tiledA == tiledB);
+neg.s32 %r387, %r37;
+mul.lo.s32 %r38, %r4, %r20;
+shl.b32 %r39, %r38, 2;
+add.s32 %r40, %r377, %r39;
+add.s32 %r386, %r40, %r2;
+add.s32 %r385, %r6, 1;
+add.s32 %r41, %r6, 2;
+mad.lo.s32 %r384, %r20, %r41, %r3;
+add.s32 %r42, %r6, 3;
+mad.lo.s32 %r383, %r20, %r42, %r3;
+mad.lo.s32 %r43, %r20, %r6, %r20;
+add.s32 %r382, %r3, %r43;
+or.b32 %r44, %r10, 3;
+mad.lo.s32 %r381, %r22, %r44, %r377;
+or.b32 %r45, %r10, 2;
+mad.lo.s32 %r380, %r22, %r45, %r377;
+add.s32 %r46, %r36, %r22;
+add.s32 %r379, %r377, %r46;
+add.s32 %r378, %r377, %r36;
+.loc	1 93 5	// cuda_matmul.cu:93:5  const auto tiledB = (k + blockDim.x - 1) / blockDim.x;
+add.s32 %r47, %r1, %r22;
+add.s32 %r48, %r47, -1;
+div.u32 %r15, %r48, %r1;
+ld.param.b64 %rd35, [_Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_1];
+$L__BB0_2:
+.loc	1 0 5	// cuda_matmul.cu:0:5
+setp.eq.b32 %p2, %r9, %r15;
+.loc	1 96 8	// cuda_matmul.cu:96:8  assert(tiledA == tiledB);
+@%p2 bra $L__BB0_4;
+.loc	1 96 23	// cuda_matmul.cu:96:23  assert(tiledA == tiledB);
+{
+.param .b64 param0;
+.param .b64 param1;
+.param .b32 param2;
+.param .b64 param3;
+.param .b64 param4;
+mov.b64 %rd5, __unnamed_1;
+cvta.global.u64 %rd6, %rd5;
+st.param.b64 [param3], %rd6;
+mov.b64 %rd7, $str$1;
+cvta.global.u64 %rd8, %rd7;
+st.param.b64 [param1], %rd8;
+mov.b64 %rd9, $str;
+cvta.global.u64 %rd10, %rd9;
+st.param.b64 [param0], %rd10;
+st.param.b64 [param4], 1;
+st.param.b32 [param2], 96;
+call.uni __assertfail, (param0, param1, param2, param3, param4);
+}
+$L__BB0_4:
+.loc	1 0 23	// cuda_matmul.cu:0:23
+setp.ge.u32 %p3, %r10, %r21;
+setp.ge.u32 %p4, %r377, %r22;
+.loc	1 97 9	// cuda_matmul.cu:97:9  load_tile(a, shared_a, tileIdx, tileY, h, k);
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+or.pred %p5, %p4, %p3;
+@%p5 bra $L__BB0_6;
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd11, %r378, 4;
+add.s64 %rd12, %rd1, %rd11;
+ld.global.b32 %r49, [%rd12];
+st.shared.b32 [%r12], %r49;
+bra.uni $L__BB0_7;
+$L__BB0_6:
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r12], 0;
+$L__BB0_7:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p6, %r377, %r22;
+setp.lt.u32 %p7, %r13, %r21;
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+and.pred %p8, %p6, %p7;
+@%p8 bra $L__BB0_9;
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r12+4], 0;
+bra.uni $L__BB0_10;
+$L__BB0_9:
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd13, %r379, 4;
+add.s64 %rd14, %rd1, %rd13;
+ld.global.b32 %r50, [%rd14];
+st.shared.b32 [%r12+4], %r50;
+$L__BB0_10:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p9, %r377, %r22;
+add.s32 %r51, %r13, 1;
+setp.lt.u32 %p10, %r51, %r21;
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+and.pred %p11, %p9, %p10;
+@%p11 bra $L__BB0_12;
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r12+8], 0;
+bra.uni $L__BB0_13;
+$L__BB0_12:
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd15, %r380, 4;
+add.s64 %rd16, %rd1, %rd15;
+ld.global.b32 %r52, [%rd16];
+st.shared.b32 [%r12+8], %r52;
+$L__BB0_13:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p12, %r377, %r22;
+add.s32 %r53, %r13, 2;
+setp.lt.u32 %p13, %r53, %r21;
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+and.pred %p14, %p12, %p13;
+@%p14 bra $L__BB0_15;
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r12+12], 0;
+bra.uni $L__BB0_16;
+$L__BB0_15:
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd17, %r381, 4;
+add.s64 %rd18, %rd1, %rd17;
+ld.global.b32 %r54, [%rd18];
+st.shared.b32 [%r12+12], %r54;
+$L__BB0_16:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+cvta.to.global.u64 %rd3, %rd35;
+setp.ge.u32 %p15, %r3, %r20;
+.loc	1 98 9	// cuda_matmul.cu:98:9  load_tile(b, shared_b, tileX, tileIdx, k, w);
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+add.s32 %r55, %r385, -1;
+setp.ge.u32 %p16, %r55, %r22;
+or.pred %p17, %p15, %p16;
+@%p17 bra $L__BB0_18;
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd19, %r386, 4;
+add.s64 %rd20, %rd3, %rd19;
+ld.global.b32 %r56, [%rd20];
+st.shared.b32 [%r14], %r56;
+bra.uni $L__BB0_19;
+$L__BB0_18:
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r14], 0;
+$L__BB0_19:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p18, %r3, %r20;
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+setp.lt.u32 %p19, %r385, %r22;
+and.pred %p20, %p18, %p19;
+@%p20 bra $L__BB0_21;
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r14+4], 0;
+bra.uni $L__BB0_22;
+$L__BB0_21:
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd21, %r382, 4;
+add.s64 %rd22, %rd3, %rd21;
+ld.global.b32 %r57, [%rd22];
+st.shared.b32 [%r14+4], %r57;
+$L__BB0_22:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p21, %r3, %r20;
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+add.s32 %r58, %r385, 1;
+setp.lt.u32 %p22, %r58, %r22;
+and.pred %p23, %p21, %p22;
+@%p23 bra $L__BB0_24;
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r14+8], 0;
+bra.uni $L__BB0_25;
+$L__BB0_24:
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd23, %r384, 4;
+add.s64 %rd24, %rd3, %rd23;
+ld.global.b32 %r59, [%rd24];
+st.shared.b32 [%r14+8], %r59;
+$L__BB0_25:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p24, %r3, %r20;
+.loc	1 36 9	// cuda_matmul.cu:36:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+add.s32 %r60, %r385, 2;
+setp.lt.u32 %p25, %r60, %r22;
+and.pred %p26, %p24, %p25;
+@%p26 bra $L__BB0_27;
+.loc	1 39 13	// cuda_matmul.cu:39:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = 0;
+st.shared.b32 [%r14+12], 0;
+bra.uni $L__BB0_28;
+$L__BB0_27:
+.loc	1 37 13	// cuda_matmul.cu:37:13  shared_mem[local_x][WARP_ROWS * local_y + shift] = matrix[x + (WARP_ROWS * y + shift) * w];
+mul.wide.u32 %rd25, %r383, 4;
+add.s64 %rd26, %rd3, %rd25;
+ld.global.b32 %r61, [%rd26];
+st.shared.b32 [%r14+12], %r61;
+$L__BB0_28:
+.loc	1 100 9	// cuda_matmul.cu:100:9  __syncthreads();
+bar.sync 0;
+.loc	1 74 5	// cuda_matmul.cu:74:5  const auto y = threadIdx.y + blockDim.y * blockIdx.y;
+mov.u32 %r62, %tid.y;
+shl.b32 %r63, %r62, 4;
+mov.b32 %r64, _ZZ32matrix_multiply_via_local_memoryPKfS0_PfjjjE8shared_a;
+add.s32 %r65, %r64, %r63;
+.loc	1 102 9	// cuda_matmul.cu:102:9  multiply_tiles(shared_a, shared_b, shared_c);
+.loc	1 56 13	// cuda_matmul.cu:56:13  ans[shift] += a[k][WARP_ROWS * y + shift] * b[x][k];
+ld.shared.b32 %r66, [%r65];
+ld.shared.b32 %r67, [%r11];
+fma.rn.f32 %r68, %r66, %r67, 0f00000000;
+ld.shared.b32 %r69, [%r65+132];
+ld.shared.b32 %r70, [%r11+4];
+fma.rn.f32 %r71, %r69, %r70, %r68;
+ld.shared.b32 %r72, [%r65+264];
+ld.shared.b32 %r73, [%r11+8];
+fma.rn.f32 %r74, %r72, %r73, %r71;
+ld.shared.b32 %r75, [%r65+396];
+ld.shared.b32 %r76, [%r11+12];
+fma.rn.f32 %r77, %r75, %r76, %r74;
+ld.shared.b32 %r78, [%r65+528];
+ld.shared.b32 %r79, [%r11+16];
+fma.rn.f32 %r80, %r78, %r79, %r77;
+ld.shared.b32 %r81, [%r65+660];
+ld.shared.b32 %r82, [%r11+20];
+fma.rn.f32 %r83, %r81, %r82, %r80;
+ld.shared.b32 %r84, [%r65+792];
+ld.shared.b32 %r85, [%r11+24];
+fma.rn.f32 %r86, %r84, %r85, %r83;
+ld.shared.b32 %r87, [%r65+924];
+ld.shared.b32 %r88, [%r11+28];
+fma.rn.f32 %r89, %r87, %r88, %r86;
+ld.shared.b32 %r90, [%r65+1056];
+ld.shared.b32 %r91, [%r11+32];
+fma.rn.f32 %r92, %r90, %r91, %r89;
+ld.shared.b32 %r93, [%r65+1188];
+ld.shared.b32 %r94, [%r11+36];
+fma.rn.f32 %r95, %r93, %r94, %r92;
+ld.shared.b32 %r96, [%r65+1320];
+ld.shared.b32 %r97, [%r11+40];
+fma.rn.f32 %r98, %r96, %r97, %r95;
+ld.shared.b32 %r99, [%r65+1452];
+ld.shared.b32 %r100, [%r11+44];
+fma.rn.f32 %r101, %r99, %r100, %r98;
+ld.shared.b32 %r102, [%r65+1584];
+ld.shared.b32 %r103, [%r11+48];
+fma.rn.f32 %r104, %r102, %r103, %r101;
+ld.shared.b32 %r105, [%r65+1716];
+ld.shared.b32 %r106, [%r11+52];
+fma.rn.f32 %r107, %r105, %r106, %r104;
+ld.shared.b32 %r108, [%r65+1848];
+ld.shared.b32 %r109, [%r11+56];
+fma.rn.f32 %r110, %r108, %r109, %r107;
+ld.shared.b32 %r111, [%r65+1980];
+ld.shared.b32 %r112, [%r11+60];
+fma.rn.f32 %r113, %r111, %r112, %r110;
+ld.shared.b32 %r114, [%r65+2112];
+ld.shared.b32 %r115, [%r11+64];
+fma.rn.f32 %r116, %r114, %r115, %r113;
+ld.shared.b32 %r117, [%r65+2244];
+ld.shared.b32 %r118, [%r11+68];
+fma.rn.f32 %r119, %r117, %r118, %r116;
+ld.shared.b32 %r120, [%r65+2376];
+ld.shared.b32 %r121, [%r11+72];
+fma.rn.f32 %r122, %r120, %r121, %r119;
+ld.shared.b32 %r123, [%r65+2508];
+ld.shared.b32 %r124, [%r11+76];
+fma.rn.f32 %r125, %r123, %r124, %r122;
+ld.shared.b32 %r126, [%r65+2640];
+ld.shared.b32 %r127, [%r11+80];
+fma.rn.f32 %r128, %r126, %r127, %r125;
+ld.shared.b32 %r129, [%r65+2772];
+ld.shared.b32 %r130, [%r11+84];
+fma.rn.f32 %r131, %r129, %r130, %r128;
+ld.shared.b32 %r132, [%r65+2904];
+ld.shared.b32 %r133, [%r11+88];
+fma.rn.f32 %r134, %r132, %r133, %r131;
+ld.shared.b32 %r135, [%r65+3036];
+ld.shared.b32 %r136, [%r11+92];
+fma.rn.f32 %r137, %r135, %r136, %r134;
+ld.shared.b32 %r138, [%r65+3168];
+ld.shared.b32 %r139, [%r11+96];
+fma.rn.f32 %r140, %r138, %r139, %r137;
+ld.shared.b32 %r141, [%r65+3300];
+ld.shared.b32 %r142, [%r11+100];
+fma.rn.f32 %r143, %r141, %r142, %r140;
+ld.shared.b32 %r144, [%r65+3432];
+ld.shared.b32 %r145, [%r11+104];
+fma.rn.f32 %r146, %r144, %r145, %r143;
+ld.shared.b32 %r147, [%r65+3564];
+ld.shared.b32 %r148, [%r11+108];
+fma.rn.f32 %r149, %r147, %r148, %r146;
+ld.shared.b32 %r150, [%r65+3696];
+ld.shared.b32 %r151, [%r11+112];
+fma.rn.f32 %r152, %r150, %r151, %r149;
+ld.shared.b32 %r153, [%r65+3828];
+ld.shared.b32 %r154, [%r11+116];
+fma.rn.f32 %r155, %r153, %r154, %r152;
+ld.shared.b32 %r156, [%r65+3960];
+ld.shared.b32 %r157, [%r11+120];
+fma.rn.f32 %r158, %r156, %r157, %r155;
+ld.shared.b32 %r159, [%r65+4092];
+ld.shared.b32 %r160, [%r11+124];
+fma.rn.f32 %r161, %r159, %r160, %r158;
+ld.shared.b32 %r162, [%r65+4];
+fma.rn.f32 %r163, %r162, %r67, 0f00000000;
+ld.shared.b32 %r164, [%r65+136];
+fma.rn.f32 %r165, %r164, %r70, %r163;
+ld.shared.b32 %r166, [%r65+268];
+fma.rn.f32 %r167, %r166, %r73, %r165;
+ld.shared.b32 %r168, [%r65+400];
+fma.rn.f32 %r169, %r168, %r76, %r167;
+ld.shared.b32 %r170, [%r65+532];
+fma.rn.f32 %r171, %r170, %r79, %r169;
+ld.shared.b32 %r172, [%r65+664];
+fma.rn.f32 %r173, %r172, %r82, %r171;
+ld.shared.b32 %r174, [%r65+796];
+fma.rn.f32 %r175, %r174, %r85, %r173;
+ld.shared.b32 %r176, [%r65+928];
+fma.rn.f32 %r177, %r176, %r88, %r175;
+ld.shared.b32 %r178, [%r65+1060];
+fma.rn.f32 %r179, %r178, %r91, %r177;
+ld.shared.b32 %r180, [%r65+1192];
+fma.rn.f32 %r181, %r180, %r94, %r179;
+ld.shared.b32 %r182, [%r65+1324];
+fma.rn.f32 %r183, %r182, %r97, %r181;
+ld.shared.b32 %r184, [%r65+1456];
+fma.rn.f32 %r185, %r184, %r100, %r183;
+ld.shared.b32 %r186, [%r65+1588];
+fma.rn.f32 %r187, %r186, %r103, %r185;
+ld.shared.b32 %r188, [%r65+1720];
+fma.rn.f32 %r189, %r188, %r106, %r187;
+ld.shared.b32 %r190, [%r65+1852];
+fma.rn.f32 %r191, %r190, %r109, %r189;
+ld.shared.b32 %r192, [%r65+1984];
+fma.rn.f32 %r193, %r192, %r112, %r191;
+ld.shared.b32 %r194, [%r65+2116];
+fma.rn.f32 %r195, %r194, %r115, %r193;
+ld.shared.b32 %r196, [%r65+2248];
+fma.rn.f32 %r197, %r196, %r118, %r195;
+ld.shared.b32 %r198, [%r65+2380];
+fma.rn.f32 %r199, %r198, %r121, %r197;
+ld.shared.b32 %r200, [%r65+2512];
+fma.rn.f32 %r201, %r200, %r124, %r199;
+ld.shared.b32 %r202, [%r65+2644];
+fma.rn.f32 %r203, %r202, %r127, %r201;
+ld.shared.b32 %r204, [%r65+2776];
+fma.rn.f32 %r205, %r204, %r130, %r203;
+ld.shared.b32 %r206, [%r65+2908];
+fma.rn.f32 %r207, %r206, %r133, %r205;
+ld.shared.b32 %r208, [%r65+3040];
+fma.rn.f32 %r209, %r208, %r136, %r207;
+ld.shared.b32 %r210, [%r65+3172];
+fma.rn.f32 %r211, %r210, %r139, %r209;
+ld.shared.b32 %r212, [%r65+3304];
+fma.rn.f32 %r213, %r212, %r142, %r211;
+ld.shared.b32 %r214, [%r65+3436];
+fma.rn.f32 %r215, %r214, %r145, %r213;
+ld.shared.b32 %r216, [%r65+3568];
+fma.rn.f32 %r217, %r216, %r148, %r215;
+ld.shared.b32 %r218, [%r65+3700];
+fma.rn.f32 %r219, %r218, %r151, %r217;
+ld.shared.b32 %r220, [%r65+3832];
+fma.rn.f32 %r221, %r220, %r154, %r219;
+ld.shared.b32 %r222, [%r65+3964];
+fma.rn.f32 %r223, %r222, %r157, %r221;
+ld.shared.b32 %r224, [%r65+4096];
+fma.rn.f32 %r225, %r224, %r160, %r223;
+ld.shared.b32 %r226, [%r65+8];
+fma.rn.f32 %r227, %r226, %r67, 0f00000000;
+ld.shared.b32 %r228, [%r65+140];
+fma.rn.f32 %r229, %r228, %r70, %r227;
+ld.shared.b32 %r230, [%r65+272];
+fma.rn.f32 %r231, %r230, %r73, %r229;
+ld.shared.b32 %r232, [%r65+404];
+fma.rn.f32 %r233, %r232, %r76, %r231;
+ld.shared.b32 %r234, [%r65+536];
+fma.rn.f32 %r235, %r234, %r79, %r233;
+ld.shared.b32 %r236, [%r65+668];
+fma.rn.f32 %r237, %r236, %r82, %r235;
+ld.shared.b32 %r238, [%r65+800];
+fma.rn.f32 %r239, %r238, %r85, %r237;
+ld.shared.b32 %r240, [%r65+932];
+fma.rn.f32 %r241, %r240, %r88, %r239;
+ld.shared.b32 %r242, [%r65+1064];
+fma.rn.f32 %r243, %r242, %r91, %r241;
+ld.shared.b32 %r244, [%r65+1196];
+fma.rn.f32 %r245, %r244, %r94, %r243;
+ld.shared.b32 %r246, [%r65+1328];
+fma.rn.f32 %r247, %r246, %r97, %r245;
+ld.shared.b32 %r248, [%r65+1460];
+fma.rn.f32 %r249, %r248, %r100, %r247;
+ld.shared.b32 %r250, [%r65+1592];
+fma.rn.f32 %r251, %r250, %r103, %r249;
+ld.shared.b32 %r252, [%r65+1724];
+fma.rn.f32 %r253, %r252, %r106, %r251;
+ld.shared.b32 %r254, [%r65+1856];
+fma.rn.f32 %r255, %r254, %r109, %r253;
+ld.shared.b32 %r256, [%r65+1988];
+fma.rn.f32 %r257, %r256, %r112, %r255;
+ld.shared.b32 %r258, [%r65+2120];
+fma.rn.f32 %r259, %r258, %r115, %r257;
+ld.shared.b32 %r260, [%r65+2252];
+fma.rn.f32 %r261, %r260, %r118, %r259;
+ld.shared.b32 %r262, [%r65+2384];
+fma.rn.f32 %r263, %r262, %r121, %r261;
+ld.shared.b32 %r264, [%r65+2516];
+fma.rn.f32 %r265, %r264, %r124, %r263;
+ld.shared.b32 %r266, [%r65+2648];
+fma.rn.f32 %r267, %r266, %r127, %r265;
+ld.shared.b32 %r268, [%r65+2780];
+fma.rn.f32 %r269, %r268, %r130, %r267;
+ld.shared.b32 %r270, [%r65+2912];
+fma.rn.f32 %r271, %r270, %r133, %r269;
+ld.shared.b32 %r272, [%r65+3044];
+fma.rn.f32 %r273, %r272, %r136, %r271;
+ld.shared.b32 %r274, [%r65+3176];
+fma.rn.f32 %r275, %r274, %r139, %r273;
+ld.shared.b32 %r276, [%r65+3308];
+fma.rn.f32 %r277, %r276, %r142, %r275;
+ld.shared.b32 %r278, [%r65+3440];
+fma.rn.f32 %r279, %r278, %r145, %r277;
+ld.shared.b32 %r280, [%r65+3572];
+fma.rn.f32 %r281, %r280, %r148, %r279;
+ld.shared.b32 %r282, [%r65+3704];
+fma.rn.f32 %r283, %r282, %r151, %r281;
+ld.shared.b32 %r284, [%r65+3836];
+fma.rn.f32 %r285, %r284, %r154, %r283;
+ld.shared.b32 %r286, [%r65+3968];
+fma.rn.f32 %r287, %r286, %r157, %r285;
+ld.shared.b32 %r288, [%r65+4100];
+fma.rn.f32 %r289, %r288, %r160, %r287;
+ld.shared.b32 %r290, [%r65+12];
+fma.rn.f32 %r291, %r290, %r67, 0f00000000;
+ld.shared.b32 %r292, [%r65+144];
+fma.rn.f32 %r293, %r292, %r70, %r291;
+ld.shared.b32 %r294, [%r65+276];
+fma.rn.f32 %r295, %r294, %r73, %r293;
+ld.shared.b32 %r296, [%r65+408];
+fma.rn.f32 %r297, %r296, %r76, %r295;
+ld.shared.b32 %r298, [%r65+540];
+fma.rn.f32 %r299, %r298, %r79, %r297;
+ld.shared.b32 %r300, [%r65+672];
+fma.rn.f32 %r301, %r300, %r82, %r299;
+ld.shared.b32 %r302, [%r65+804];
+fma.rn.f32 %r303, %r302, %r85, %r301;
+ld.shared.b32 %r304, [%r65+936];
+fma.rn.f32 %r305, %r304, %r88, %r303;
+ld.shared.b32 %r306, [%r65+1068];
+fma.rn.f32 %r307, %r306, %r91, %r305;
+ld.shared.b32 %r308, [%r65+1200];
+fma.rn.f32 %r309, %r308, %r94, %r307;
+ld.shared.b32 %r310, [%r65+1332];
+fma.rn.f32 %r311, %r310, %r97, %r309;
+ld.shared.b32 %r312, [%r65+1464];
+fma.rn.f32 %r313, %r312, %r100, %r311;
+ld.shared.b32 %r314, [%r65+1596];
+fma.rn.f32 %r315, %r314, %r103, %r313;
+ld.shared.b32 %r316, [%r65+1728];
+fma.rn.f32 %r317, %r316, %r106, %r315;
+ld.shared.b32 %r318, [%r65+1860];
+fma.rn.f32 %r319, %r318, %r109, %r317;
+ld.shared.b32 %r320, [%r65+1992];
+fma.rn.f32 %r321, %r320, %r112, %r319;
+ld.shared.b32 %r322, [%r65+2124];
+fma.rn.f32 %r323, %r322, %r115, %r321;
+ld.shared.b32 %r324, [%r65+2256];
+fma.rn.f32 %r325, %r324, %r118, %r323;
+ld.shared.b32 %r326, [%r65+2388];
+fma.rn.f32 %r327, %r326, %r121, %r325;
+ld.shared.b32 %r328, [%r65+2520];
+fma.rn.f32 %r329, %r328, %r124, %r327;
+ld.shared.b32 %r330, [%r65+2652];
+fma.rn.f32 %r331, %r330, %r127, %r329;
+ld.shared.b32 %r332, [%r65+2784];
+fma.rn.f32 %r333, %r332, %r130, %r331;
+ld.shared.b32 %r334, [%r65+2916];
+fma.rn.f32 %r335, %r334, %r133, %r333;
+ld.shared.b32 %r336, [%r65+3048];
+fma.rn.f32 %r337, %r336, %r136, %r335;
+ld.shared.b32 %r338, [%r65+3180];
+fma.rn.f32 %r339, %r338, %r139, %r337;
+ld.shared.b32 %r340, [%r65+3312];
+fma.rn.f32 %r341, %r340, %r142, %r339;
+ld.shared.b32 %r342, [%r65+3444];
+fma.rn.f32 %r343, %r342, %r145, %r341;
+ld.shared.b32 %r344, [%r65+3576];
+fma.rn.f32 %r345, %r344, %r148, %r343;
+ld.shared.b32 %r346, [%r65+3708];
+fma.rn.f32 %r347, %r346, %r151, %r345;
+ld.shared.b32 %r348, [%r65+3840];
+fma.rn.f32 %r349, %r348, %r154, %r347;
+ld.shared.b32 %r350, [%r65+3972];
+fma.rn.f32 %r351, %r350, %r157, %r349;
+ld.shared.b32 %r352, [%r65+4104];
+fma.rn.f32 %r353, %r352, %r160, %r351;
+.loc	1 61 9	// cuda_matmul.cu:61:9  out[x][WARP_ROWS * y + shift] += ans[shift];
+ld.shared.b32 %r354, [%r7];
+add.f32 %r355, %r161, %r354;
+st.shared.b32 [%r7], %r355;
+ld.shared.b32 %r356, [%r7+4];
+add.f32 %r357, %r225, %r356;
+st.shared.b32 [%r7+4], %r357;
+ld.shared.b32 %r358, [%r7+8];
+add.f32 %r359, %r289, %r358;
+st.shared.b32 [%r7+8], %r359;
+ld.shared.b32 %r360, [%r7+12];
+add.f32 %r361, %r353, %r360;
+st.shared.b32 [%r7+12], %r361;
+.loc	1 104 9	// cuda_matmul.cu:104:9  __syncthreads();
+bar.sync 0;
+.loc	1 95 5	// cuda_matmul.cu:95:5  for (auto tileIdx = 0; tileIdx < tiledA; tileIdx++) {
+add.s32 %r387, %r387, 1;
+setp.eq.b32 %p27, %r387, 0;
+.loc	1 74 5	// cuda_matmul.cu:74:5  const auto y = threadIdx.y + blockDim.y * blockIdx.y;
+mov.u32 %r362, %ntid.y;
+.loc	1 96 8	// cuda_matmul.cu:96:8  assert(tiledA == tiledB);
+mul.lo.s32 %r363, %r362, %r20;
+shl.b32 %r364, %r363, 2;
+.loc	1 95 5	// cuda_matmul.cu:95:5  for (auto tileIdx = 0; tileIdx < tiledA; tileIdx++) {
+add.s32 %r386, %r386, %r364;
+add.s32 %r385, %r385, %r8;
+add.s32 %r384, %r384, %r364;
+add.s32 %r383, %r383, %r364;
+add.s32 %r382, %r382, %r364;
+add.s32 %r381, %r381, %r1;
+add.s32 %r380, %r380, %r1;
+add.s32 %r379, %r379, %r1;
+add.s32 %r378, %r378, %r1;
+add.s32 %r377, %r377, %r1;
+@%p27 bra $L__BB0_29;
+bra.uni $L__BB0_2;
+$L__BB0_29:
+.loc	1 0 5	// cuda_matmul.cu:0:5
+ld.param.b64 %rd36, [_Z32matrix_multiply_via_local_memoryPKfS0_Pfjjj_param_2];
+cvta.to.global.u64 %rd2, %rd36;
+setp.lt.u32 %p28, %r3, %r20;
+.loc	1 74 5	// cuda_matmul.cu:74:5  const auto y = threadIdx.y + blockDim.y * blockIdx.y;
+mov.u32 %r365, %ntid.y;
+mov.u32 %r366, %ctaid.y;
+mov.u32 %r367, %tid.y;
+mad.lo.s32 %r368, %r365, %r366, %r367;
+shl.b32 %r16, %r368, 2;
+.loc	1 119 9	// cuda_matmul.cu:119:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+setp.lt.u32 %p29, %r16, %r21;
+and.pred %p30, %p28, %p29;
+@%p30 bra $L__BB0_30;
+bra.uni $L__BB0_31;
+$L__BB0_30:
+.loc	1 120 13	// cuda_matmul.cu:120:13  c[x + (WARP_ROWS * y + shift) * w] = shared_c[local_x][WARP_ROWS * local_y + shift];
+ld.shared.b32 %r369, [%r7];
+mad.lo.s32 %r370, %r16, %r20, %r3;
+mul.wide.u32 %rd27, %r370, 4;
+add.s64 %rd28, %rd2, %rd27;
+st.global.b32 [%rd28], %r369;
+$L__BB0_31:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.u32 %p31, %r3, %r20;
+.loc	1 119 9	// cuda_matmul.cu:119:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+add.s32 %r17, %r16, 1;
+setp.ge.u32 %p32, %r17, %r21;
+or.pred %p33, %p31, %p32;
+@%p33 bra $L__BB0_33;
+.loc	1 120 13	// cuda_matmul.cu:120:13  c[x + (WARP_ROWS * y + shift) * w] = shared_c[local_x][WARP_ROWS * local_y + shift];
+ld.shared.b32 %r371, [%r7+4];
+mad.lo.s32 %r372, %r17, %r20, %r3;
+mul.wide.u32 %rd29, %r372, 4;
+add.s64 %rd30, %rd2, %rd29;
+st.global.b32 [%rd30], %r371;
+$L__BB0_33:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.u32 %p34, %r3, %r20;
+.loc	1 119 9	// cuda_matmul.cu:119:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+add.s32 %r18, %r17, 1;
+setp.ge.u32 %p35, %r18, %r21;
+or.pred %p36, %p34, %p35;
+@%p36 bra $L__BB0_35;
+.loc	1 120 13	// cuda_matmul.cu:120:13  c[x + (WARP_ROWS * y + shift) * w] = shared_c[local_x][WARP_ROWS * local_y + shift];
+ld.shared.b32 %r373, [%r7+8];
+mad.lo.s32 %r374, %r18, %r20, %r3;
+mul.wide.u32 %rd31, %r374, 4;
+add.s64 %rd32, %rd2, %rd31;
+st.global.b32 [%rd32], %r373;
+$L__BB0_35:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.u32 %p37, %r3, %r20;
+.loc	1 119 9	// cuda_matmul.cu:119:9  if (x < w && (WARP_ROWS * y + shift) < h) {
+add.s32 %r19, %r17, 2;
+setp.ge.u32 %p38, %r19, %r21;
+or.pred %p39, %p37, %p38;
+@%p39 bra $L__BB0_37;
+.loc	1 120 13	// cuda_matmul.cu:120:13  c[x + (WARP_ROWS * y + shift) * w] = shared_c[local_x][WARP_ROWS * local_y + shift];
+ld.shared.b32 %r375, [%r7+12];
+mad.lo.s32 %r376, %r19, %r20, %r3;
+mul.wide.u32 %rd33, %r376, 4;
+add.s64 %rd34, %rd2, %rd33;
+st.global.b32 [%rd34], %r375;
+$L__BB0_37:
+.loc	1 123 1	// cuda_matmul.cu:123:1  }
+ret;
+
+}
+
+.visible .entry _Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll(
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_0,
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_1,
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_2,
+.param .u64 _Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_3,
+.param .u64 _Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_4,
+.param .u64 _Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_5
+)
+{
+.reg .pred %p<18>;
+.reg .b32 %r<54>;
+.reg .b64 %rd<56>;
+.loc	1 128 0	// cuda_matmul.cu:128:0  __global__ void tensor_core_matmul(const Input* a, const Input* b, Input* c,
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2as[512];
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2bs[512];
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2cs[1024];
+ld.param.b64 %rd13, [_Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_3];
+ld.param.b64 %rd14, [_Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_4];
+ld.param.b64 %rd15, [_Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_5];
+.loc	1 133 5	// cuda_matmul.cu:133:5  const int64_t tiles_n = (n + BN - 1) / BN;
+add.s64 %rd16, %rd14, 15;
+shr.s64 %rd17, %rd16, 63;
+shr.u64 %rd18, %rd17, 60;
+add.s64 %rd19, %rd16, %rd18;
+shr.s64 %rd1, %rd19, 4;
+.loc	1 134 5	// cuda_matmul.cu:134:5  const int64_t mi = blockIdx.x / tiles_n * BM;
+mov.u32 %r5, %ctaid.x;
+cvt.u64.u32 %rd2, %r5;
+and.b64 %rd20, %rd1, -4294967296;
+setp.ne.b64 %p1, %rd20, 0;
+@%p1 bra $L__BB1_2;
+cvt.u32.u64 %r6, %rd1;
+cvt.u32.u64 %r7, %rd2;
+div.u32 %r8, %r7, %r6;
+mul.lo.s32 %r9, %r8, %r6;
+sub.s32 %r10, %r7, %r9;
+cvt.u64.u32 %rd49, %r8;
+cvt.u64.u32 %rd50, %r10;
+bra.uni $L__BB1_3;
+$L__BB1_2:
+div.s64 %rd49, %rd2, %rd1;
+mul.lo.s64 %rd21, %rd49, %rd1;
+sub.s64 %rd50, %rd2, %rd21;
+$L__BB1_3:
+shl.b64 %rd3, %rd49, 4;
+.loc	1 135 5	// cuda_matmul.cu:135:5  const int64_t ni = blockIdx.x % tiles_n * BN;
+shl.b64 %rd4, %rd50, 4;
+.loc	1 142 5	// cuda_matmul.cu:142:5  for (int64_t ki = 0; ki < k; ki += BK) {
+setp.lt.s64 %p2, %rd15, 1;
+mov.b32 %r44, 0f00000000;
+mov.b32 %r45, %r44;
+mov.b32 %r46, %r44;
+mov.b32 %r47, %r44;
+mov.b32 %r48, %r44;
+mov.b32 %r49, %r44;
+mov.b32 %r50, %r44;
+mov.b32 %r51, %r44;
+@%p2 bra $L__BB1_15;
+.loc	1 0 5	// cuda_matmul.cu:0:5
+mov.u32 %r1, %tid.x;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+and.b32 %r11, %r1, 7;
+and.b32 %r12, %r1, 15;
+cvt.u64.u32 %rd5, %r11;
+cvt.u64.u32 %rd22, %r12;
+add.s64 %rd6, %rd4, %rd22;
+cvt.u64.u32 %rd23, %r1;
+shr.u64 %rd24, %rd23, 3;
+add.s64 %rd7, %rd24, %rd3;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+mad.lo.s64 %rd8, %rd15, %rd7, %rd5;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+shl.b64 %rd9, %rd15, 4;
+mov.b64 %rd51, 0;
+mov.b32 %r44, 0f00000000;
+$L__BB1_5:
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.gt.u32 %p3, %r1, 127;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+@%p3 bra $L__BB1_14;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+ld.param.b64 %rd46, [_Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_0];
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+shl.b32 %r13, %r1, 2;
+mov.b32 %r14, _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2as;
+add.s32 %r39, %r14, %r13;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+add.s64 %rd25, %rd8, %rd51;
+shl.b64 %rd26, %rd25, 2;
+cvta.to.global.u64 %rd27, %rd46;
+add.s64 %rd53, %rd27, %rd26;
+mov.b64 %rd52, %rd7;
+mov.b32 %r40, %r1;
+$L__BB1_7:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+add.s64 %rd28, %rd51, %rd5;
+setp.ge.s64 %p4, %rd28, %rd15;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p5, %rd52, %rd13;
+mov.b32 %r41, 0f00000000;
+or.pred %p6, %p5, %p4;
+@%p6 bra $L__BB1_9;
+ld.global.b32 %r41, [%rd53];
+$L__BB1_9:
+.loc	1 146 13	// cuda_matmul.cu:146:13  if constexpr (BK == 8) x = __float_to_tf32(x);
+.loc	2 101 57	// mma.h:101:57  "\n   mov.b32 %0, __$1;\n}\n" : "=f"(ret) : "f"(in) );
+
+{
+.reg .b32 __$1;
+cvt.rna.tf32.f32 __$1, %r41;
+mov.b32 %r15, __$1;
+}
+
+
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b32 [%r39], %r15;
+.loc	1 143 48	// cuda_matmul.cu:143:48  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+add.s32 %r2, %r40, 32;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+add.s32 %r39, %r39, 128;
+add.s64 %rd53, %rd53, %rd9;
+add.s64 %rd52, %rd52, 4;
+setp.lt.u32 %p7, %r40, 96;
+mov.b32 %r40, %r2;
+@%p7 bra $L__BB1_7;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+mov.b32 %r42, %r1;
+$L__BB1_11:
+setp.ge.s64 %p8, %rd6, %rd14;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r16, %r42, 4;
+cvt.u64.u32 %rd29, %r16;
+add.s64 %rd10, %rd51, %rd29;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p9, %rd10, %rd15;
+mov.b32 %r43, 0f00000000;
+or.pred %p10, %p9, %p8;
+@%p10 bra $L__BB1_13;
+.loc	1 0 13	// cuda_matmul.cu:0:13
+ld.param.b64 %rd47, [_Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_1];
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+mad.lo.s64 %rd30, %rd10, %rd14, %rd6;
+cvta.to.global.u64 %rd31, %rd47;
+shl.b64 %rd32, %rd30, 2;
+add.s64 %rd33, %rd31, %rd32;
+ld.global.b32 %r43, [%rd33];
+$L__BB1_13:
+.loc	1 152 13	// cuda_matmul.cu:152:13  if constexpr (BK == 8) x = __float_to_tf32(x);
+.loc	2 101 57	// mma.h:101:57  "\n   mov.b32 %0, __$1;\n}\n" : "=f"(ret) : "f"(in) );
+
+{
+.reg .b32 __$1;
+cvt.rna.tf32.f32 __$1, %r43;
+mov.b32 %r17, __$1;
+}
+
+
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+shl.b32 %r18, %r42, 2;
+mov.b32 %r19, _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2bs;
+add.s32 %r20, %r19, %r18;
+st.shared.b32 [%r20], %r17;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r3, %r42, 32;
+.loc	1 149 9	// cuda_matmul.cu:149:9  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+setp.lt.u32 %p11, %r42, 96;
+mov.b32 %r42, %r3;
+@%p11 bra $L__BB1_11;
+$L__BB1_14:
+.loc	1 155 9	// cuda_matmul.cu:155:9  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 156 9	// cuda_matmul.cu:156:9  load_matrix_sync(af, as, BK);
+.loc	4 415 5	// mma.hpp:415:5  __mma_tf32_m16n16k8_ld_a((int *)&a, (const int *)p, ldm, 0);
+mov.b32 %r21, _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2as;
+cvt.u64.u32 %rd34, %r21;
+cvta.shared.u64 %rd35, %rd34;
+mov.b32 %r22, 8;
+wmma.load.a.sync.aligned.row.m16n16k8.tf32 {%r23, %r24, %r25, %r26}, [%rd35], %r22;
+.loc	1 157 9	// cuda_matmul.cu:157:9  load_matrix_sync(bf, bs, BN);
+.loc	4 423 5	// mma.hpp:423:5  __mma_tf32_m16n16k8_ld_b((int *)&a, (const int *)p, ldm, 0);
+mov.b32 %r27, _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2bs;
+cvt.u64.u32 %rd36, %r27;
+cvta.shared.u64 %rd37, %rd36;
+mov.b32 %r28, 16;
+wmma.load.b.sync.aligned.row.m16n16k8.tf32 {%r29, %r30, %r31, %r32}, [%rd37], %r28;
+.loc	1 158 9	// cuda_matmul.cu:158:9  mma_sync(cf, af, bf, cf);
+.loc	4 1081 5	// mma.hpp:1081:5  __mma_tf32_m16n16k8_mma_f32((float *)&d, (const int*)&a, (const int*)&b, (const float*)&c, 0, 0);
+wmma.mma.sync.aligned.row.row.m16n16k8.f32.tf32.tf32.f32 {%r51, %r50, %r49, %r48, %r47, %r46, %r45, %r44}, {%r23, %r24, %r25, %r26}, {%r29, %r30, %r31, %r32}, {%r51, %r50, %r49, %r48, %r47, %r46, %r45, %r44};
+.loc	1 159 9	// cuda_matmul.cu:159:9  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 142 34	// cuda_matmul.cu:142:34  for (int64_t ki = 0; ki < k; ki += BK) {
+add.s64 %rd51, %rd51, 8;
+.loc	1 142 5	// cuda_matmul.cu:142:5  for (int64_t ki = 0; ki < k; ki += BK) {
+setp.lt.s64 %p12, %rd51, %rd15;
+@%p12 bra $L__BB1_5;
+$L__BB1_15:
+.loc	1 161 5	// cuda_matmul.cu:161:5  store_matrix_sync(cs, cf, BN, mem_row_major);
+.loc	4 570 7	// mma.hpp:570:7  __mma_m16n16k8_st_c_f32(p, (const float*)&a, ldm, 0);
+mov.b32 %r33, _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2cs;
+cvt.u64.u32 %rd38, %r33;
+cvta.shared.u64 %rd39, %rd38;
+mov.b32 %r34, 16;
+wmma.store.d.sync.aligned.row.m16n16k8.f32 [%rd39], {%r51, %r50, %r49, %r48, %r47, %r46, %r45, %r44}, %r34;
+.loc	1 162 5	// cuda_matmul.cu:162:5  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 163 5	// cuda_matmul.cu:163:5  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+mov.u32 %r53, %tid.x;
+setp.gt.u32 %p13, %r53, 255;
+@%p13 bra $L__BB1_20;
+.loc	1 0 5	// cuda_matmul.cu:0:5
+ld.param.b64 %rd48, [_Z18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lll_param_2];
+.loc	1 165 9	// cuda_matmul.cu:165:9  if (row < m && col < n) {
+and.b32 %r35, %r53, 15;
+cvt.u64.u32 %rd40, %r35;
+add.s64 %rd11, %rd4, %rd40;
+shl.b32 %r36, %r53, 2;
+mov.b32 %r37, _ZZ18tensor_core_matmulIfN6nvcuda4wmma9precision4tf32ELi8EEvPKT_S6_PS4_lllE2cs;
+add.s32 %r52, %r37, %r36;
+cvt.u64.u32 %rd41, %r53;
+shr.u64 %rd42, %rd41, 4;
+add.s64 %rd54, %rd42, %rd3;
+mad.lo.s64 %rd43, %rd14, %rd54, %rd11;
+shl.b64 %rd44, %rd43, 2;
+cvta.to.global.u64 %rd45, %rd48;
+add.s64 %rd55, %rd45, %rd44;
+shl.b64 %rd12, %rd14, 3;
+$L__BB1_17:
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.ge.s64 %p14, %rd11, %rd14;
+.loc	1 165 9	// cuda_matmul.cu:165:9  if (row < m && col < n) {
+setp.ge.s64 %p15, %rd54, %rd13;
+or.pred %p16, %p15, %p14;
+@%p16 bra $L__BB1_19;
+.loc	1 171 17	// cuda_matmul.cu:171:17  c[row * n + col] = cs[i];
+ld.shared.b32 %r38, [%r52];
+st.global.b32 [%rd55], %r38;
+$L__BB1_19:
+.loc	1 163 44	// cuda_matmul.cu:163:44  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+add.s32 %r4, %r53, 32;
+.loc	1 163 5	// cuda_matmul.cu:163:5  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+add.s32 %r52, %r52, 128;
+add.s64 %rd55, %rd55, %rd12;
+add.s64 %rd54, %rd54, 2;
+setp.lt.u32 %p17, %r53, 224;
+mov.b32 %r53, %r4;
+@%p17 bra $L__BB1_17;
+$L__BB1_20:
+.loc	1 176 1	// cuda_matmul.cu:176:1  }
+ret;
+
+}
+
+.visible .entry _Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll(
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_0,
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_1,
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_2,
+.param .u64 _Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_3,
+.param .u64 _Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_4,
+.param .u64 _Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_5
+)
+{
+.reg .pred %p<50>;
+.reg .b16 %rs<16>;
+.reg .b32 %r<71>;
+.reg .b64 %rd<116>;
+.loc	1 128 0	// cuda_matmul.cu:128:0  __global__ void tensor_core_matmul(const Input* a, const Input* b, Input* c,
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2as[512];
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2bs[512];
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2cs[1024];
+ld.param.b64 %rd37, [_Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_0];
+ld.param.b64 %rd38, [_Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_1];
+ld.param.b64 %rd34, [_Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_3];
+ld.param.b64 %rd35, [_Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_4];
+ld.param.b64 %rd36, [_Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_5];
+cvta.to.global.u64 %rd1, %rd37;
+cvta.to.global.u64 %rd2, %rd38;
+.loc	1 133 5	// cuda_matmul.cu:133:5  const int64_t tiles_n = (n + BN - 1) / BN;
+add.s64 %rd39, %rd35, 15;
+shr.s64 %rd40, %rd39, 63;
+shr.u64 %rd41, %rd40, 60;
+add.s64 %rd42, %rd39, %rd41;
+shr.s64 %rd3, %rd42, 4;
+.loc	1 134 5	// cuda_matmul.cu:134:5  const int64_t mi = blockIdx.x / tiles_n * BM;
+mov.u32 %r12, %ctaid.x;
+cvt.u64.u32 %rd4, %r12;
+and.b64 %rd43, %rd3, -4294967296;
+setp.ne.b64 %p1, %rd43, 0;
+@%p1 bra $L__BB2_2;
+cvt.u32.u64 %r13, %rd3;
+cvt.u32.u64 %r14, %rd4;
+div.u32 %r15, %r14, %r13;
+mul.lo.s32 %r16, %r15, %r13;
+sub.s32 %r17, %r14, %r16;
+cvt.u64.u32 %rd106, %r15;
+cvt.u64.u32 %rd107, %r17;
+bra.uni $L__BB2_3;
+$L__BB2_2:
+div.s64 %rd106, %rd4, %rd3;
+mul.lo.s64 %rd44, %rd106, %rd3;
+sub.s64 %rd107, %rd4, %rd44;
+$L__BB2_3:
+shl.b64 %rd5, %rd106, 4;
+.loc	1 135 5	// cuda_matmul.cu:135:5  const int64_t ni = blockIdx.x % tiles_n * BN;
+shl.b64 %rd6, %rd107, 4;
+.loc	1 142 5	// cuda_matmul.cu:142:5  for (int64_t ki = 0; ki < k; ki += BK) {
+setp.lt.s64 %p2, %rd36, 1;
+mov.b32 %r61, 0f00000000;
+mov.b32 %r62, %r61;
+mov.b32 %r63, %r61;
+mov.b32 %r64, %r61;
+mov.b32 %r65, %r61;
+mov.b32 %r66, %r61;
+mov.b32 %r67, %r61;
+mov.b32 %r68, %r61;
+@%p2 bra $L__BB2_48;
+.loc	1 0 5	// cuda_matmul.cu:0:5
+mov.u32 %r1, %tid.x;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+and.b32 %r18, %r1, 15;
+max.u32 %r19, %r1, 224;
+sub.s32 %r20, %r19, %r1;
+add.s32 %r2, %r20, 31;
+shr.u32 %r21, %r2, 5;
+add.s32 %r22, %r21, 1;
+and.b32 %r3, %r22, 3;
+shr.u32 %r23, %r1, 4;
+cvt.u64.u32 %rd7, %r23;
+add.s64 %rd8, %rd5, %rd7;
+cvt.u64.u32 %rd9, %r18;
+mul.lo.s64 %rd10, %rd8, %rd36;
+shl.b32 %r24, %r1, 1;
+mov.b32 %r25, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2as;
+add.s32 %r4, %r25, %r24;
+add.s32 %r5, %r1, 32;
+shr.u32 %r26, %r5, 4;
+cvt.u64.u32 %rd11, %r26;
+add.s64 %rd12, %rd5, %rd11;
+mul.lo.s64 %rd13, %rd12, %rd36;
+add.s32 %r6, %r1, 64;
+shr.u32 %r27, %r6, 4;
+cvt.u64.u32 %rd14, %r27;
+add.s64 %rd15, %rd5, %rd14;
+mul.lo.s64 %rd16, %rd15, %rd36;
+add.s64 %rd17, %rd6, %rd9;
+mov.b32 %r28, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2bs;
+add.s32 %r7, %r28, %r24;
+shl.b64 %rd18, %rd36, 4;
+mov.b64 %rd108, 0;
+mov.b32 %r61, 0f00000000;
+$L__BB2_5:
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.gt.u32 %p3, %r1, 255;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+@%p3 bra $L__BB2_47;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.eq.b32 %p4, %r3, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+mov.b32 %r58, %r1;
+@%p4 bra $L__BB2_16;
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p5, %rd8, %rd34;
+.loc	1 144 13	// cuda_matmul.cu:144:13  auto row = mi + i / BK, col = ki + i % BK;
+add.s64 %rd19, %rd108, %rd9;
+setp.ge.s64 %p6, %rd19, %rd36;
+mov.b16 %rs2, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+or.pred %p7, %p5, %p6;
+@%p7 bra $L__BB2_9;
+add.s64 %rd45, %rd10, %rd19;
+shl.b64 %rd46, %rd45, 1;
+add.s64 %rd47, %rd1, %rd46;
+ld.global.b16 %rs2, [%rd47];
+$L__BB2_9:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p8, %r3, 1;
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r4], %rs2;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+mov.b32 %r58, %r5;
+@%p8 bra $L__BB2_16;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.ge.s64 %p9, %rd12, %rd34;
+mov.b16 %rs3, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+or.pred %p10, %p9, %p6;
+@%p10 bra $L__BB2_12;
+add.s64 %rd48, %rd13, %rd19;
+shl.b64 %rd49, %rd48, 1;
+add.s64 %rd50, %rd1, %rd49;
+ld.global.b16 %rs3, [%rd50];
+$L__BB2_12:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p11, %r3, 2;
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r4+64], %rs3;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+mov.b32 %r58, %r6;
+@%p11 bra $L__BB2_16;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.ge.s64 %p12, %rd15, %rd34;
+mov.b16 %rs4, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+or.pred %p13, %p12, %p6;
+@%p13 bra $L__BB2_15;
+add.s64 %rd51, %rd16, %rd19;
+shl.b64 %rd52, %rd51, 1;
+add.s64 %rd53, %rd1, %rd52;
+ld.global.b16 %rs4, [%rd53];
+$L__BB2_15:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+add.s32 %r58, %r1, 96;
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r4+128], %rs4;
+$L__BB2_16:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p14, %r2, 96;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+@%p14 bra $L__BB2_27;
+.loc	1 0 13	// cuda_matmul.cu:0:13
+add.s64 %rd20, %rd108, %rd9;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+cvt.u64.u32 %rd54, %r58;
+add.s64 %rd55, %rd54, 96;
+shr.u64 %rd56, %rd55, 4;
+add.s64 %rd112, %rd5, %rd56;
+mad.lo.s64 %rd57, %rd36, %rd112, %rd20;
+shl.b64 %rd21, %rd57, 1;
+add.s64 %rd58, %rd54, 64;
+shr.u64 %rd59, %rd58, 4;
+add.s64 %rd111, %rd5, %rd59;
+mad.lo.s64 %rd60, %rd36, %rd111, %rd20;
+shl.b64 %rd22, %rd60, 1;
+add.s64 %rd61, %rd54, 32;
+shr.u64 %rd62, %rd61, 4;
+add.s64 %rd110, %rd5, %rd62;
+mad.lo.s64 %rd63, %rd36, %rd110, %rd20;
+shl.b64 %rd23, %rd63, 1;
+shr.u64 %rd64, %rd54, 4;
+add.s64 %rd109, %rd5, %rd64;
+mad.lo.s64 %rd65, %rd36, %rd109, %rd20;
+shl.b64 %rd24, %rd65, 1;
+shl.b32 %r29, %r58, 1;
+mov.b32 %r30, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2as;
+add.s32 %r31, %r30, %r29;
+add.s32 %r60, %r31, 128;
+mov.b64 %rd113, %rd1;
+$L__BB2_18:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p15, %rd20, %rd36;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p16, %rd109, %rd34;
+mov.b16 %rs8, 0;
+or.pred %p17, %p16, %p15;
+@%p17 bra $L__BB2_20;
+add.s64 %rd66, %rd113, %rd24;
+ld.global.b16 %rs8, [%rd66];
+$L__BB2_20:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r60+-128], %rs8;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p18, %rd110, %rd34;
+mov.b16 %rs9, 0;
+or.pred %p19, %p18, %p15;
+@%p19 bra $L__BB2_22;
+add.s64 %rd67, %rd113, %rd23;
+ld.global.b16 %rs9, [%rd67];
+$L__BB2_22:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r60+-64], %rs9;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p20, %rd111, %rd34;
+mov.b16 %rs10, 0;
+or.pred %p21, %p20, %p15;
+@%p21 bra $L__BB2_24;
+add.s64 %rd68, %rd113, %rd22;
+ld.global.b16 %rs10, [%rd68];
+$L__BB2_24:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r60], %rs10;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p22, %rd112, %rd34;
+mov.b16 %rs11, 0;
+or.pred %p23, %p22, %p15;
+@%p23 bra $L__BB2_26;
+add.s64 %rd69, %rd113, %rd21;
+ld.global.b16 %rs11, [%rd69];
+$L__BB2_26:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r60+64], %rs11;
+.loc	1 143 48	// cuda_matmul.cu:143:48  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+add.s32 %r8, %r58, 128;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+add.s64 %rd113, %rd113, %rd18;
+add.s64 %rd112, %rd112, 8;
+add.s64 %rd111, %rd111, 8;
+add.s64 %rd110, %rd110, 8;
+add.s64 %rd109, %rd109, 8;
+add.s32 %r60, %r60, 256;
+setp.lt.u32 %p24, %r58, 128;
+mov.b32 %r58, %r8;
+@%p24 bra $L__BB2_18;
+$L__BB2_27:
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+mov.b32 %r59, %r1;
+@%p4 bra $L__BB2_37;
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p25, %rd17, %rd35;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+add.s64 %rd25, %rd108, %rd7;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p26, %rd25, %rd36;
+mov.b16 %rs5, 0;
+or.pred %p27, %p26, %p25;
+@%p27 bra $L__BB2_30;
+mad.lo.s64 %rd70, %rd25, %rd35, %rd17;
+shl.b64 %rd71, %rd70, 1;
+add.s64 %rd72, %rd2, %rd71;
+ld.global.b16 %rs5, [%rd72];
+$L__BB2_30:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p28, %r3, 1;
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r7], %rs5;
+.loc	1 149 9	// cuda_matmul.cu:149:9  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+mov.b32 %r59, %r5;
+@%p28 bra $L__BB2_37;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+add.s64 %rd26, %rd108, %rd11;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p29, %rd26, %rd36;
+mov.b16 %rs6, 0;
+or.pred %p30, %p29, %p25;
+@%p30 bra $L__BB2_33;
+mad.lo.s64 %rd73, %rd26, %rd35, %rd17;
+shl.b64 %rd74, %rd73, 1;
+add.s64 %rd75, %rd2, %rd74;
+ld.global.b16 %rs6, [%rd75];
+$L__BB2_33:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p31, %r3, 2;
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r7+64], %rs6;
+.loc	1 149 9	// cuda_matmul.cu:149:9  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+mov.b32 %r59, %r6;
+@%p31 bra $L__BB2_37;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+add.s64 %rd27, %rd108, %rd14;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p32, %rd27, %rd36;
+mov.b16 %rs7, 0;
+or.pred %p33, %p32, %p25;
+@%p33 bra $L__BB2_36;
+mad.lo.s64 %rd76, %rd27, %rd35, %rd17;
+shl.b64 %rd77, %rd76, 1;
+add.s64 %rd78, %rd2, %rd77;
+ld.global.b16 %rs7, [%rd78];
+$L__BB2_36:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+add.s32 %r59, %r1, 96;
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r7+128], %rs7;
+$L__BB2_37:
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+@%p14 bra $L__BB2_47;
+$L__BB2_38:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p34, %rd17, %rd35;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r32, %r59, 4;
+cvt.u64.u32 %rd79, %r32;
+add.s64 %rd28, %rd108, %rd79;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p35, %rd28, %rd36;
+mov.b16 %rs12, 0;
+or.pred %p36, %p35, %p34;
+@%p36 bra $L__BB2_40;
+mad.lo.s64 %rd80, %rd28, %rd35, %rd17;
+shl.b64 %rd81, %rd80, 1;
+add.s64 %rd82, %rd2, %rd81;
+ld.global.b16 %rs12, [%rd82];
+$L__BB2_40:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+shl.b32 %r33, %r59, 1;
+mov.b32 %r34, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2bs;
+add.s32 %r9, %r34, %r33;
+st.shared.b16 [%r9], %rs12;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r35, %r59, 32;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r36, %r35, 4;
+cvt.u64.u32 %rd83, %r36;
+add.s64 %rd29, %rd108, %rd83;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p37, %rd29, %rd36;
+mov.b16 %rs13, 0;
+or.pred %p38, %p37, %p34;
+@%p38 bra $L__BB2_42;
+mad.lo.s64 %rd84, %rd29, %rd35, %rd17;
+shl.b64 %rd85, %rd84, 1;
+add.s64 %rd86, %rd2, %rd85;
+ld.global.b16 %rs13, [%rd86];
+$L__BB2_42:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r9+64], %rs13;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r37, %r59, 64;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r38, %r37, 4;
+cvt.u64.u32 %rd87, %r38;
+add.s64 %rd30, %rd108, %rd87;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p39, %rd30, %rd36;
+mov.b16 %rs14, 0;
+or.pred %p40, %p39, %p34;
+@%p40 bra $L__BB2_44;
+mad.lo.s64 %rd88, %rd30, %rd35, %rd17;
+shl.b64 %rd89, %rd88, 1;
+add.s64 %rd90, %rd2, %rd89;
+ld.global.b16 %rs14, [%rd90];
+$L__BB2_44:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r9+128], %rs14;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r39, %r59, 96;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r40, %r39, 4;
+cvt.u64.u32 %rd91, %r40;
+add.s64 %rd31, %rd108, %rd91;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p41, %rd31, %rd36;
+mov.b16 %rs15, 0;
+or.pred %p42, %p41, %p34;
+@%p42 bra $L__BB2_46;
+mad.lo.s64 %rd92, %rd31, %rd35, %rd17;
+shl.b64 %rd93, %rd92, 1;
+add.s64 %rd94, %rd2, %rd93;
+ld.global.b16 %rs15, [%rd94];
+$L__BB2_46:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r9+192], %rs15;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r10, %r59, 128;
+.loc	1 149 9	// cuda_matmul.cu:149:9  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+setp.lt.u32 %p43, %r59, 128;
+mov.b32 %r59, %r10;
+@%p43 bra $L__BB2_38;
+$L__BB2_47:
+.loc	1 155 9	// cuda_matmul.cu:155:9  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 156 9	// cuda_matmul.cu:156:9  load_matrix_sync(af, as, BK);
+.loc	4 163 5	// mma.hpp:163:5  __mma_bf16_m16n16k16_ld_a((int*)&a, (const int*)p, ldm, 0);
+mov.b32 %r41, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2as;
+cvt.u64.u32 %rd95, %r41;
+cvta.shared.u64 %rd96, %rd95;
+mov.b32 %r42, 16;
+wmma.load.a.sync.aligned.row.m16n16k16.bf16 {%r43, %r44, %r45, %r46}, [%rd96], %r42;
+.loc	1 157 9	// cuda_matmul.cu:157:9  load_matrix_sync(bf, bs, BN);
+.loc	4 171 5	// mma.hpp:171:5  __mma_bf16_m16n16k16_ld_b((int*)&a, (const int*)p, ldm, 0);
+mov.b32 %r47, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2bs;
+cvt.u64.u32 %rd97, %r47;
+cvta.shared.u64 %rd98, %rd97;
+wmma.load.b.sync.aligned.row.m16n16k16.bf16 {%r48, %r49, %r50, %r51}, [%rd98], %r42;
+.loc	1 158 9	// cuda_matmul.cu:158:9  mma_sync(cf, af, bf, cf);
+.loc	4 725 5	// mma.hpp:725:5  __mma_bf16_m16n16k16_mma_f32((float*)&d, (const int*)&a, (const int*)&b, (const float*)&c, 0, 0);
+wmma.mma.sync.aligned.row.row.m16n16k16.f32.bf16.bf16.f32 {%r68, %r67, %r66, %r65, %r64, %r63, %r62, %r61}, {%r43, %r44, %r45, %r46}, {%r48, %r49, %r50, %r51}, {%r68, %r67, %r66, %r65, %r64, %r63, %r62, %r61};
+.loc	1 159 9	// cuda_matmul.cu:159:9  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 142 34	// cuda_matmul.cu:142:34  for (int64_t ki = 0; ki < k; ki += BK) {
+add.s64 %rd108, %rd108, 16;
+.loc	1 142 5	// cuda_matmul.cu:142:5  for (int64_t ki = 0; ki < k; ki += BK) {
+setp.lt.s64 %p44, %rd108, %rd36;
+@%p44 bra $L__BB2_5;
+$L__BB2_48:
+.loc	1 161 5	// cuda_matmul.cu:161:5  store_matrix_sync(cs, cf, BN, mem_row_major);
+.loc	4 474 7	// mma.hpp:474:7  __hmma_m16n16k16_st_c_f32((float*)p, (float*)&a, ldm, 0);
+mov.b32 %r52, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2cs;
+mov.b32 %r53, 16;
+wmma.store.d.sync.aligned.row.m16n16k16.shared.f32 [%r52], {%r68, %r67, %r66, %r65, %r64, %r63, %r62, %r61}, %r53;
+.loc	1 162 5	// cuda_matmul.cu:162:5  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 163 5	// cuda_matmul.cu:163:5  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+mov.u32 %r70, %tid.x;
+setp.gt.u32 %p45, %r70, 255;
+@%p45 bra $L__BB2_53;
+.loc	1 0 5	// cuda_matmul.cu:0:5
+ld.param.b64 %rd105, [_Z18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lll_param_2];
+.loc	1 165 9	// cuda_matmul.cu:165:9  if (row < m && col < n) {
+and.b32 %r54, %r70, 15;
+cvt.u64.u32 %rd99, %r54;
+add.s64 %rd32, %rd6, %rd99;
+shl.b32 %r55, %r70, 2;
+mov.b32 %r56, _ZZ18tensor_core_matmulI13__nv_bfloat16S0_Li16EEvPKT_S3_PS1_lllE2cs;
+add.s32 %r69, %r56, %r55;
+cvt.u64.u32 %rd100, %r70;
+shr.u64 %rd101, %rd100, 4;
+add.s64 %rd114, %rd101, %rd5;
+mad.lo.s64 %rd102, %rd35, %rd114, %rd32;
+shl.b64 %rd103, %rd102, 1;
+cvta.to.global.u64 %rd104, %rd105;
+add.s64 %rd115, %rd104, %rd103;
+shl.b64 %rd33, %rd35, 2;
+$L__BB2_50:
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.ge.s64 %p46, %rd32, %rd35;
+.loc	1 165 9	// cuda_matmul.cu:165:9  if (row < m && col < n) {
+setp.ge.s64 %p47, %rd114, %rd34;
+or.pred %p48, %p47, %p46;
+@%p48 bra $L__BB2_52;
+.loc	1 169 17	// cuda_matmul.cu:169:17  c[row * n + col] = __float2bfloat16_rn(cs[i]);
+.loc	5 563 1	// cuda_bf16.hpp:563:1  NV_IF_ELSE_TARGET(NV_PROVIDES_SM_80,
+ld.shared.b32 %r57, [%r69];
+
+{ cvt.rn.bf16.f32 %rs1, %r57;}
+
+
+.loc	1 169 17	// cuda_matmul.cu:169:17  c[row * n + col] = __float2bfloat16_rn(cs[i]);
+st.global.b16 [%rd115], %rs1;
+$L__BB2_52:
+.loc	1 163 44	// cuda_matmul.cu:163:44  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+add.s32 %r11, %r70, 32;
+.loc	1 163 5	// cuda_matmul.cu:163:5  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+add.s32 %r69, %r69, 128;
+add.s64 %rd115, %rd115, %rd33;
+add.s64 %rd114, %rd114, 2;
+setp.lt.u32 %p49, %r70, 224;
+mov.b32 %r70, %r11;
+@%p49 bra $L__BB2_50;
+$L__BB2_53:
+.loc	1 176 1	// cuda_matmul.cu:176:1  }
+ret;
+
+}
+
+.visible .entry _Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll(
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_0,
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_1,
+.param .u64 .ptr .align 1 _Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_2,
+.param .u64 _Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_3,
+.param .u64 _Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_4,
+.param .u64 _Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_5
+)
+{
+.reg .pred %p<50>;
+.reg .b16 %rs<16>;
+.reg .b32 %r<79>;
+.reg .b64 %rd<112>;
+.loc	1 128 0	// cuda_matmul.cu:128:0  __global__ void tensor_core_matmul(const Input* a, const Input* b, Input* c,
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2as[512];
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2bs[512];
+
+.shared .align 32 .b8 _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2cs[1024];
+ld.param.b64 %rd37, [_Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_0];
+ld.param.b64 %rd38, [_Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_1];
+ld.param.b64 %rd34, [_Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_3];
+ld.param.b64 %rd35, [_Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_4];
+ld.param.b64 %rd36, [_Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_5];
+cvta.to.global.u64 %rd1, %rd37;
+cvta.to.global.u64 %rd2, %rd38;
+.loc	1 133 5	// cuda_matmul.cu:133:5  const int64_t tiles_n = (n + BN - 1) / BN;
+add.s64 %rd39, %rd35, 15;
+shr.s64 %rd40, %rd39, 63;
+shr.u64 %rd41, %rd40, 60;
+add.s64 %rd42, %rd39, %rd41;
+shr.s64 %rd3, %rd42, 4;
+.loc	1 134 5	// cuda_matmul.cu:134:5  const int64_t mi = blockIdx.x / tiles_n * BM;
+mov.u32 %r12, %ctaid.x;
+cvt.u64.u32 %rd4, %r12;
+and.b64 %rd43, %rd3, -4294967296;
+setp.ne.b64 %p1, %rd43, 0;
+@%p1 bra $L__BB3_2;
+cvt.u32.u64 %r13, %rd3;
+cvt.u32.u64 %r14, %rd4;
+div.u32 %r15, %r14, %r13;
+mul.lo.s32 %r16, %r15, %r13;
+sub.s32 %r17, %r14, %r16;
+cvt.u64.u32 %rd102, %r15;
+cvt.u64.u32 %rd103, %r17;
+bra.uni $L__BB3_3;
+$L__BB3_2:
+div.s64 %rd102, %rd4, %rd3;
+mul.lo.s64 %rd44, %rd102, %rd3;
+sub.s64 %rd103, %rd4, %rd44;
+$L__BB3_3:
+shl.b64 %rd5, %rd102, 4;
+.loc	1 135 5	// cuda_matmul.cu:135:5  const int64_t ni = blockIdx.x % tiles_n * BN;
+shl.b64 %rd6, %rd103, 4;
+.loc	1 142 5	// cuda_matmul.cu:142:5  for (int64_t ki = 0; ki < k; ki += BK) {
+setp.lt.s64 %p2, %rd36, 1;
+mov.b32 %r69, 0f00000000;
+mov.b32 %r70, %r69;
+mov.b32 %r71, %r69;
+mov.b32 %r72, %r69;
+mov.b32 %r73, %r69;
+mov.b32 %r74, %r69;
+mov.b32 %r75, %r69;
+mov.b32 %r76, %r69;
+@%p2 bra $L__BB3_48;
+.loc	1 0 5	// cuda_matmul.cu:0:5
+mov.u32 %r1, %tid.x;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+and.b32 %r18, %r1, 15;
+max.u32 %r19, %r1, 224;
+sub.s32 %r20, %r19, %r1;
+add.s32 %r2, %r20, 31;
+shr.u32 %r21, %r2, 5;
+add.s32 %r22, %r21, 1;
+and.b32 %r3, %r22, 3;
+shr.u32 %r23, %r1, 4;
+cvt.u64.u32 %rd7, %r23;
+add.s64 %rd8, %rd5, %rd7;
+cvt.u64.u32 %rd9, %r18;
+mul.lo.s64 %rd10, %rd8, %rd36;
+shl.b32 %r24, %r1, 1;
+mov.b32 %r25, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2as;
+add.s32 %r4, %r25, %r24;
+add.s32 %r5, %r1, 32;
+shr.u32 %r26, %r5, 4;
+cvt.u64.u32 %rd11, %r26;
+add.s64 %rd12, %rd5, %rd11;
+mul.lo.s64 %rd13, %rd12, %rd36;
+add.s32 %r6, %r1, 64;
+shr.u32 %r27, %r6, 4;
+cvt.u64.u32 %rd14, %r27;
+add.s64 %rd15, %rd5, %rd14;
+mul.lo.s64 %rd16, %rd15, %rd36;
+add.s64 %rd17, %rd6, %rd9;
+mov.b32 %r28, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2bs;
+add.s32 %r7, %r28, %r24;
+shl.b64 %rd18, %rd36, 4;
+mov.b64 %rd104, 0;
+mov.b32 %r69, 0f00000000;
+$L__BB3_5:
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.gt.u32 %p3, %r1, 255;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+@%p3 bra $L__BB3_47;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.eq.b32 %p4, %r3, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+mov.b32 %r66, %r1;
+@%p4 bra $L__BB3_16;
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p5, %rd8, %rd34;
+.loc	1 144 13	// cuda_matmul.cu:144:13  auto row = mi + i / BK, col = ki + i % BK;
+add.s64 %rd19, %rd104, %rd9;
+setp.ge.s64 %p6, %rd19, %rd36;
+mov.b16 %rs2, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+or.pred %p7, %p5, %p6;
+@%p7 bra $L__BB3_9;
+add.s64 %rd45, %rd10, %rd19;
+shl.b64 %rd46, %rd45, 1;
+add.s64 %rd47, %rd1, %rd46;
+ld.global.b16 %rs2, [%rd47];
+$L__BB3_9:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p8, %r3, 1;
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r4], %rs2;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+mov.b32 %r66, %r5;
+@%p8 bra $L__BB3_16;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.ge.s64 %p9, %rd12, %rd34;
+mov.b16 %rs3, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+or.pred %p10, %p9, %p6;
+@%p10 bra $L__BB3_12;
+add.s64 %rd48, %rd13, %rd19;
+shl.b64 %rd49, %rd48, 1;
+add.s64 %rd50, %rd1, %rd49;
+ld.global.b16 %rs3, [%rd50];
+$L__BB3_12:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p11, %r3, 2;
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r4+64], %rs3;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+mov.b32 %r66, %r6;
+@%p11 bra $L__BB3_16;
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.ge.s64 %p12, %rd15, %rd34;
+mov.b16 %rs4, 0;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+or.pred %p13, %p12, %p6;
+@%p13 bra $L__BB3_15;
+add.s64 %rd51, %rd16, %rd19;
+shl.b64 %rd52, %rd51, 1;
+add.s64 %rd53, %rd1, %rd52;
+ld.global.b16 %rs4, [%rd53];
+$L__BB3_15:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+add.s32 %r66, %r1, 96;
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r4+128], %rs4;
+$L__BB3_16:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.lt.u32 %p14, %r2, 96;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+@%p14 bra $L__BB3_27;
+.loc	1 0 13	// cuda_matmul.cu:0:13
+add.s64 %rd20, %rd104, %rd9;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+cvt.u64.u32 %rd54, %r66;
+add.s64 %rd55, %rd54, 96;
+shr.u64 %rd56, %rd55, 4;
+add.s64 %rd108, %rd5, %rd56;
+mad.lo.s64 %rd57, %rd36, %rd108, %rd20;
+shl.b64 %rd21, %rd57, 1;
+add.s64 %rd58, %rd54, 64;
+shr.u64 %rd59, %rd58, 4;
+add.s64 %rd107, %rd5, %rd59;
+mad.lo.s64 %rd60, %rd36, %rd107, %rd20;
+shl.b64 %rd22, %rd60, 1;
+add.s64 %rd61, %rd54, 32;
+shr.u64 %rd62, %rd61, 4;
+add.s64 %rd106, %rd5, %rd62;
+mad.lo.s64 %rd63, %rd36, %rd106, %rd20;
+shl.b64 %rd23, %rd63, 1;
+shr.u64 %rd64, %rd54, 4;
+add.s64 %rd105, %rd5, %rd64;
+mad.lo.s64 %rd65, %rd36, %rd105, %rd20;
+shl.b64 %rd24, %rd65, 1;
+shl.b32 %r29, %r66, 1;
+mov.b32 %r30, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2as;
+add.s32 %r31, %r30, %r29;
+add.s32 %r68, %r31, 128;
+mov.b64 %rd109, %rd1;
+$L__BB3_18:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p15, %rd20, %rd36;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p16, %rd105, %rd34;
+mov.b16 %rs8, 0;
+or.pred %p17, %p16, %p15;
+@%p17 bra $L__BB3_20;
+add.s64 %rd66, %rd109, %rd24;
+ld.global.b16 %rs8, [%rd66];
+$L__BB3_20:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r68+-128], %rs8;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p18, %rd106, %rd34;
+mov.b16 %rs9, 0;
+or.pred %p19, %p18, %p15;
+@%p19 bra $L__BB3_22;
+add.s64 %rd67, %rd109, %rd23;
+ld.global.b16 %rs9, [%rd67];
+$L__BB3_22:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r68+-64], %rs9;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p20, %rd107, %rd34;
+mov.b16 %rs10, 0;
+or.pred %p21, %p20, %p15;
+@%p21 bra $L__BB3_24;
+add.s64 %rd68, %rd109, %rd22;
+ld.global.b16 %rs10, [%rd68];
+$L__BB3_24:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r68], %rs10;
+.loc	1 145 13	// cuda_matmul.cu:145:13  Input x = row < m && col < k ? a[row * k + col] : Input{};
+setp.ge.s64 %p22, %rd108, %rd34;
+mov.b16 %rs11, 0;
+or.pred %p23, %p22, %p15;
+@%p23 bra $L__BB3_26;
+add.s64 %rd69, %rd109, %rd21;
+ld.global.b16 %rs11, [%rd69];
+$L__BB3_26:
+.loc	1 147 13	// cuda_matmul.cu:147:13  as[i] = x;
+st.shared.b16 [%r68+64], %rs11;
+.loc	1 143 48	// cuda_matmul.cu:143:48  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+add.s32 %r8, %r66, 128;
+.loc	1 143 9	// cuda_matmul.cu:143:9  for (int i = threadIdx.x; i < BM * BK; i += warpSize) {
+add.s64 %rd109, %rd109, %rd18;
+add.s64 %rd108, %rd108, 8;
+add.s64 %rd107, %rd107, 8;
+add.s64 %rd106, %rd106, 8;
+add.s64 %rd105, %rd105, 8;
+add.s32 %r68, %r68, 256;
+setp.lt.u32 %p24, %r66, 128;
+mov.b32 %r66, %r8;
+@%p24 bra $L__BB3_18;
+$L__BB3_27:
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+mov.b32 %r67, %r1;
+@%p4 bra $L__BB3_37;
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p25, %rd17, %rd35;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+add.s64 %rd25, %rd104, %rd7;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p26, %rd25, %rd36;
+mov.b16 %rs5, 0;
+or.pred %p27, %p26, %p25;
+@%p27 bra $L__BB3_30;
+mad.lo.s64 %rd70, %rd25, %rd35, %rd17;
+shl.b64 %rd71, %rd70, 1;
+add.s64 %rd72, %rd2, %rd71;
+ld.global.b16 %rs5, [%rd72];
+$L__BB3_30:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p28, %r3, 1;
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r7], %rs5;
+.loc	1 149 9	// cuda_matmul.cu:149:9  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+mov.b32 %r67, %r5;
+@%p28 bra $L__BB3_37;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+add.s64 %rd26, %rd104, %rd11;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p29, %rd26, %rd36;
+mov.b16 %rs6, 0;
+or.pred %p30, %p29, %p25;
+@%p30 bra $L__BB3_33;
+mad.lo.s64 %rd73, %rd26, %rd35, %rd17;
+shl.b64 %rd74, %rd73, 1;
+add.s64 %rd75, %rd2, %rd74;
+ld.global.b16 %rs6, [%rd75];
+$L__BB3_33:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.eq.b32 %p31, %r3, 2;
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r7+64], %rs6;
+.loc	1 149 9	// cuda_matmul.cu:149:9  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+mov.b32 %r67, %r6;
+@%p31 bra $L__BB3_37;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+add.s64 %rd27, %rd104, %rd14;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p32, %rd27, %rd36;
+mov.b16 %rs7, 0;
+or.pred %p33, %p32, %p25;
+@%p33 bra $L__BB3_36;
+mad.lo.s64 %rd76, %rd27, %rd35, %rd17;
+shl.b64 %rd77, %rd76, 1;
+add.s64 %rd78, %rd2, %rd77;
+ld.global.b16 %rs7, [%rd78];
+$L__BB3_36:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+add.s32 %r67, %r1, 96;
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r7+128], %rs7;
+$L__BB3_37:
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+@%p14 bra $L__BB3_47;
+$L__BB3_38:
+.loc	1 0 13	// cuda_matmul.cu:0:13
+setp.ge.s64 %p34, %rd17, %rd35;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r32, %r67, 4;
+cvt.u64.u32 %rd79, %r32;
+add.s64 %rd28, %rd104, %rd79;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p35, %rd28, %rd36;
+mov.b16 %rs12, 0;
+or.pred %p36, %p35, %p34;
+@%p36 bra $L__BB3_40;
+mad.lo.s64 %rd80, %rd28, %rd35, %rd17;
+shl.b64 %rd81, %rd80, 1;
+add.s64 %rd82, %rd2, %rd81;
+ld.global.b16 %rs12, [%rd82];
+$L__BB3_40:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+shl.b32 %r33, %r67, 1;
+mov.b32 %r34, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2bs;
+add.s32 %r9, %r34, %r33;
+st.shared.b16 [%r9], %rs12;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r35, %r67, 32;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r36, %r35, 4;
+cvt.u64.u32 %rd83, %r36;
+add.s64 %rd29, %rd104, %rd83;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p37, %rd29, %rd36;
+mov.b16 %rs13, 0;
+or.pred %p38, %p37, %p34;
+@%p38 bra $L__BB3_42;
+mad.lo.s64 %rd84, %rd29, %rd35, %rd17;
+shl.b64 %rd85, %rd84, 1;
+add.s64 %rd86, %rd2, %rd85;
+ld.global.b16 %rs13, [%rd86];
+$L__BB3_42:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r9+64], %rs13;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r37, %r67, 64;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r38, %r37, 4;
+cvt.u64.u32 %rd87, %r38;
+add.s64 %rd30, %rd104, %rd87;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p39, %rd30, %rd36;
+mov.b16 %rs14, 0;
+or.pred %p40, %p39, %p34;
+@%p40 bra $L__BB3_44;
+mad.lo.s64 %rd88, %rd30, %rd35, %rd17;
+shl.b64 %rd89, %rd88, 1;
+add.s64 %rd90, %rd2, %rd89;
+ld.global.b16 %rs14, [%rd90];
+$L__BB3_44:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r9+128], %rs14;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r39, %r67, 96;
+.loc	1 150 13	// cuda_matmul.cu:150:13  auto row = ki + i / BN, col = ni + i % BN;
+shr.u32 %r40, %r39, 4;
+cvt.u64.u32 %rd91, %r40;
+add.s64 %rd31, %rd104, %rd91;
+.loc	1 151 13	// cuda_matmul.cu:151:13  Input x = row < k && col < n ? b[row * n + col] : Input{};
+setp.ge.s64 %p41, %rd31, %rd36;
+mov.b16 %rs15, 0;
+or.pred %p42, %p41, %p34;
+@%p42 bra $L__BB3_46;
+mad.lo.s64 %rd92, %rd31, %rd35, %rd17;
+shl.b64 %rd93, %rd92, 1;
+add.s64 %rd94, %rd2, %rd93;
+ld.global.b16 %rs15, [%rd94];
+$L__BB3_46:
+.loc	1 153 13	// cuda_matmul.cu:153:13  bs[i] = x;
+st.shared.b16 [%r9+192], %rs15;
+.loc	1 149 48	// cuda_matmul.cu:149:48  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+add.s32 %r10, %r67, 128;
+.loc	1 149 9	// cuda_matmul.cu:149:9  for (int i = threadIdx.x; i < BK * BN; i += warpSize) {
+setp.lt.u32 %p43, %r67, 128;
+mov.b32 %r67, %r10;
+@%p43 bra $L__BB3_38;
+$L__BB3_47:
+.loc	1 155 9	// cuda_matmul.cu:155:9  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 156 9	// cuda_matmul.cu:156:9  load_matrix_sync(af, as, BK);
+.loc	4 91 5	// mma.hpp:91:5  __hmma_m16n16k16_ld_a((int*)&a, (const int*)p, ldm, 0);
+mov.b32 %r41, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2as;
+mov.b32 %r42, 16;
+wmma.load.a.sync.aligned.row.m16n16k16.shared.f16 {%r43, %r44, %r45, %r46, %r47, %r48, %r49, %r50}, [%r41], %r42;
+.loc	1 157 9	// cuda_matmul.cu:157:9  load_matrix_sync(bf, bs, BN);
+.loc	4 99 5	// mma.hpp:99:5  __hmma_m16n16k16_ld_b((int*)&a, (const int*)p, ldm, 0);
+mov.b32 %r51, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2bs;
+wmma.load.b.sync.aligned.row.m16n16k16.shared.f16 {%r52, %r53, %r54, %r55, %r56, %r57, %r58, %r59}, [%r51], %r42;
+.loc	1 158 9	// cuda_matmul.cu:158:9  mma_sync(cf, af, bf, cf);
+.loc	4 634 5	// mma.hpp:634:5  __hmma_m16n16k16_mma_f32f32((float*)&d, (const int*)&a, (const int*)&b, (const float*)&c, 0, 0);
+wmma.mma.sync.aligned.row.row.m16n16k16.f32.f32 {%r76, %r75, %r74, %r73, %r72, %r71, %r70, %r69}, {%r43, %r44, %r45, %r46, %r47, %r48, %r49, %r50}, {%r52, %r53, %r54, %r55, %r56, %r57, %r58, %r59}, {%r76, %r75, %r74, %r73, %r72, %r71, %r70, %r69};
+.loc	1 159 9	// cuda_matmul.cu:159:9  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 142 34	// cuda_matmul.cu:142:34  for (int64_t ki = 0; ki < k; ki += BK) {
+add.s64 %rd104, %rd104, 16;
+.loc	1 142 5	// cuda_matmul.cu:142:5  for (int64_t ki = 0; ki < k; ki += BK) {
+setp.lt.s64 %p44, %rd104, %rd36;
+@%p44 bra $L__BB3_5;
+$L__BB3_48:
+.loc	1 161 5	// cuda_matmul.cu:161:5  store_matrix_sync(cs, cf, BN, mem_row_major);
+.loc	4 474 7	// mma.hpp:474:7  __hmma_m16n16k16_st_c_f32((float*)p, (float*)&a, ldm, 0);
+mov.b32 %r60, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2cs;
+mov.b32 %r61, 16;
+wmma.store.d.sync.aligned.row.m16n16k16.shared.f32 [%r60], {%r76, %r75, %r74, %r73, %r72, %r71, %r70, %r69}, %r61;
+.loc	1 162 5	// cuda_matmul.cu:162:5  __syncwarp();
+.loc	3 110 3	// sm_30_intrinsics.hpp:110:3  return __nvvm_bar_warp_sync(mask);
+bar.warp.sync -1;
+.loc	1 163 5	// cuda_matmul.cu:163:5  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+mov.u32 %r78, %tid.x;
+setp.gt.u32 %p45, %r78, 255;
+@%p45 bra $L__BB3_53;
+.loc	1 0 5	// cuda_matmul.cu:0:5
+ld.param.b64 %rd101, [_Z18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lll_param_2];
+.loc	1 165 9	// cuda_matmul.cu:165:9  if (row < m && col < n) {
+and.b32 %r62, %r78, 15;
+cvt.u64.u32 %rd95, %r62;
+add.s64 %rd32, %rd6, %rd95;
+shl.b32 %r63, %r78, 2;
+mov.b32 %r64, _ZZ18tensor_core_matmulI6__halfS0_Li16EEvPKT_S3_PS1_lllE2cs;
+add.s32 %r77, %r64, %r63;
+cvt.u64.u32 %rd96, %r78;
+shr.u64 %rd97, %rd96, 4;
+add.s64 %rd110, %rd97, %rd5;
+mad.lo.s64 %rd98, %rd35, %rd110, %rd32;
+shl.b64 %rd99, %rd98, 1;
+cvta.to.global.u64 %rd100, %rd101;
+add.s64 %rd111, %rd100, %rd99;
+shl.b64 %rd33, %rd35, 2;
+$L__BB3_50:
+.loc	1 0 9	// cuda_matmul.cu:0:9
+setp.ge.s64 %p46, %rd32, %rd35;
+.loc	1 165 9	// cuda_matmul.cu:165:9  if (row < m && col < n) {
+setp.ge.s64 %p47, %rd110, %rd34;
+or.pred %p48, %p47, %p46;
+@%p48 bra $L__BB3_52;
+.loc	1 167 17	// cuda_matmul.cu:167:17  c[row * n + col] = __float2half_rn(cs[i]);
+.loc	6 636 1	// cuda_fp16.hpp:636:1  NV_IF_ELSE_TARGET(NV_IS_DEVICE,
+ld.shared.b32 %r65, [%r77];
+
+{ cvt.rn.f16.f32 %rs1, %r65;}
+
+
+.loc	1 167 17	// cuda_matmul.cu:167:17  c[row * n + col] = __float2half_rn(cs[i]);
+st.global.b16 [%rd111], %rs1;
+$L__BB3_52:
+.loc	1 163 44	// cuda_matmul.cu:163:44  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+add.s32 %r11, %r78, 32;
+.loc	1 163 5	// cuda_matmul.cu:163:5  for (int i = threadIdx.x; i < BM * BN; i += warpSize) {
+add.s32 %r77, %r77, 128;
+add.s64 %rd111, %rd111, %rd33;
+add.s64 %rd110, %rd110, 2;
+setp.lt.u32 %p49, %r78, 224;
+mov.b32 %r78, %r11;
+@%p49 bra $L__BB3_50;
+$L__BB3_53:
+.loc	1 176 1	// cuda_matmul.cu:176:1  }
+ret;
+
+}
+
+.visible .entry _ZN3cub17_V_300200_SM_10306detail11EmptyKernelIvEEvv()
+{
+
+.loc	7 57 0	// util_device.cuh:57:0  CUB_DETAIL_KERNEL_ATTRIBUTES void EmptyKernel()
+
+.loc	7 58 1	// util_device.cuh:58:1  {}
+ret;
+
+}
+.file	1 "/home/dkuznedelev/ysda-dsl-benches/06-matmul/dkuznedelev/cuda_matmul.cu"
+.file	2 "/usr/local/cuda/include/crt/mma.h"
+.file	3 "/usr/local/cuda/include/sm_30_intrinsics.hpp"
+.file	4 "/usr/local/cuda/include/crt/mma.hpp"
+.file	5 "/usr/local/cuda/include/cuda_bf16.hpp"
+.file	6 "/usr/local/cuda/include/cuda_fp16.hpp"
+.file	7 "/usr/local/cuda-13.2/targets/x86_64-linux/include/cccl/cub/util_device.cuh"
+.section	.debug_str
+{
+$L__info_string0:
+.b8 95
+.b8 90
+.b8 57
+.b8 108
+.b8 111
+.b8 97
+.b8 100
+.b8 95
+.b8 116
+.b8 105
+.b8 108
+.b8 101
+.b8 80
+.b8 75
+.b8 102
+.b8 80
+.b8 65
+.b8 51
+.b8 51
+.b8 95
+.b8 102
+.b8 105
+.b8 105
+.b8 105
+.b8 105
+.b8 0
+$L__info_string1:
+.b8 95
+.b8 90
+.b8 49
+.b8 52
+.b8 109
+.b8 117
+.b8 108
+.b8 116
+.b8 105
+.b8 112
+.b8 108
+.b8 121
+.b8 95
+.b8 116
+.b8 105
+.b8 108
+.b8 101
+.b8 115
+.b8 80
+.b8 65
+.b8 51
+.b8 51
+.b8 95
+.b8 75
+.b8 102
+.b8 83
+.b8 49
+.b8 95
+.b8 80
+.b8 65
+.b8 51
+.b8 51
+.b8 95
+.b8 102
+.b8 0
+$L__info_string2:
+.b8 95
+.b8 90
+.b8 78
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 53
+.b8 95
+.b8 95
+.b8 102
+.b8 108
+.b8 111
+.b8 97
+.b8 116
+.b8 95
+.b8 116
+.b8 111
+.b8 95
+.b8 116
+.b8 102
+.b8 51
+.b8 50
+.b8 69
+.b8 102
+.b8 0
+$L__info_string3:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 49
+.b8 48
+.b8 95
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 119
+.b8 97
+.b8 114
+.b8 112
+.b8 69
+.b8 106
+.b8 0
+$L__info_string4:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 54
+.b8 108
+.b8 111
+.b8 97
+.b8 100
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 97
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 56
+.b8 69
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 112
+.b8 114
+.b8 101
+.b8 99
+.b8 105
+.b8 115
+.b8 105
+.b8 111
+.b8 110
+.b8 52
+.b8 116
+.b8 102
+.b8 51
+.b8 50
+.b8 69
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 80
+.b8 75
+.b8 102
+.b8 106
+.b8 0
+$L__info_string5:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 54
+.b8 108
+.b8 111
+.b8 97
+.b8 100
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 98
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 56
+.b8 69
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 112
+.b8 114
+.b8 101
+.b8 99
+.b8 105
+.b8 115
+.b8 105
+.b8 111
+.b8 110
+.b8 52
+.b8 116
+.b8 102
+.b8 51
+.b8 50
+.b8 69
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 80
+.b8 75
+.b8 102
+.b8 106
+.b8 0
+$L__info_string6:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 56
+.b8 109
+.b8 109
+.b8 97
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 49
+.b8 49
+.b8 97
+.b8 99
+.b8 99
+.b8 117
+.b8 109
+.b8 117
+.b8 108
+.b8 97
+.b8 116
+.b8 111
+.b8 114
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 56
+.b8 69
+.b8 102
+.b8 118
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 50
+.b8 95
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 97
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 56
+.b8 69
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 112
+.b8 114
+.b8 101
+.b8 99
+.b8 105
+.b8 115
+.b8 105
+.b8 111
+.b8 110
+.b8 52
+.b8 116
+.b8 102
+.b8 51
+.b8 50
+.b8 69
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 50
+.b8 95
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 98
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 56
+.b8 69
+.b8 83
+.b8 56
+.b8 95
+.b8 83
+.b8 57
+.b8 95
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 83
+.b8 52
+.b8 95
+.b8 0
+$L__info_string7:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 55
+.b8 115
+.b8 116
+.b8 111
+.b8 114
+.b8 101
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 80
+.b8 102
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 49
+.b8 49
+.b8 97
+.b8 99
+.b8 99
+.b8 117
+.b8 109
+.b8 117
+.b8 108
+.b8 97
+.b8 116
+.b8 111
+.b8 114
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 56
+.b8 69
+.b8 102
+.b8 118
+.b8 69
+.b8 69
+.b8 106
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 108
+.b8 97
+.b8 121
+.b8 111
+.b8 117
+.b8 116
+.b8 95
+.b8 116
+.b8 69
+.b8 0
+$L__info_string8:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 54
+.b8 108
+.b8 111
+.b8 97
+.b8 100
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 97
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 49
+.b8 51
+.b8 95
+.b8 95
+.b8 110
+.b8 118
+.b8 95
+.b8 98
+.b8 102
+.b8 108
+.b8 111
+.b8 97
+.b8 116
+.b8 49
+.b8 54
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 80
+.b8 75
+.b8 83
+.b8 52
+.b8 95
+.b8 106
+.b8 0
+$L__info_string9:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 54
+.b8 108
+.b8 111
+.b8 97
+.b8 100
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 98
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 49
+.b8 51
+.b8 95
+.b8 95
+.b8 110
+.b8 118
+.b8 95
+.b8 98
+.b8 102
+.b8 108
+.b8 111
+.b8 97
+.b8 116
+.b8 49
+.b8 54
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 80
+.b8 75
+.b8 83
+.b8 52
+.b8 95
+.b8 106
+.b8 0
+$L__info_string10:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 56
+.b8 109
+.b8 109
+.b8 97
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 49
+.b8 49
+.b8 97
+.b8 99
+.b8 99
+.b8 117
+.b8 109
+.b8 117
+.b8 108
+.b8 97
+.b8 116
+.b8 111
+.b8 114
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 102
+.b8 118
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 50
+.b8 95
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 97
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 49
+.b8 51
+.b8 95
+.b8 95
+.b8 110
+.b8 118
+.b8 95
+.b8 98
+.b8 102
+.b8 108
+.b8 111
+.b8 97
+.b8 116
+.b8 49
+.b8 54
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 50
+.b8 95
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 98
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 83
+.b8 55
+.b8 95
+.b8 83
+.b8 56
+.b8 95
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 83
+.b8 52
+.b8 95
+.b8 0
+$L__info_string11:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 55
+.b8 115
+.b8 116
+.b8 111
+.b8 114
+.b8 101
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 80
+.b8 102
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 49
+.b8 49
+.b8 97
+.b8 99
+.b8 99
+.b8 117
+.b8 109
+.b8 117
+.b8 108
+.b8 97
+.b8 116
+.b8 111
+.b8 114
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 102
+.b8 118
+.b8 69
+.b8 69
+.b8 106
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 108
+.b8 97
+.b8 121
+.b8 111
+.b8 117
+.b8 116
+.b8 95
+.b8 116
+.b8 69
+.b8 0
+$L__info_string12:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 49
+.b8 57
+.b8 95
+.b8 95
+.b8 102
+.b8 108
+.b8 111
+.b8 97
+.b8 116
+.b8 50
+.b8 98
+.b8 102
+.b8 108
+.b8 111
+.b8 97
+.b8 116
+.b8 49
+.b8 54
+.b8 95
+.b8 114
+.b8 110
+.b8 69
+.b8 102
+.b8 0
+$L__info_string13:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 54
+.b8 108
+.b8 111
+.b8 97
+.b8 100
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 97
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 54
+.b8 95
+.b8 95
+.b8 104
+.b8 97
+.b8 108
+.b8 102
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 80
+.b8 75
+.b8 83
+.b8 52
+.b8 95
+.b8 106
+.b8 0
+$L__info_string14:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 49
+.b8 54
+.b8 108
+.b8 111
+.b8 97
+.b8 100
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 98
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 54
+.b8 95
+.b8 95
+.b8 104
+.b8 97
+.b8 108
+.b8 102
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 80
+.b8 75
+.b8 83
+.b8 52
+.b8 95
+.b8 106
+.b8 0
+$L__info_string15:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 54
+.b8 110
+.b8 118
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 52
+.b8 119
+.b8 109
+.b8 109
+.b8 97
+.b8 56
+.b8 109
+.b8 109
+.b8 97
+.b8 95
+.b8 115
+.b8 121
+.b8 110
+.b8 99
+.b8 69
+.b8 82
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 102
+.b8 114
+.b8 97
+.b8 103
+.b8 109
+.b8 101
+.b8 110
+.b8 116
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 49
+.b8 49
+.b8 97
+.b8 99
+.b8 99
+.b8 117
+.b8 109
+.b8 117
+.b8 108
+.b8 97
+.b8 116
+.b8 111
+.b8 114
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 102
+.b8 118
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 50
+.b8 95
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 97
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 54
+.b8 95
+.b8 95
+.b8 104
+.b8 97
+.b8 108
+.b8 102
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 57
+.b8 114
+.b8 111
+.b8 119
+.b8 95
+.b8 109
+.b8 97
+.b8 106
+.b8 111
+.b8 114
+.b8 69
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 78
+.b8 83
+.b8 50
+.b8 95
+.b8 73
+.b8 78
+.b8 83
+.b8 49
+.b8 95
+.b8 56
+.b8 109
+.b8 97
+.b8 116
+.b8 114
+.b8 105
+.b8 120
+.b8 95
+.b8 98
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 76
+.b8 105
+.b8 49
+.b8 54
+.b8 69
+.b8 83
+.b8 55
+.b8 95
+.b8 83
+.b8 56
+.b8 95
+.b8 69
+.b8 69
+.b8 82
+.b8 75
+.b8 83
+.b8 52
+.b8 95
+.b8 0
+$L__info_string16:
+.b8 95
+.b8 90
+.b8 78
+.b8 52
+.b8 53
+.b8 95
+.b8 73
+.b8 78
+.b8 84
+.b8 69
+.b8 82
+.b8 78
+.b8 65
+.b8 76
+.b8 95
+.b8 102
+.b8 56
+.b8 51
+.b8 51
+.b8 51
+.b8 57
+.b8 50
+.b8 98
+.b8 95
+.b8 49
+.b8 52
+.b8 95
+.b8 99
+.b8 117
+.b8 100
+.b8 97
+.b8 95
+.b8 109
+.b8 97
+.b8 116
+.b8 109
+.b8 117
+.b8 108
+.b8 95
+.b8 99
+.b8 117
+.b8 95
+.b8 56
+.b8 52
+.b8 54
+.b8 53
+.b8 97
+.b8 48
+.b8 55
+.b8 97
+.b8 49
+.b8 53
+.b8 95
+.b8 95
+.b8 102
+.b8 108
+.b8 111
+.b8 97
+.b8 116
+.b8 50
+.b8 104
+.b8 97
+.b8 108
+.b8 102
+.b8 95
+.b8 114
+.b8 110
+.b8 69
+.b8 102
+.b8 0
+}
