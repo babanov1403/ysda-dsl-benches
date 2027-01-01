@@ -119,36 +119,26 @@ __global__ void matrix_multiply_via_local_memory(
     }
 }
 
-torch::Tensor matmul_output(const torch::Tensor& a, const torch::Tensor& b) {
-    TORCH_CHECK(a.is_cuda() && b.device() == a.device(), "Expected A and B on the same CUDA device");
-    TORCH_CHECK(a.scalar_type() == torch::kFloat32 && b.scalar_type() == torch::kFloat32, "Expected FP32");
-    TORCH_CHECK(a.dim() == 2 && b.dim() == 2 && a.size(1) == b.size(0), "Expected A[M,K] and B[K,N]");
-    TORCH_CHECK(a.is_contiguous() && b.is_contiguous(), "Expected contiguous row-major matrices");
-    return torch::empty({a.size(0), b.size(1)}, a.options());
-}
-
 torch::Tensor cuda_shared(torch::Tensor a, torch::Tensor b) {
-    auto c = matmul_output(a, b);
-    if (c.numel() == 0) return c;
-    const auto h = a.size(0);
-    const auto k = a.size(1);
-    const auto w = b.size(1);
-    if (k == 0) return c.zero_();
-    TORCH_CHECK(w <= INT_MAX && k <= INT_MAX && b.numel() <= UINT32_MAX,
-                "Matrix dimensions exceed the CUDA kernel's 32-bit indexing range");
+    TORCH_CHECK(a.is_cuda() && a.device() == b.device() && a.is_contiguous() && b.is_contiguous());
+    TORCH_CHECK(a.dim() == 2 && b.dim() == 2 && a.size(1) == b.size(0));
+
+    const auto m = a.size(0), n = b.size(1), k = a.size(1);
+    const auto* A = a.data_ptr<float>();
+    const auto* B = b.data_ptr<float>();
+    constexpr int tile = GROUP_SIZE_X_TR;
+    if (!m || !n || !k) return torch::zeros({m, n}, a.options());
+    TORCH_CHECK(m <= 65535 * tile && n <= INT_MAX && k <= INT_MAX);
+    TORCH_CHECK(std::max({a.numel(), b.numel(), m * n}) <= UINT32_MAX);
 
     c10::cuda::CUDAGuard guard(a.device());
     auto stream = c10::cuda::getCurrentCUDAStream();
-    dim3 block(GROUP_SIZE_X_TR, GROUP_SIZE_Y_TR);
-    constexpr int tile_h = GROUP_SIZE_Y_TR * WARP_ROWS;
-    const int64_t max_rows = std::min<int64_t>(65535 * tile_h, UINT32_MAX / std::max(w, k));
-    for (int64_t row = 0; row < h; row += max_rows) {
-        const auto rows = std::min(h - row, max_rows);
-        dim3 grid((w + block.x - 1) / block.x, (rows + tile_h - 1) / tile_h);
-        matrix_multiply_via_local_memory<<<grid, block, 0, stream>>>(
-            a.data_ptr<float>() + row * k, b.data_ptr<float>(), c.data_ptr<float>() + row * w, w, rows, k);
-        C10_CUDA_KERNEL_LAUNCH_CHECK();
-    }
+    auto c = torch::empty({m, n}, a.options());
+    dim3 block(tile, GROUP_SIZE_Y_TR);
+    dim3 grid((n + tile - 1) / tile, (m + tile - 1) / tile);
+    matrix_multiply_via_local_memory<<<grid, block, 0, stream>>>(
+        A, B, c.data_ptr<float>(), n, m, k);
+    C10_CUDA_KERNEL_LAUNCH_CHECK();
     return c;
 }
 
